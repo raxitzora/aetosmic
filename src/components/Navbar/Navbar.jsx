@@ -8,45 +8,18 @@ import { navigation } from "./navbarData";
 
 const SCROLL_THRESHOLD = 60;
 
-/* --------------------------------
-   Custom Eagle Mark
--------------------------------- */
 
-function EagleMark() {
-  return (
-    <svg
-      viewBox="0 0 48 30"
-      fill="currentColor"
-      aria-hidden="true"
-      className="h-5 w-8 shrink-0"
-    >
-      <path d="
-        M1 3
-        L19 9
-        L24 15
-        L29 9
-        L47 3
-        L38 15
-        L29 18
-        L24 28
-        L19 18
-        L10 15
-        Z
-      " />
-    </svg>
-  );
-}
 
 /* --------------------------------
    Animated Brand
 -------------------------------- */
 
-function Brand({ isScrolled, onClick }) {
+function Brand({ onClick, isScrolled }) {
   return (
     <Link
       to="/"
       onClick={onClick}
-      aria-label="Aetosmic — Home"
+      aria-label="AETOSMIC — Home"
       className="
         inline-flex shrink-0 items-center
         rounded-sm outline-none
@@ -54,10 +27,10 @@ function Brand({ isScrolled, onClick }) {
         focus-visible:ring-white/70
       "
     >
-      <div
+      <span
         aria-hidden="true"
         className="
-          flex items-center
+          inline-flex items-center
           font-['Space_Grotesk',sans-serif]
           text-[27px] font-bold
           leading-none tracking-[-1.5px]
@@ -65,54 +38,64 @@ function Brand({ isScrolled, onClick }) {
           sm:text-[32px]
         "
       >
-        {/* Permanent brand text */}
+        <span>AET</span>
 
-        <span>AETO</span>
+        {/* Animated O and Logo */}
+        <span className="relative inline-flex items-center justify-center">
 
-        {/* SMIC disappears on scroll */}
-
-        <span
-          className={`
-            grid overflow-hidden
-            transition-all duration-500
-            ease-[cubic-bezier(0.76,0,0.24,1)]
-            motion-reduce:transition-none
-            ${
-              isScrolled
-                ? "grid-cols-[0fr] opacity-0"
-                : "grid-cols-[1fr] opacity-100"
-            }
-          `}
-        >
-          <span className="min-w-0 overflow-hidden">
-            SMIC
+          {/* Original letter O */}
+          <span
+            className={`
+              block
+              transition-[opacity,transform]
+              duration-500
+              ease-[cubic-bezier(0.22,1,0.36,1)]
+              motion-reduce:transition-none
+              ${
+                isScrolled
+                  ? "scale-50 opacity-0"
+                  : "scale-100 opacity-100"
+              }
+            `}
+          >
+            O
           </span>
+
+          {/* Logo appears on scroll */}
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.jpg`}
+            alt=""
+            draggable={false}
+            width={42}
+            height={42}
+            className={`
+              pointer-events-none absolute
+              left-1/2 top-1/2
+              h-[27px] w-[27px]
+              -translate-x-1/2 -translate-y-1/2
+              select-none rounded-full
+              object-contain mix-blend-screen
+              sm:h-[32px] sm:w-[32px]
+
+              transition-[opacity,scale,rotate]
+              duration-500
+              ease-[cubic-bezier(0.22,1,0.36,1)]
+              motion-reduce:transition-none
+
+              ${
+                isScrolled
+                  ? "scale-100 rotate-0 opacity-100"
+                  : "scale-50 -rotate-45 opacity-0"
+              }
+            `}
+          />
         </span>
 
-        {/* Eagle appears on scroll */}
-
-        <span
-          className={`
-            grid overflow-hidden
-            transition-all duration-500
-            ease-[cubic-bezier(0.76,0,0.24,1)]
-            motion-reduce:transition-none
-            ${
-              isScrolled
-                ? "ml-2 grid-cols-[1fr] translate-x-0 opacity-100"
-                : "ml-0 grid-cols-[0fr] -translate-x-2 opacity-0"
-            }
-          `}
-        >
-          <span className="min-w-0 overflow-hidden">
-            <EagleMark />
-          </span>
-        </span>
-      </div>
+        <span>SMIC</span>
+      </span>
     </Link>
   );
 }
-
 /* --------------------------------
    Contact Button
 -------------------------------- */
@@ -624,11 +607,10 @@ export default function Navbar() {
         {/* Left — Brand */}
 
         <div className="flex items-center">
-          <Brand
-            isScrolled={isScrolled}
-            onClick={closeMenus}
-          />
-        </div>
+<Brand
+  onClick={closeMenus}
+  isScrolled={isScrolled}
+/>        </div>
 
         {/* Center — Desktop Navigation */}
 

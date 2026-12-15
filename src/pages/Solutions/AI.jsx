@@ -3,20 +3,19 @@ import { motion, useReducedMotion } from "motion/react";
 
 import {
   FiArrowUpRight,
-  FiDatabase,
-  FiLayers,
-  FiCpu,
-  FiActivity,
-  FiMessageSquare,
-  FiGitBranch,
-  FiEye,
-  FiShield,
-  FiTerminal,
-  FiServer,
-  FiCheckCircle,
-  FiGlobe,
-  FiCode,
   FiArrowRight,
+  FiCpu,
+  FiDatabase,
+  FiGitBranch,
+  FiLayers,
+  FiMessageSquare,
+  FiActivity,
+  FiEye,
+  FiGlobe,
+  FiServer,
+  FiShield,
+  FiCheckCircle,
+  FiZap,
 } from "react-icons/fi";
 
 import {
@@ -26,374 +25,163 @@ import {
   FaNodeJs,
 } from "react-icons/fa";
 
+import "@fontsource-variable/manrope";
+
+/* ========================================
+   Configuration
+======================================== */
+
 const EASE = [0.22, 1, 0.36, 1];
 
 const WHATSAPP_URL =
   "https://wa.me/918490007820?text=" +
   encodeURIComponent(
-    "Hello Aetosmic, I would like to discuss an AI project."
+    "Hello Aetosmic, I would like to explore AI solutions for my business."
   );
 
 /* ========================================
-   AI Engineering Capabilities
+   AI Capabilities
 ======================================== */
 
 const CAPABILITIES = [
   {
-    id: "agentic-ai",
     title: "Agentic AI",
-    label: "INTELLIGENT ORCHESTRATION",
     icon: FiGitBranch,
     description:
-      "AI agents capable of executing multi-step workflows, interacting with external systems and completing goal-oriented tasks.",
-    features: [
-      "Single and multi-agent architectures",
-      "Tool calling and function execution",
-      "Model Context Protocol (MCP)",
-      "Human-in-the-loop workflows",
-      "State and memory management",
+      "AI agents that coordinate tools, execute workflows and assist teams with complex business tasks.",
+    technologies: [
+      "Multi-Agent Systems",
+      "Tool Calling",
+      "MCP",
+      "Human Oversight",
     ],
   },
   {
-    id: "rag",
-    title: "Retrieval-Augmented Generation",
-    label: "KNOWLEDGE ENGINEERING",
+    title: "Business AI Automation",
+    icon: FiZap,
+    description:
+      "Integrate intelligence into sales, marketing, customer support and operational workflows.",
+    technologies: [
+      "Workflow Automation",
+      "API Integration",
+      "Event-Driven Systems",
+    ],
+  },
+  {
+    title: "Enterprise Knowledge AI",
     icon: FiDatabase,
     description:
-      "Knowledge-grounded AI applications that retrieve relevant information from organizational data before generating responses.",
-    features: [
-      "Document ingestion pipelines",
-      "Vector embeddings and databases",
-      "Semantic and hybrid search",
-      "Context retrieval and reranking",
-      "Source-grounded generation",
+      "Connect organizational knowledge, documents and business data to intelligent search and AI assistants.",
+    technologies: [
+      "RAG",
+      "Vector Search",
+      "Embeddings",
+      "Document Processing",
     ],
   },
   {
-    id: "generative-ai",
     title: "Generative AI",
-    label: "FOUNDATION MODELS",
     icon: FiMessageSquare,
     description:
-      "Generative applications powered by foundation models for communication, content generation, information processing and reasoning.",
-    features: [
-      "Large language model integration",
-      "Conversational AI",
-      "Structured output generation",
-      "Prompt and context engineering",
-      "Model routing",
+      "Build intelligent applications powered by language models, reasoning systems and generative capabilities.",
+    technologies: [
+      "LLMs",
+      "Context Engineering",
+      "Model Routing",
     ],
   },
   {
-    id: "machine-learning",
-    title: "Machine Learning",
-    label: "PREDICTIVE INTELLIGENCE",
-    icon: FiActivity,
-    description:
-      "Data-driven systems designed to identify patterns, generate predictions and support intelligent decision-making.",
-    features: [
-      "Classification and regression",
-      "Predictive analytics",
-      "Anomaly detection",
-      "Natural language processing",
-      "Model training and evaluation",
-    ],
-  },
-  {
-    id: "multimodal",
-    title: "Multimodal AI",
-    label: "MULTIMODAL COMPUTING",
+    title: "Multimodal Intelligence",
     icon: FiEye,
     description:
-      "Intelligent applications that integrate language, vision and audio capabilities into unified digital experiences.",
-    features: [
-      "Vision-language applications",
-      "Speech-to-text systems",
-      "Text-to-speech integration",
-      "Real-time voice interfaces",
-      "Intelligent document processing",
+      "Enable applications to interact through language, images, documents, audio and real-time voice.",
+    technologies: [
+      "Computer Vision",
+      "Voice AI",
+      "Speech Recognition",
+      "Multimodal Models",
     ],
   },
   {
-    id: "automation",
-    title: "AI Automation",
-    label: "INTELLIGENT WORKFLOWS",
-    icon: FiLayers,
+    title: "Machine Learning",
+    icon: FiActivity,
     description:
-      "AI-powered automation systems that connect business applications, process information and reduce repetitive operational tasks.",
-    features: [
-      "Business workflow automation",
-      "Intelligent data extraction",
-      "API and enterprise integrations",
-      "Event-driven AI systems",
-      "Automated information processing",
+      "Transform business data into predictions, intelligent recommendations and decision-support systems.",
+    technologies: [
+      "Predictive Analytics",
+      "NLP",
+      "Deep Learning",
+      "Model Evaluation",
     ],
   },
 ];
 
 /* ========================================
-   Foundation Model Ecosystem
+   Business Applications
 ======================================== */
 
-const MODEL_PROVIDERS = [
+const BUSINESS_APPLICATIONS = [
   {
-    name: "OpenAI",
-    family: "GPT",
-    label: "FOUNDATION MODELS",
+    title: "Sales & Marketing",
     description:
-      "Language, reasoning, multimodal and tool-enabled AI applications.",
-    url: "https://openai.com/",
+      "Lead qualification, research, personalized outreach and marketing workflows.",
   },
   {
-    name: "Anthropic",
-    family: "Claude",
-    label: "FOUNDATION MODELS",
+    title: "Customer Experience",
     description:
-      "Language understanding, coding, document analysis and agentic workflows.",
-    url: "https://www.anthropic.com/",
+      "Conversational assistants, voice agents and intelligent customer support.",
   },
   {
-    name: "Google DeepMind",
-    family: "Gemini",
-    label: "MULTIMODAL MODELS",
+    title: "Business Operations",
     description:
-      "Multimodal understanding across text, images, audio and other inputs.",
-    url: "https://deepmind.google/",
+      "Document processing, internal workflows, reporting and task automation.",
   },
   {
-    name: "Meta",
-    family: "Llama",
-    label: "OPEN-WEIGHT MODELS",
+    title: "Knowledge & Decision Support",
     description:
-      "Customizable language models for controlled deployment environments.",
-    url: "https://www.llama.com/",
-  },
-  {
-    name: "Mistral AI",
-    family: "Mistral",
-    label: "FOUNDATION MODELS",
-    description:
-      "Language models for specialized applications and flexible deployment.",
-    url: "https://mistral.ai/",
-  },
-  {
-    name: "Groq",
-    family: "LPU Inference",
-    label: "INFERENCE PLATFORM",
-    description:
-      "Low-latency model inference for responsive AI applications.",
-    url: "https://groq.com/",
+      "Internal knowledge assistants, data analysis and information retrieval.",
   },
 ];
 
 /* ========================================
-   Technology Stack
+   AI Architecture
 ======================================== */
 
-const TECHNOLOGY_GROUPS = [
-  "All",
-  "Models",
-  "Frameworks",
-  "Knowledge",
-  "Infrastructure",
-  "Engineering",
-];
-
-const TECHNOLOGIES = [
-  {
-    name: "OpenAI",
-    category: "Models",
-    description: "Foundation model APIs",
-    initials: "AI",
-  },
-  {
-    name: "Anthropic",
-    category: "Models",
-    description: "Claude model integration",
-    initials: "A",
-  },
-  {
-    name: "Gemini",
-    category: "Models",
-    description: "Multimodal AI integration",
-    initials: "G",
-  },
-  {
-    name: "Groq",
-    category: "Models",
-    description: "Low-latency inference",
-    initials: "GQ",
-  },
-  {
-    name: "Hugging Face",
-    category: "Models",
-    description: "Open model ecosystem",
-    initials: "HF",
-  },
-  {
-    name: "Ollama",
-    category: "Models",
-    description: "Local model inference",
-    initials: "OL",
-  },
-  {
-    name: "PyTorch",
-    category: "Frameworks",
-    description: "Deep learning framework",
-    initials: "PT",
-  },
-  {
-    name: "TensorFlow",
-    category: "Frameworks",
-    description: "Machine learning framework",
-    initials: "TF",
-  },
-  {
-    name: "LangChain",
-    category: "Frameworks",
-    description: "LLM application engineering",
-    initials: "LC",
-  },
-  {
-    name: "LangGraph",
-    category: "Frameworks",
-    description: "Stateful agent orchestration",
-    initials: "LG",
-  },
-  {
-    name: "Scikit-learn",
-    category: "Frameworks",
-    description: "Applied machine learning",
-    initials: "SK",
-  },
-  {
-    name: "MCP",
-    category: "Frameworks",
-    description: "Model Context Protocol",
-    icon: FiGitBranch,
-  },
-  {
-    name: "Qdrant",
-    category: "Knowledge",
-    description: "Vector search infrastructure",
-    initials: "Q",
-  },
-  {
-    name: "pgvector",
-    category: "Knowledge",
-    description: "PostgreSQL vector search",
-    icon: FiDatabase,
-  },
-  {
-    name: "Chroma",
-    category: "Knowledge",
-    description: "Embedding storage and retrieval",
-    initials: "CH",
-  },
-  {
-    name: "FAISS",
-    category: "Knowledge",
-    description: "Similarity search",
-    initials: "FA",
-  },
-  {
-    name: "PostgreSQL",
-    category: "Infrastructure",
-    description: "Application data infrastructure",
-    icon: FiDatabase,
-  },
-  {
-    name: "Redis",
-    category: "Infrastructure",
-    description: "Caching and application state",
-    initials: "RD",
-  },
-  {
-    name: "Docker",
-    category: "Infrastructure",
-    description: "Containerized AI deployment",
-    icon: FaDocker,
-  },
-  {
-    name: "MLflow",
-    category: "Infrastructure",
-    description: "Model lifecycle management",
-    initials: "ML",
-  },
-  {
-    name: "Python",
-    category: "Engineering",
-    description: "AI and data engineering",
-    icon: FaPython,
-  },
-  {
-    name: "FastAPI",
-    category: "Engineering",
-    description: "AI service development",
-    icon: FiServer,
-  },
-  {
-    name: "Node.js",
-    category: "Engineering",
-    description: "Application and API services",
-    icon: FaNodeJs,
-  },
-  {
-    name: "React",
-    category: "Engineering",
-    description: "Intelligent user interfaces",
-    icon: FaReact,
-  },
-];
-
-/* ========================================
-   Architecture Explorer
-======================================== */
-
-const ARCHITECTURE_LAYERS = [
+const ARCHITECTURE = [
   {
     id: "interface",
-    number: "01",
     title: "Application Layer",
-    label: "INTERFACE",
     icon: FiGlobe,
     description:
-      "The interface through which users and external systems interact with intelligent applications.",
+      "User interfaces and business applications through which people interact with AI systems.",
     technologies: [
       "React",
-      "Web Applications",
-      "Mobile Interfaces",
       "REST APIs",
       "Voice Interfaces",
+      "Web Applications",
     ],
   },
   {
     id: "orchestration",
-    number: "02",
     title: "Orchestration Layer",
-    label: "COORDINATION",
     icon: FiGitBranch,
     description:
-      "Coordinates model requests, workflows, agent state, tool execution and approval mechanisms.",
+      "Coordinates AI agents, tool execution, workflow logic, application state and approval mechanisms.",
     technologies: [
       "LangGraph",
       "LangChain",
       "MCP",
       "Function Calling",
-      "Agent Workflows",
     ],
   },
   {
     id: "model",
-    number: "03",
-    title: "Model Layer",
-    label: "INTELLIGENCE",
+    title: "Intelligence Layer",
     icon: FiCpu,
     description:
-      "Provides reasoning, generation, classification and multimodal capabilities through selected AI models.",
+      "Provides reasoning, language generation, multimodal understanding and predictive intelligence.",
     technologies: [
       "Foundation Models",
-      "Open-Weight Models",
       "LLMs",
       "Model Routing",
       "Local Inference",
@@ -401,175 +189,161 @@ const ARCHITECTURE_LAYERS = [
   },
   {
     id: "knowledge",
-    number: "04",
     title: "Knowledge Layer",
-    label: "CONTEXT",
     icon: FiDatabase,
     description:
-      "Retrieves relevant information, maintains application context and connects AI systems to external knowledge sources.",
+      "Connects AI systems with business knowledge through retrieval, embeddings and contextual information.",
     technologies: [
-      "Embeddings",
-      "Vector Databases",
       "RAG",
+      "pgvector",
+      "Qdrant",
       "Hybrid Search",
-      "Document Pipelines",
     ],
   },
   {
     id: "infrastructure",
-    number: "05",
     title: "Infrastructure Layer",
-    label: "EXECUTION",
     icon: FiServer,
     description:
-      "Supports application deployment, data persistence, observability, access controls and reliable execution.",
+      "Supports deployment, application security, persistence, monitoring and reliable system execution.",
     technologies: [
       "Docker",
-      "Cloud Infrastructure",
       "PostgreSQL",
       "Redis",
-      "Monitoring",
+      "Cloud Infrastructure",
     ],
   },
 ];
 
 /* ========================================
-   AI Engineering Lifecycle
+   AI Technology Ecosystem
 ======================================== */
 
-const PROCESS = [
+const TECHNOLOGY_GROUPS = [
   {
-    number: "01",
-    title: "Discovery",
-    label: "PROBLEM DEFINITION",
-    description:
-      "Define the use case, business objectives, success metrics and feasibility of applying AI.",
+    title: "Foundation Models",
+    icon: FiCpu,
+    items: [
+      ["OpenAI", "GPT"],
+      ["Anthropic", "Claude"],
+      ["Google DeepMind", "Gemini"],
+      ["Meta", "Llama"],
+      ["Mistral AI", "Mistral"],
+      ["Groq", "Inference"],
+    ],
   },
   {
-    number: "02",
-    title: "Data",
-    label: "DATA ENGINEERING",
-    description:
-      "Prepare, validate and structure relevant datasets and knowledge sources.",
+    title: "AI Engineering",
+    icon: FiGitBranch,
+    items: [
+      ["LangChain", "LLM applications"],
+      ["LangGraph", "Agent orchestration"],
+      ["MCP", "Context protocol"],
+      ["Hugging Face", "Model ecosystem"],
+      ["Ollama", "Local inference"],
+    ],
   },
   {
-    number: "03",
-    title: "Architecture",
-    label: "SYSTEM DESIGN",
-    description:
-      "Select suitable models, retrieval strategies, orchestration patterns and infrastructure.",
+    title: "Machine Learning",
+    icon: FiActivity,
+    items: [
+      ["PyTorch", "Deep learning"],
+      ["TensorFlow", "Machine learning"],
+      ["Scikit-learn", "Predictive ML"],
+      ["MLflow", "Model lifecycle"],
+    ],
   },
   {
-    number: "04",
-    title: "Engineering",
-    label: "IMPLEMENTATION",
-    description:
-      "Develop AI pipelines, integrations, application services and user interfaces.",
+    title: "Knowledge Systems",
+    icon: FiDatabase,
+    items: [
+      ["Qdrant", "Vector database"],
+      ["pgvector", "Vector search"],
+      ["Chroma", "Embeddings"],
+      ["FAISS", "Similarity search"],
+    ],
   },
   {
-    number: "05",
-    title: "Evaluation",
-    label: "QUALITY VALIDATION",
-    description:
-      "Evaluate accuracy, groundedness, reliability, latency, cost and security.",
+    title: "Infrastructure",
+    icon: FiServer,
+    items: [
+      ["PostgreSQL", "Data persistence"],
+      ["Redis", "Caching and state"],
+      ["Docker", "Containerization", FaDocker],
+    ],
   },
   {
-    number: "06",
-    title: "Deployment",
-    label: "AI OPERATIONS",
-    description:
-      "Deploy, monitor and improve the system using production feedback and evaluation.",
+    title: "Application Engineering",
+    icon: FiLayers,
+    items: [
+      ["Python", "AI engineering", FaPython],
+      ["FastAPI", "AI services"],
+      ["Node.js", "Backend services", FaNodeJs],
+      ["React", "User interfaces", FaReact],
+    ],
   },
 ];
-
-/* ========================================
-   Responsible AI Engineering
-======================================== */
 
 const AI_PRINCIPLES = [
-  {
-    title: "Model Evaluation",
-    icon: FiActivity,
-    description:
-      "Task-specific evaluation of model performance, response quality and failure modes.",
-  },
-  {
-    title: "Privacy and Data Governance",
-    icon: FiShield,
-    description:
-      "Appropriate data access controls, retention policies and privacy-aware system design.",
-  },
-  {
-    title: "Human Oversight",
-    icon: FiCheckCircle,
-    description:
-      "Human review and approval mechanisms for consequential or sensitive AI actions.",
-  },
-  {
-    title: "AI Application Security",
-    icon: FiTerminal,
-    description:
-      "Security assessments covering prompt injection, unsafe outputs, excessive permissions and data exposure.",
-  },
-  {
-    title: "Observability",
-    icon: FiEye,
-    description:
-      "Monitoring application behavior, model errors, response latency and operational costs.",
-  },
-  {
-    title: "Performance Optimization",
-    icon: FiCpu,
-    description:
-      "Optimizing model selection, context usage, caching and inference efficiency.",
-  },
+  "Model Evaluation",
+  "Data Privacy",
+  "Human Oversight",
+  "AI Security",
+  "Observability",
+  "Inference Optimization",
 ];
 
 /* ========================================
-   Animation Configuration
+   Lightweight Animation
 ======================================== */
 
-function getReveal(reducedMotion, delay = 0) {
+function reveal(reducedMotion, delay = 0, inView = false) {
+  if (reducedMotion) {
+    return { initial: false };
+  }
+
+  const visible = { opacity: 1, y: 0 };
+
   return {
-    initial: reducedMotion
-      ? false
-      : { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: 10 },
 
-    whileInView: {
-      opacity: 1,
-      y: 0,
-    },
-
-    viewport: {
-      once: true,
-      amount: 0.1,
-    },
+    ...(inView
+      ? {
+          whileInView: visible,
+          viewport: {
+            once: true,
+            amount: 0.1,
+          },
+        }
+      : {
+          animate: visible,
+        }),
 
     transition: {
-      duration: reducedMotion ? 0 : 0.65,
-      delay: reducedMotion ? 0 : delay,
+      duration: 0.45,
+      delay,
       ease: EASE,
     },
   };
 }
 
 /* ========================================
-   Reusable Section Components
+   Shared Section Components
 ======================================== */
 
 function SectionLabel({ children }) {
   return (
-    <div className="mb-5 flex items-center gap-3">
+    <div className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="h-1.5 w-1.5 shrink-0 bg-neutral-400"
+        className="h-px w-6 shrink-0 bg-[#A9DCE6]"
       />
 
       <span
         className="
-          font-mono text-[10px]
-          uppercase tracking-[0.15em]
-          text-neutral-400 sm:text-[11px]
+          text-[10px] font-medium uppercase
+          tracking-[0.16em] text-[#A9DCE6]
+          sm:text-[11px]
         "
       >
         {children}
@@ -580,23 +354,22 @@ function SectionLabel({ children }) {
 
 function SectionHeading({
   id,
+  label,
   children,
   description,
-  label,
-  reducedMotion,
 }) {
   return (
-    <motion.div {...getReveal(reducedMotion)}>
-      {label && <SectionLabel>{label}</SectionLabel>}
+    <div className="max-w-[900px]">
+      <SectionLabel>{label}</SectionLabel>
 
       <h2
         id={id}
         className="
-          font-['Space_Grotesk',sans-serif]
-          text-[clamp(30px,4vw,58px)]
-          font-medium leading-[1.12]
+          mt-4
+          text-[clamp(28px,3.5vw,52px)]
+          font-normal leading-[1.15]
           tracking-[-0.045em]
-          text-[#F5F5F5]
+          text-[#F2F5F6] text-balance
         "
       >
         {children}
@@ -605,124 +378,63 @@ function SectionHeading({
       {description && (
         <p
           className="
-            mt-4 max-w-[850px]
-            text-[15px] leading-[1.8]
-            text-neutral-400 sm:text-[17px]
+            mt-3 max-w-[750px]
+            text-[14px] leading-[1.8]
+            text-[#A1ADB3] sm:text-[16px]
           "
         >
           {description}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
 
 /* ========================================
-   Animated Heading Text
+   CTA Button
 ======================================== */
 
-function RevealText({
-  children,
-  reducedMotion,
-  delay = 0,
-  className = "",
+function ProjectButton({
+  children = "Explore AI for your business",
 }) {
-  return (
-    <span
-      className={`block overflow-hidden ${className}`}
-    >
-      <motion.span
-        initial={
-          reducedMotion
-            ? false
-            : { y: "105%" }
-        }
-        animate={{ y: 0 }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.8,
-          delay: reducedMotion ? 0 : delay,
-          ease: EASE,
-        }}
-        className="block pb-1"
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
-/* ========================================
-   AI Project Button
-======================================== */
-
-function AIProjectButton() {
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       className="
-        group inline-flex w-fit
-        items-center gap-5
-        rounded-full border border-[#333333]
-        bg-[#151515]
-        py-1.5 pl-5 pr-1.5
-        text-sm font-medium text-white
+        group inline-flex min-h-12 w-fit
+        max-w-full items-center justify-center
+        gap-4 rounded-full
 
-        transition-colors duration-300
-        hover:border-neutral-500
-        hover:bg-[#242424]
+        bg-[#B2E2EB] px-5 py-3
+        text-[13px] font-semibold text-[#101619]
+
+        transition-colors duration-200
+        hover:bg-[#D0EFF4]
 
         focus-visible:outline-2
         focus-visible:outline-offset-4
-        focus-visible:outline-white
+        focus-visible:outline-[#B2E2EB]
+
+        sm:px-6
       "
     >
-      <span className="relative h-5 overflow-hidden">
-        <span
-          className="
-            block h-5 leading-5
-            transition-transform duration-300
-            group-hover:-translate-y-full
-            motion-reduce:translate-y-0
-          "
-        >
-          Discuss your AI project
-        </span>
+      {children}
 
-        <span
-          aria-hidden="true"
-          className="
-            absolute left-0 top-full
-            h-5 whitespace-nowrap leading-5
-            transition-transform duration-300
-            group-hover:-translate-y-full
-            motion-reduce:hidden
-          "
-        >
-          Discuss your AI project
-        </span>
-      </span>
-
-      <span
+      <FiArrowUpRight
+        size={18}
+        aria-hidden="true"
         className="
-          flex h-10 w-10 shrink-0
-          items-center justify-center
-          rounded-full bg-[#F5F5F5]
-          text-[#090909]
+          shrink-0 transition-[translate]
+          duration-200
+
+          motion-safe:group-hover:-translate-y-0.5
+          motion-safe:group-hover:translate-x-0.5
+
+          motion-reduce:transition-none
         "
-      >
-        <FiArrowUpRight
-          size={19}
-          aria-hidden="true"
-          className="
-            transition-transform duration-300
-            group-hover:-translate-y-0.5
-            group-hover:translate-x-0.5
-            motion-reduce:translate-0
-          "
-        />
-      </span>
+      />
     </a>
   );
 }
@@ -732,171 +444,143 @@ function AIProjectButton() {
 ======================================== */
 
 const NETWORK_NODES = [
-  { x: 200, y: 40, label: "DATA" },
-  { x: 330, y: 110, label: "LLM" },
-  { x: 330, y: 270, label: "RAG" },
-  { x: 200, y: 340, label: "TOOLS" },
-  { x: 70, y: 270, label: "ML" },
-  { x: 70, y: 110, label: "AGENTS" },
+  { x: 200, y: 42, label: "DATA" },
+  { x: 328, y: 112, label: "LLM" },
+  { x: 328, y: 268, label: "RAG" },
+  { x: 200, y: 338, label: "TOOLS" },
+  { x: 72, y: 268, label: "ML" },
+  { x: 72, y: 112, label: "AGENTS" },
 ];
 
 /* ========================================
-   Animated Intelligence Network
+   Lightweight Intelligence Illustration
 ======================================== */
 
-function IntelligenceNetwork({ reducedMotion }) {
+function IntelligenceNetwork() {
   return (
-    <motion.div
-      {...getReveal(reducedMotion, 0.2)}
+    <div
       className="
-        relative mx-auto flex w-full
-        max-w-[500px]
-        items-center justify-center
+        pointer-events-none mx-auto
+        w-full max-w-[360px]
+        select-none
+
+        sm:max-w-[400px]
+        lg:max-w-[440px]
       "
     >
       <svg
-        viewBox="0 0 400 400"
+        viewBox="0 0 400 390"
         aria-hidden="true"
         className="block h-auto w-full"
       >
-        {/* Concentric network geometry */}
+        {/* Network Geometry */}
 
-        {[60, 90, 120, 150, 180].map((radius) => (
+        {[65, 100, 135, 170].map((radius) => (
           <circle
             key={radius}
             cx="200"
             cy="190"
             r={radius}
             fill="none"
-            stroke="#292929"
-            strokeWidth="0.7"
+            stroke="#29363C"
+            strokeWidth="0.8"
           />
         ))}
 
-        {/* Horizontal and vertical axes */}
+        {/* Axes */}
 
         <path
           d="M20 190H380 M200 10V370"
-          stroke="#222222"
+          fill="none"
+          stroke="#29363C"
           strokeWidth="0.7"
           strokeDasharray="4 5"
         />
 
-        {/* Network connections */}
+        {/* Hexagonal Structure */}
 
-        {NETWORK_NODES.map((node, index) => (
-          <motion.line
+        <path
+          d="
+            M200 42
+            L328 112
+            L328 268
+            L200 338
+            L72 268
+            L72 112Z
+          "
+          fill="none"
+          stroke="#496069"
+          strokeWidth="0.8"
+        />
+
+        {/* Network Connections */}
+
+        {NETWORK_NODES.map((node) => (
+          <line
             key={node.label}
             x1="200"
             y1="190"
             x2={node.x}
             y2={node.y}
-            stroke="#666666"
+            stroke="#82969F"
             strokeWidth="1"
             strokeDasharray="4 5"
-            initial={
-              reducedMotion
-                ? false
-                : { opacity: 0 }
-            }
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.8,
-              delay: reducedMotion
-                ? 0
-                : 0.2 + index * 0.08,
-            }}
           />
         ))}
 
-        {/* Outer hexagonal structure */}
+        {/* Network Nodes */}
 
-        <path
-          d="
-            M200 40
-            L330 110
-            L330 270
-            L200 340
-            L70 270
-            L70 110Z
-          "
-          fill="none"
-          stroke="#353535"
-          strokeWidth="1"
-        />
-
-        {/* Intelligence nodes */}
-
-        {NETWORK_NODES.map((node, index) => (
-          <motion.g
-            key={node.label}
-            initial={
-              reducedMotion
-                ? false
-                : { opacity: 0, scale: 0.8 }
-            }
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.5,
-              delay: reducedMotion
-                ? 0
-                : 0.3 + index * 0.08,
-              ease: EASE,
-            }}
-            style={{
-              transformOrigin:
-                `${node.x}px ${node.y}px`,
-            }}
-          >
+        {NETWORK_NODES.map((node) => (
+          <g key={node.label}>
             <circle
               cx={node.x}
               cy={node.y}
-              r="30"
-              fill="#090909"
-              stroke="#555555"
+              r="29"
+              fill="#141B1F"
+              stroke="#496069"
             />
 
             <circle
               cx={node.x}
               cy={node.y}
-              r="25"
-              fill="#111111"
-              stroke="#252525"
+              r="24"
+              fill="none"
+              stroke="#29363C"
             />
 
             <text
               x={node.x}
               y={node.y + 3.5}
               textAnchor="middle"
-              fill="#BBBBBB"
               fontSize="9"
-              letterSpacing="1"
-              className="font-mono"
+              fontWeight="500"
+              letterSpacing="0.8"
+              fill="#B2E2EB"
             >
               {node.label}
             </text>
-          </motion.g>
+          </g>
         ))}
 
-        {/* Intelligence core */}
+        {/* Intelligence Core */}
 
         <circle
           cx="200"
           cy="190"
           r="52"
-          fill="#111111"
-          stroke="#777777"
+          fill="#182126"
+          stroke="#82969F"
         />
 
         <circle
           cx="200"
           cy="190"
-          r="43"
+          r="44"
           fill="none"
-          stroke="#353535"
+          stroke="#496069"
         />
 
-        <motion.path
+        <path
           d="
             M200 158
             Q200 190 232 190
@@ -904,38 +588,21 @@ function IntelligenceNetwork({ reducedMotion }) {
             Q200 190 168 190
             Q200 190 200 158Z
           "
-          fill="#DADADA"
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, scale: 0.6 }
-          }
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.9,
-            delay: reducedMotion ? 0 : 0.5,
-            ease: EASE,
-          }}
-          style={{
-            transformOrigin: "200px 190px",
-          }}
+          fill="#B2E2EB"
         />
-
-        {/* Core identifier */}
 
         <text
           x="200"
-          y="263"
+          y="260"
           textAnchor="middle"
-          fill="#858585"
           fontSize="9"
-          letterSpacing="2"
-          className="font-mono"
+          letterSpacing="1.8"
+          fill="#A1ADB3"
         >
           INTELLIGENCE CORE
         </text>
       </svg>
-    </motion.div>
+    </div>
   );
 }
 
@@ -947,9 +614,9 @@ function AIHero({ reducedMotion }) {
   return (
     <section
       aria-labelledby="ai-heading"
-      className="py-12 sm:py-16 lg:py-20"
+      className="py-10 sm:py-14 lg:py-16"
     >
-      <motion.div {...getReveal(reducedMotion)}>
+      <motion.div {...reveal(reducedMotion)}>
         <SectionLabel>
           Solutions / Artificial Intelligence
         </SectionLabel>
@@ -957,115 +624,186 @@ function AIHero({ reducedMotion }) {
 
       <div
         className="
-          grid items-center gap-8
-          lg:grid-cols-[1.2fr_1fr]
-          lg:gap-16 xl:gap-24
+          mt-6 grid items-center gap-7
+          lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]
+          lg:gap-12 xl:gap-16
         "
       >
-        {/* Introduction */}
-
-        <div>
+        <motion.div
+          {...reveal(reducedMotion, 0.05)}
+          className="min-w-0"
+        >
           <h1
             id="ai-heading"
             className="
-              font-['Space_Grotesk',sans-serif]
-              text-[clamp(36px,5vw,76px)]
-              font-medium leading-[1.08]
-              tracking-[-0.055em]
+              max-w-[850px]
+              text-[clamp(34px,4.5vw,72px)]
+              font-normal leading-[1.12]
+              tracking-[-0.05em]
+              text-[#F2F5F6] text-balance
             "
           >
-            <RevealText
-              reducedMotion={reducedMotion}
-            >
-              Engineering intelligence.
-            </RevealText>
+            Engineering intelligence.{" "}
 
-            <RevealText
-              reducedMotion={reducedMotion}
-              delay={0.12}
-              className="mt-2 text-[#858585]"
-            >
-              Beyond conventional computing.
-            </RevealText>
+            <span className="block text-[#B2E2EB]">
+              Enabling businesses.
+            </span>
           </h1>
 
-          <motion.div
-            {...getReveal(reducedMotion, 0.25)}
-          >
-            <p
-              className="
-                mt-6 max-w-[650px]
-                text-[15px] leading-[1.85]
-                text-neutral-400 sm:text-[18px]
-              "
-            >
-              At AETOSMIC, we engineer intelligent
-              applications, autonomous workflows,
-              agentic architectures and machine
-              learning systems.
-            </p>
-
-            <p
-              className="
-                mt-4 max-w-[650px]
-                text-[15px] leading-[1.85]
-                text-neutral-400 sm:text-[18px]
-              "
-            >
-              From foundation model integration to
-              knowledge engineering and AI-powered
-              automation, we build technology that
-              extends the capabilities of conventional
-              software.
-            </p>
-
-            <div className="mt-7">
-              <AIProjectButton />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Custom SVG network */}
-
-        <IntelligenceNetwork
-          reducedMotion={reducedMotion}
-        />
-      </div>
-
-      {/* Technical terminology */}
-
-      <motion.div
-        {...getReveal(reducedMotion, 0.3)}
-        className="
-          mt-10 flex flex-wrap items-center
-          gap-x-7 gap-y-3
-          border-t border-[#252525] pt-5
-          sm:mt-14
-        "
-      >
-        {[
-          "LLMs",
-          "AGENTIC AI",
-          "RAG",
-          "MCP",
-          "NLP",
-          "MLOPS",
-          "MULTIMODAL",
-          "VECTOR SEARCH",
-          "INFERENCE",
-        ].map((term) => (
-          <span
-            key={term}
+          <p
             className="
-              flex items-center gap-2
-              font-mono text-[10px]
-              tracking-wider text-neutral-400
+              mt-5 max-w-[650px]
+              text-[15px] leading-[1.8]
+              tracking-[-0.01em]
+              text-[#A1ADB3]
+
+              sm:text-[16px]
+              xl:text-[18px]
             "
           >
-            <span className="h-1 w-1 bg-neutral-500" />
+            We help businesses become AI-enabled
+            through intelligent agents, knowledge
+            systems, automation and AI-native
+            digital products.
+          </p>
 
-            {term}
+          <div className="mt-6">
+            <ProjectButton />
+          </div>
+        </motion.div>
+
+        <motion.div
+          {...reveal(reducedMotion, 0.1)}
+          className="min-w-0"
+        >
+          <IntelligenceNetwork />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ========================================
+   AI Capability
+======================================== */
+
+function CapabilityItem({ item }) {
+  const Icon = item.icon;
+
+  return (
+    <article
+      className="
+        group min-w-0
+        border-t border-[#29363C]
+        pt-5 pb-2
+
+        transition-colors duration-200
+        hover:border-[#A9DCE6]
+      "
+    >
+      <Icon
+        size={34}
+        strokeWidth={1.4}
+        aria-hidden="true"
+        className="
+          mb-4 text-[#82969F]
+
+          transition-[color,translate]
+          duration-250
+
+          group-hover:text-[#B2E2EB]
+          motion-safe:group-hover:-translate-y-1
+
+          motion-reduce:transition-none
+        "
+      />
+
+      <h3
+        className="
+          text-[18px] font-semibold
+          leading-snug tracking-[-0.025em]
+          text-[#E3E8EB]
+
+          sm:text-[20px]
+        "
+      >
+        {item.title}
+      </h3>
+
+      <p
+        className="
+          mt-3 text-[14px]
+          leading-[1.75] text-[#A1ADB3]
+          xl:text-[15px]
+        "
+      >
+        {item.description}
+      </p>
+
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {item.technologies.map((technology) => (
+          <li
+            key={technology}
+            className="
+              rounded border border-[#29363C]
+              px-2.5 py-1.5
+
+              text-[11px] leading-relaxed
+              text-[#B9C4CA]
+            "
+          >
+            {technology}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/* ========================================
+   AI Engineering Capabilities
+======================================== */
+
+function AICapabilities({ reducedMotion }) {
+  return (
+    <section
+      aria-labelledby="capabilities-heading"
+      className="
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
+      "
+    >
+      <motion.div
+        {...reveal(reducedMotion, 0, true)}
+      >
+        <SectionHeading
+          id="capabilities-heading"
+          label="AI Engineering"
+        >
+          Intelligence across{" "}
+
+          <span className="text-[#B2E2EB]">
+            business systems.
           </span>
+        </SectionHeading>
+      </motion.div>
+
+      <motion.div
+        {...reveal(reducedMotion, 0.05, true)}
+        className="
+          mt-8 grid grid-cols-1
+          gap-x-7 gap-y-7
+
+          sm:grid-cols-2
+          lg:grid-cols-3
+          lg:gap-x-10 lg:gap-y-9
+        "
+      >
+        {CAPABILITIES.map((item) => (
+          <CapabilityItem
+            key={item.title}
+            item={item}
+          />
         ))}
       </motion.div>
     </section>
@@ -1073,135 +811,67 @@ function AIHero({ reducedMotion }) {
 }
 
 /* ========================================
-   AI Capability Item
+   AI Business Enablement
 ======================================== */
 
-function CapabilityItem({
-  capability,
-  index,
-  reducedMotion,
-}) {
-  const Icon = capability.icon;
-
+function BusinessEnablement({ reducedMotion }) {
   return (
-    <motion.article
-      {...getReveal(
-        reducedMotion,
-        (index % 3) * 0.1
-      )}
-      className="group min-w-0"
-    >
-      <Icon
-        size={42}
-        aria-hidden="true"
-        className="
-          mb-5 text-neutral-400
-          transition-[transform,color]
-          duration-300
-
-          group-hover:-translate-y-1
-          group-hover:text-white
-
-          motion-reduce:translate-y-0
-        "
-      />
-
-      <p
-        className="
-          mb-3 font-mono text-[10px]
-          tracking-wider text-neutral-500
-        "
-      >
-        {capability.label}
-      </p>
-
-      <h3
-        className="
-          font-['Space_Grotesk',sans-serif]
-          text-xl font-medium
-          tracking-[-0.035em]
-          sm:text-[25px]
-        "
-      >
-        {capability.title}
-      </h3>
-
-      <p
-        className="
-          mt-3 text-[14px] leading-[1.8]
-          text-neutral-400 sm:text-[15px]
-        "
-      >
-        {capability.description}
-      </p>
-
-      <ul className="mt-5 space-y-2.5">
-        {capability.features.map((feature) => (
-          <li
-            key={feature}
-            className="
-              flex items-start gap-3
-              text-[13px] leading-relaxed
-              text-neutral-400
-            "
-          >
-            <span
-              aria-hidden="true"
-              className="
-                mt-[7px] h-1 w-1
-                shrink-0 bg-neutral-600
-              "
-            />
-
-            {feature}
-          </li>
-        ))}
-      </ul>
-    </motion.article>
-  );
-}
-
-/* ========================================
-   AI Capabilities Section
-======================================== */
-
-function AICapabilities({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="ai-capabilities-heading"
+    <motion.section
+      {...reveal(reducedMotion, 0, true)}
+      aria-labelledby="business-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        grid gap-8
+
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
+
+        lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]
+        lg:gap-12 xl:gap-20
       "
     >
       <SectionHeading
-        id="ai-capabilities-heading"
-        label="AI Engineering Disciplines"
-        description="Intelligent applications and systems engineered across language, reasoning, knowledge retrieval, automation and machine learning."
-        reducedMotion={reducedMotion}
+        id="business-heading"
+        label="AI Enablement"
+        description="Applying artificial intelligence where it can deliver measurable operational value."
       >
-        Intelligence across systems.
+        Making businesses{" "}
+
+        <span className="block text-[#B2E2EB]">
+          AI-enabled.
+        </span>
       </SectionHeading>
 
-      <div
-        className="
-          mt-10 grid grid-cols-1
-          gap-x-12 gap-y-12
+      <div className="grid gap-6 sm:grid-cols-2">
+        {BUSINESS_APPLICATIONS.map((item) => (
+          <article
+            key={item.title}
+            className="
+              min-w-0 border-t
+              border-[#29363C] pt-4
+            "
+          >
+            <h3
+              className="
+                text-[17px] font-semibold
+                tracking-[-0.025em]
+                text-[#E3E8EB]
+              "
+            >
+              {item.title}
+            </h3>
 
-          sm:grid-cols-2
-          lg:grid-cols-3 lg:gap-y-16
-        "
-      >
-        {CAPABILITIES.map((capability, index) => (
-          <CapabilityItem
-            key={capability.id}
-            capability={capability}
-            index={index}
-            reducedMotion={reducedMotion}
-          />
+            <p
+              className="
+                mt-2 text-[14px]
+                leading-[1.75] text-[#A1ADB3]
+              "
+            >
+              {item.description}
+            </p>
+          </article>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -1214,9 +884,9 @@ function AIArchitecture({ reducedMotion }) {
     useState("orchestration");
 
   const selectedLayer =
-    ARCHITECTURE_LAYERS.find(
-      (layer) => layer.id === activeLayer
-    ) || ARCHITECTURE_LAYERS[0];
+    ARCHITECTURE.find(
+      (item) => item.id === activeLayer
+    ) || ARCHITECTURE[0];
 
   const ActiveIcon = selectedLayer.icon;
 
@@ -1224,34 +894,42 @@ function AIArchitecture({ reducedMotion }) {
     <section
       aria-labelledby="architecture-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
       "
     >
-      <SectionHeading
-        id="architecture-heading"
-        label="Systems Architecture"
-        description="AI applications require more than a language model. We approach them as interconnected systems of interfaces, orchestration, models, knowledge and infrastructure."
-        reducedMotion={reducedMotion}
+      <motion.div
+        {...reveal(reducedMotion, 0, true)}
       >
-        An intelligence architecture.
-      </SectionHeading>
+        <SectionHeading
+          id="architecture-heading"
+          label="Systems Architecture"
+          description="AI applications are interconnected systems, not just language model integrations."
+        >
+          Beyond a{" "}
+
+          <span className="text-[#B2E2EB]">
+            language model.
+          </span>
+        </SectionHeading>
+      </motion.div>
 
       <div
         className="
-          mt-10 grid gap-8
-          lg:grid-cols-[1fr_1.15fr]
-          lg:gap-16
+          mt-8 grid gap-6
+
+          lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]
+          lg:gap-12
         "
       >
-        {/* Selectable architecture layers */}
+        {/* Layer Controls */}
 
         <div
           role="group"
-          aria-label="Explore AI architecture layers"
-          className="space-y-3"
+          aria-label="Explore AI architecture"
+          className="space-y-2"
         >
-          {ARCHITECTURE_LAYERS.map((layer) => {
+          {ARCHITECTURE.map((layer, index) => {
             const Icon = layer.icon;
 
             const isActive =
@@ -1262,473 +940,288 @@ function AIArchitecture({ reducedMotion }) {
                 key={layer.id}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() =>
-                  setActiveLayer(layer.id)
-                }
+                aria-controls="architecture-details"
+                onClick={() => setActiveLayer(layer.id)}
                 className={`
-                  group relative flex w-full
+                  group flex min-h-14 w-full
                   cursor-pointer items-center
-                  gap-4 border p-4 text-left
+                  gap-3 rounded-lg border
+
+                  px-4 py-3 text-left
 
                   transition-colors duration-200
-                  sm:gap-5 sm:p-5
 
                   focus-visible:outline-2
                   focus-visible:outline-offset-4
+                  focus-visible:outline-[#B2E2EB]
 
                   ${
                     isActive
-                      ? "border-neutral-500 bg-[#151515]"
-                      : "border-[#252525] bg-[#0D0D0D] hover:border-[#444444]"
+                      ? "border-[#82969F] bg-[#20292E]"
+                      : "border-[#29363C] hover:bg-[#182126]"
                   }
                 `}
               >
                 <span
                   className="
-                    font-mono text-xs
-                    text-neutral-500
+                    font-mono text-[11px]
+                    text-[#82969F]
                   "
                 >
-                  {layer.number}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <Icon
-                  size={23}
+                  size={20}
                   aria-hidden="true"
-                  className="shrink-0 text-neutral-400"
+                  className="
+                    shrink-0 text-[#A9DCE6]
+                  "
                 />
 
-                <div className="min-w-0 flex-1">
-                  <p
-                    className="
-                      font-mono text-[9px]
-                      tracking-wider text-neutral-500
-                    "
-                  >
-                    {layer.label}
-                  </p>
+                <span
+                  className="
+                    min-w-0 flex-1
+                    text-[13px] font-medium
+                    text-[#E3E8EB]
 
-                  <p
-                    className="
-                      mt-1 text-sm font-medium
-                      text-neutral-200 sm:text-base
-                    "
-                  >
-                    {layer.title}
-                  </p>
-                </div>
+                    sm:text-[14px]
+                  "
+                >
+                  {layer.title}
+                </span>
 
                 <FiArrowRight
-                  size={17}
+                  size={16}
                   aria-hidden="true"
-                  className={
-                    isActive
-                      ? "shrink-0 text-white"
-                      : "shrink-0 text-neutral-600"
-                  }
+                  className={`
+                    shrink-0
+                    transition-colors duration-200
+
+                    ${
+                      isActive
+                        ? "text-[#B2E2EB]"
+                        : "text-[#82969F]"
+                    }
+                  `}
                 />
               </button>
             );
           })}
         </div>
 
-        {/* Architecture details */}
+        {/* Selected Layer */}
 
-        <motion.div
-          key={selectedLayer.id}
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 8 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.3,
-            ease: EASE,
-          }}
+        <div
+          id="architecture-details"
           aria-live="polite"
           className="
-            flex min-w-0 flex-col
-            justify-center border-t
-            border-[#252525] py-7
+            flex min-h-[250px] min-w-0
+            flex-col justify-center
 
-            lg:border-l lg:border-t-0
-            lg:py-4 lg:pl-12
+            rounded-lg border border-[#29363C]
+            bg-[#141B1F]
+
+            p-5 sm:p-7 lg:p-8
           "
         >
-          <ActiveIcon
-            size={46}
-            aria-hidden="true"
-            className="mb-6 text-neutral-400"
-          />
-
-          <p
-            className="
-              font-mono text-[11px]
-              tracking-wider text-neutral-500
-            "
+          <motion.div
+            key={selectedLayer.id}
+            initial={
+              reducedMotion
+                ? false
+                : { opacity: 0, y: 5 }
+            }
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.2,
+            }}
           >
-            LAYER / {selectedLayer.number}
-          </p>
+            <ActiveIcon
+              size={38}
+              aria-hidden="true"
+              className="mb-5 text-[#A9DCE6]"
+            />
 
-          <h3
-            className="
-              mt-3
-              font-['Space_Grotesk',sans-serif]
-              text-[clamp(26px,3vw,42px)]
-              font-medium tracking-tight
-            "
-          >
-            {selectedLayer.title}
-          </h3>
-
-          <p
-            className="
-              mt-4 max-w-[650px]
-              text-[15px] leading-[1.85]
-              text-neutral-400 sm:text-[17px]
-            "
-          >
-            {selectedLayer.description}
-          </p>
-
-          <div className="mt-7">
-            <p
+            <h3
               className="
-                mb-4 font-mono text-[10px]
-                tracking-wider text-neutral-500
+                text-[clamp(24px,2.8vw,38px)]
+                font-normal leading-[1.2]
+                tracking-[-0.04em]
+
+                text-[#F2F5F6]
               "
             >
-              ASSOCIATED TECHNOLOGIES
+              {selectedLayer.title}
+            </h3>
+
+            <p
+              className="
+                mt-3 max-w-[550px]
+                text-[14px] leading-[1.8]
+                text-[#A1ADB3]
+                sm:text-[15px]
+              "
+            >
+              {selectedLayer.description}
             </p>
 
-            <div className="flex flex-wrap gap-2">
+            <ul className="mt-5 flex flex-wrap gap-2">
               {selectedLayer.technologies.map(
                 (technology) => (
-                  <span
+                  <li
                     key={technology}
                     className="
-                      border border-[#303030]
-                      px-3 py-2 text-xs
-                      text-neutral-300
+                      rounded-md
+                      border border-[#35474E]
+                      px-3 py-2
+
+                      text-[11px]
+                      text-[#B2E2EB]
                     "
                   >
                     {technology}
-                  </span>
+                  </li>
                 )
               )}
-            </div>
-          </div>
-        </motion.div>
+            </ul>
+          </motion.div>
+        </div>
       </div>
 
       <p
         className="
-          mt-5 font-mono text-[10px]
-          leading-relaxed text-neutral-500
+          mt-4 text-[11px]
+          leading-relaxed text-[#82969F]
         "
       >
-        CONCEPTUAL ARCHITECTURE — IMPLEMENTATION VARIES
-        BY USE CASE.
+        Conceptual architecture. Implementation varies
+        according to business requirements.
       </p>
     </section>
   );
 }
 
 /* ========================================
-   Model Ecosystem
+   Technology Category
 ======================================== */
 
-function ModelEcosystem({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="model-heading"
-      className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
-      "
-    >
-      <SectionHeading
-        id="model-heading"
-        label="Foundation Model Ecosystem"
-        description="A model-agnostic engineering approach. Model selection depends on application requirements, reasoning capabilities, latency, deployment constraints, privacy and operating costs."
-        reducedMotion={reducedMotion}
-      >
-        Intelligence without model boundaries.
-      </SectionHeading>
-
-      <div
-        className="
-          mt-8 grid grid-cols-1
-          gap-x-12 sm:grid-cols-2
-          lg:grid-cols-3
-        "
-      >
-        {MODEL_PROVIDERS.map((provider, index) => (
-          <motion.a
-            key={provider.name}
-            {...getReveal(
-              reducedMotion,
-              (index % 3) * 0.08
-            )}
-            href={provider.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              group block min-w-0
-              border-b border-[#252525]
-              py-7
-
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-            "
-          >
-            <p
-              className="
-                mb-4 font-mono text-[10px]
-                tracking-wider text-neutral-500
-              "
-            >
-              {provider.label}
-            </p>
-
-            <div className="flex items-center justify-between gap-3">
-              <h3
-                className="
-                  font-['Space_Grotesk',sans-serif]
-                  text-2xl font-medium
-                  tracking-tight sm:text-[28px]
-                "
-              >
-                {provider.name}
-              </h3>
-
-              <FiArrowUpRight
-                size={18}
-                aria-hidden="true"
-                className="
-                  shrink-0 text-neutral-500
-                  transition-colors
-                  group-hover:text-white
-                "
-              />
-            </div>
-
-            <p
-              className="
-                mt-1 text-[13px]
-                font-medium text-neutral-300
-              "
-            >
-              {provider.family}
-            </p>
-
-            <p
-              className="
-                mt-3 text-sm leading-[1.8]
-                text-neutral-400
-              "
-            >
-              {provider.description}
-            </p>
-          </motion.a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ========================================
-   Technology Item
-======================================== */
-
-function TechnologyItem({ technology }) {
-  const Icon = technology.icon;
+function TechnologyCategory({ group }) {
+  const GroupIcon = group.icon;
 
   return (
-    <div
-      className="
-        group flex min-w-0
-        items-center gap-4
-        border-b border-[#252525]
-        py-5
-      "
-    >
-      <div
-        className="
-          flex h-11 w-11 shrink-0
-          items-center justify-center
-          text-neutral-400
+    <div className="min-w-0">
+      <div className="mb-4 flex items-center gap-3">
+        <GroupIcon
+          size={19}
+          aria-hidden="true"
+          className="shrink-0 text-[#A9DCE6]"
+        />
 
-          transition-colors duration-200
-          group-hover:text-white
-        "
-      >
-        {Icon ? (
-          <Icon size={30} aria-hidden="true" />
-        ) : (
-          <span
-            aria-hidden="true"
-            className="
-              font-mono text-lg
-              font-medium tracking-tight
-            "
-          >
-            {technology.initials}
-          </span>
-        )}
-      </div>
-
-      <div className="min-w-0">
         <h3
           className="
-            text-[15px] font-medium
-            text-neutral-100
+            text-[16px] font-semibold
+            tracking-[-0.02em]
+            text-[#E3E8EB]
           "
         >
-          {technology.name}
+          {group.title}
         </h3>
-
-        <p
-          className="
-            mt-1 text-xs leading-relaxed
-            text-neutral-400
-          "
-        >
-          {technology.description}
-        </p>
       </div>
+
+      <ul className="flex flex-wrap gap-2">
+        {group.items.map(([name, description, Icon]) => (
+          <li
+            key={name}
+            title={description}
+            className="
+              group flex min-w-0
+              items-center gap-2
+
+              rounded-md border border-[#29363C]
+              px-3 py-2.5
+
+              transition-colors duration-200
+
+              hover:border-[#496069]
+              hover:bg-[#182126]
+            "
+          >
+            {Icon ? (
+              <Icon
+                size={17}
+                aria-hidden="true"
+                className="shrink-0 text-[#A9DCE6]"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="
+                  h-1.5 w-1.5 shrink-0
+                  rounded-full bg-[#82969F]
+                "
+              />
+            )}
+
+            <span
+              className="
+                text-[12px] font-medium
+                leading-relaxed text-[#C9D3D8]
+              "
+            >
+              {name}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 /* ========================================
-   Interactive Technology Stack
+   AI Technology Stack
 ======================================== */
 
-function AITechnologyStack({ reducedMotion }) {
-  const [activeGroup, setActiveGroup] =
-    useState("All");
-
-  const filteredTechnologies =
-    activeGroup === "All"
-      ? TECHNOLOGIES
-      : TECHNOLOGIES.filter(
-          (technology) =>
-            technology.category === activeGroup
-        );
-
+function TechnologyStack({ reducedMotion }) {
   return (
     <section
       aria-labelledby="technology-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
       "
     >
-      <SectionHeading
-        id="technology-heading"
-        label="AI Engineering Ecosystem"
-        description="Models, frameworks, knowledge systems and infrastructure technologies selected according to the requirements of each AI application."
-        reducedMotion={reducedMotion}
+      <motion.div
+        {...reveal(reducedMotion, 0, true)}
       >
-        AI technology stack.
-      </SectionHeading>
+        <SectionHeading
+          id="technology-heading"
+          label="AI Technology Ecosystem"
+          description="A model-agnostic approach to AI engineering, with technologies selected around accuracy, latency, security, privacy and operational cost."
+        >
+          Intelligence without{" "}
 
-      {/* Category filters */}
-
-      <div
-        role="group"
-        aria-label="Filter AI technologies"
-        className="
-          mt-8 flex flex-wrap items-center
-          gap-x-7 gap-y-3
-          border-b border-[#252525] pb-3
-        "
-      >
-        {TECHNOLOGY_GROUPS.map((group) => {
-          const isActive =
-            activeGroup === group;
-
-          return (
-            <button
-              key={group}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() =>
-                setActiveGroup(group)
-              }
-              className={`
-                relative cursor-pointer
-                pb-2 text-[13px]
-                font-medium
-                transition-colors duration-200
-
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-
-                ${
-                  isActive
-                    ? "text-white"
-                    : "text-neutral-500 hover:text-neutral-200"
-                }
-              `}
-            >
-              {group}
-
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="
-                    absolute inset-x-0 bottom-0
-                    h-px bg-neutral-200
-                  "
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Technology count */}
-
-      <p
-        aria-live="polite"
-        className="
-          mt-5 font-mono text-[10px]
-          tracking-wider text-neutral-500
-        "
-      >
-        {String(
-          filteredTechnologies.length
-        ).padStart(2, "0")}{" "}
-        TECHNOLOGIES
-      </p>
-
-      {/* Filtered technology results */}
+          <span className="text-[#B2E2EB]">
+            model boundaries.
+          </span>
+        </SectionHeading>
+      </motion.div>
 
       <motion.div
-        key={activeGroup}
-        initial={
-          reducedMotion ? false : { opacity: 0 }
-        }
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.25,
-        }}
+        {...reveal(reducedMotion, 0.05, true)}
         className="
-          mt-2 grid grid-cols-1
-          gap-x-8
+          mt-8 grid grid-cols-1
+          gap-x-8 gap-y-8
 
           sm:grid-cols-2
           lg:grid-cols-3
-          xl:grid-cols-4
+          lg:gap-y-10
         "
       >
-        {filteredTechnologies.map((technology) => (
-          <TechnologyItem
-            key={technology.name}
-            technology={technology}
+        {TECHNOLOGY_GROUPS.map((group) => (
+          <TechnologyCategory
+            key={group.title}
+            group={group}
           />
         ))}
       </motion.div>
@@ -1737,282 +1230,139 @@ function AITechnologyStack({ reducedMotion }) {
 }
 
 /* ========================================
-   AI Development Lifecycle
-======================================== */
-
-function AIEngineeringProcess({
-  reducedMotion,
-}) {
-  return (
-    <section
-      aria-labelledby="process-heading"
-      className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
-      "
-    >
-      <SectionHeading
-        id="process-heading"
-        label="AI Development Lifecycle"
-        description="From problem definition and data preparation to model integration, evaluation and production deployment."
-        reducedMotion={reducedMotion}
-      >
-        From experimentation to execution.
-      </SectionHeading>
-
-      <ol
-        className="
-          mt-10 grid grid-cols-1
-          gap-x-7 gap-y-9
-
-          sm:grid-cols-2
-          lg:grid-cols-3
-          xl:grid-cols-6
-        "
-      >
-        {PROCESS.map((step, index) => (
-          <motion.li
-            key={step.number}
-            {...getReveal(
-              reducedMotion,
-              index * 0.07
-            )}
-            className="
-              relative min-w-0
-              border-t border-[#353535]
-              pt-5
-            "
-          >
-            <span
-              aria-hidden="true"
-              className="
-                absolute -top-px left-0
-                h-[2px] w-8 bg-neutral-500
-              "
-            />
-
-            <span
-              className="
-                font-mono text-4xl
-                font-medium text-[#555555]
-              "
-            >
-              {step.number}
-            </span>
-
-            <p
-              className="
-                mt-4 font-mono text-[9px]
-                tracking-wider text-neutral-500
-              "
-            >
-              {step.label}
-            </p>
-
-            <h3
-              className="
-                mt-2
-                font-['Space_Grotesk',sans-serif]
-                text-xl font-medium
-              "
-            >
-              {step.title}
-            </h3>
-
-            <p
-              className="
-                mt-3 text-[13px]
-                leading-[1.8] text-neutral-400
-              "
-            >
-              {step.description}
-            </p>
-          </motion.li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-/* ========================================
-   Responsible AI Engineering
-======================================== */
-
-function ResponsibleAI({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="responsible-ai-heading"
-      className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
-      "
-    >
-      <div
-        className="
-          grid gap-10
-          lg:grid-cols-[1fr_1.5fr]
-          lg:gap-20
-        "
-      >
-        <div>
-          <SectionHeading
-            id="responsible-ai-heading"
-            label="Trustworthy AI Systems"
-            reducedMotion={reducedMotion}
-          >
-            Intelligence with responsibility.
-          </SectionHeading>
-
-          <motion.p
-            {...getReveal(reducedMotion, 0.15)}
-            className="
-              mt-5 max-w-[550px]
-              text-[15px] leading-[1.85]
-              text-neutral-400 sm:text-[17px]
-            "
-          >
-            Building an AI application is not only
-            about model capabilities. Reliability,
-            security, data governance and measurable
-            performance are essential engineering
-            considerations.
-          </motion.p>
-
-          <a
-            href="https://www.nist.gov/itl/ai-risk-management-framework"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              mt-6 inline-flex items-center gap-2
-              text-sm text-neutral-400
-              transition-colors hover:text-white
-            "
-          >
-            NIST AI Risk Management Framework
-
-            <FiArrowUpRight
-              size={15}
-              aria-hidden="true"
-            />
-          </a>
-        </div>
-
-        {/* Engineering principles */}
-
-        <div className="grid gap-8 sm:grid-cols-2">
-          {AI_PRINCIPLES.map(
-            (principle, index) => {
-              const Icon = principle.icon;
-
-              return (
-                <motion.article
-                  key={principle.title}
-                  {...getReveal(
-                    reducedMotion,
-                    (index % 2) * 0.1
-                  )}
-                >
-                  <Icon
-                    size={28}
-                    aria-hidden="true"
-                    className="mb-4 text-neutral-400"
-                  />
-
-                  <h3
-                    className="
-                      font-['Space_Grotesk',sans-serif]
-                      text-xl font-medium
-                      tracking-tight
-                    "
-                  >
-                    {principle.title}
-                  </h3>
-
-                  <p
-                    className="
-                      mt-3 text-sm
-                      leading-[1.8]
-                      text-neutral-400
-                    "
-                  >
-                    {principle.description}
-                  </p>
-                </motion.article>
-              );
-            }
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ========================================
-   AI Project Contact
+   Responsible AI & Contact
 ======================================== */
 
 function AIContact({ reducedMotion }) {
   return (
     <motion.section
-      {...getReveal(reducedMotion)}
+      {...reveal(reducedMotion, 0, true)}
       aria-labelledby="ai-contact-heading"
       className="
-        flex flex-col items-start
-        justify-between gap-8
-        border-t border-[#252525]
-
-        py-10 sm:py-14
-        lg:flex-row lg:items-center
+        border-t border-[#29363C]
+        py-9 sm:py-12
       "
     >
-      <div>
-        <SectionLabel>
-          Intelligent Product Development
-        </SectionLabel>
+      {/* Responsible AI */}
 
-        <h2
-          id="ai-contact-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(28px,3.5vw,48px)]
-            font-medium tracking-[-0.045em]
-          "
-        >
-          Build what intelligence makes possible.
-        </h2>
+      <div
+        className="
+          mb-8 flex flex-col gap-5
 
-        <p
-          className="
-            mt-4 max-w-[750px]
-            text-[15px] leading-[1.8]
-            text-neutral-400 sm:text-[17px]
-          "
-        >
-          From an initial AI concept to a fully
-          engineered intelligent application,
-          we explore the right technologies and
-          architecture for your requirements.
-        </p>
+          lg:flex-row lg:items-center
+          lg:justify-between
+        "
+      >
+        <div className="flex items-center gap-3">
+          <FiShield
+            size={24}
+            aria-hidden="true"
+            className="shrink-0 text-[#A9DCE6]"
+          />
+
+          <h3
+            className="
+              text-[16px] font-semibold
+              text-[#E3E8EB]
+            "
+          >
+            Responsible AI Engineering
+          </h3>
+        </div>
+
+        <ul className="flex flex-wrap gap-x-5 gap-y-3">
+          {AI_PRINCIPLES.map((principle) => (
+            <li
+              key={principle}
+              className="
+                flex items-center gap-2
+                text-[12px] text-[#A1ADB3]
+              "
+            >
+              <FiCheckCircle
+                size={14}
+                aria-hidden="true"
+                className="shrink-0 text-[#A9DCE6]"
+              />
+
+              {principle}
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <AIProjectButton />
+      {/* Project CTA */}
+
+      <div
+        className="
+          flex flex-col items-start
+          justify-between gap-6
+
+          border-t border-[#29363C] pt-8
+
+          lg:flex-row lg:items-center
+        "
+      >
+        <div>
+          <h2
+            id="ai-contact-heading"
+            className="
+              text-[clamp(28px,3.5vw,48px)]
+              font-normal leading-[1.15]
+              tracking-[-0.045em]
+
+              text-[#F2F5F6]
+            "
+          >
+            Build what{" "}
+
+            <span className="text-[#B2E2EB]">
+              intelligence makes possible.
+            </span>
+          </h2>
+
+          <p
+            className="
+              mt-3 max-w-[650px]
+              text-[14px] leading-[1.8]
+              text-[#A1ADB3]
+
+              sm:text-[16px]
+            "
+          >
+            Discover how AI can improve your operations,
+            products and business capabilities.
+          </p>
+        </div>
+
+        <ProjectButton>
+          Discuss an AI project
+        </ProjectButton>
+      </div>
     </motion.section>
   );
 }
 
 /* ========================================
-   Artificial Intelligence Page
+   Main AI Page
 ======================================== */
 
 export default function AI() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="w-full bg-[#090909] text-[#F5F5F5]">
+    <div
+      className="
+        w-full bg-[#101619]
+        text-[#F2F5F6]
+        font-['Manrope_Variable',sans-serif]
+      "
+    >
       <div
         className="
-          mx-auto w-full max-w-[1600px]
-          px-5 sm:px-8 lg:px-16 xl:px-20
+          mx-auto w-full max-w-[1800px]
+          px-5 sm:px-8
+          lg:px-12 xl:px-16
         "
       >
         <AIHero
@@ -2023,23 +1373,15 @@ export default function AI() {
           reducedMotion={reducedMotion}
         />
 
+        <BusinessEnablement
+          reducedMotion={reducedMotion}
+        />
+
         <AIArchitecture
           reducedMotion={reducedMotion}
         />
 
-        <ModelEcosystem
-          reducedMotion={reducedMotion}
-        />
-
-        <AITechnologyStack
-          reducedMotion={reducedMotion}
-        />
-
-        <AIEngineeringProcess
-          reducedMotion={reducedMotion}
-        />
-
-        <ResponsibleAI
+        <TechnologyStack
           reducedMotion={reducedMotion}
         />
 

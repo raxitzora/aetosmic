@@ -1,9 +1,26 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+
+import {
+  FiArrowUpRight,
+  FiArrowUp,
+} from "react-icons/fi";
+
+import {
+  motion,
+  useReducedMotion,
+} from "motion/react";
+
+import "@fontsource-variable/manrope";
 
 import { navigation } from "../Navbar/navbarData";
 
+/* ========================================
+   Configuration
+======================================== */
+
 const CURRENT_YEAR = new Date().getFullYear();
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const WHATSAPP_URL =
   "https://wa.me/918490007820?text=" +
@@ -27,28 +44,81 @@ const LEGAL_LINKS = [
 ];
 
 /* ========================================
+   Lightweight Reveal Animation
+======================================== */
+
+function reveal(reducedMotion, delay = 0) {
+  return {
+    initial: reducedMotion
+      ? false
+      : {
+          opacity: 0,
+          y: 14,
+        },
+
+    whileInView: {
+      opacity: 1,
+      y: 0,
+    },
+
+    viewport: {
+      once: true,
+      amount: 0.1,
+    },
+
+    transition: {
+      duration: reducedMotion ? 0 : 0.55,
+      delay: reducedMotion ? 0 : delay,
+      ease: EASE,
+    },
+  };
+}
+
+/* ========================================
    Footer Call To Action
 ======================================== */
 
-function FooterCTA() {
+function FooterCTA({ reducedMotion }) {
   return (
-    <div
+    <motion.div
+      {...reveal(reducedMotion)}
       className="
         flex flex-col items-start
         justify-between gap-6
-        pb-10
-        sm:flex-row sm:items-center
+
+        pb-9 sm:flex-row
+        sm:items-center sm:pb-10
+
         lg:pb-12
       "
     >
       <div>
+        {/* Section Label */}
+
+        <div className="mb-4 flex items-center gap-3">
+          <span className="h-px w-6 bg-[#A9DCE6]" />
+
+          <span
+            className="
+              text-[10px] font-medium
+              uppercase tracking-[0.16em]
+              text-[#A9DCE6]
+            "
+          >
+            Build with us
+          </span>
+        </div>
+
+        {/* Main Heading */}
+
         <h2
           className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(28px,4vw,54px)]
-            font-medium leading-[1.1]
+            text-[clamp(28px,3.8vw,52px)]
+            font-normal leading-[1.12]
             tracking-[-0.045em]
-            text-[#F5F5F5]
+
+            text-[#F2F5F6]
+            text-balance
           "
         >
           Have something in mind?
@@ -56,16 +126,17 @@ function FooterCTA() {
 
         <p
           className="
-            mt-3 text-[15px]
-            text-[#929292]
-            sm:text-[17px]
+            mt-3 text-[14px]
+            leading-relaxed text-[#A1ADB3]
+
+            sm:text-[16px]
           "
         >
           Let's build what comes next.
         </p>
       </div>
 
-      {/* WhatsApp Contact */}
+      {/* WhatsApp Button */}
 
       <a
         href={WHATSAPP_URL}
@@ -73,21 +144,24 @@ function FooterCTA() {
         rel="noopener noreferrer"
         aria-label="Talk to Aetosmic on WhatsApp"
         className="
-          group inline-flex shrink-0
-          items-center gap-6
-          rounded-full bg-[#F5F5F5]
-          py-1.5 pl-6 pr-1.5
-          text-[#090909]
+          group inline-flex min-h-12
+          shrink-0 items-center justify-between
+          gap-6 rounded-full
 
-          transition-colors duration-300
-          hover:bg-[#D4D4D4]
+          bg-[#B2E2EB]
+          py-1.5 pl-6 pr-1.5
+
+          text-[#101619]
+
+          transition-colors duration-200
+          hover:bg-[#D0EFF4]
 
           focus-visible:outline-2
           focus-visible:outline-offset-4
-          focus-visible:outline-white
+          focus-visible:outline-[#B2E2EB]
         "
       >
-        {/* Waterfall text */}
+        {/* Animated Button Text */}
 
         <span
           className="
@@ -99,10 +173,12 @@ function FooterCTA() {
           <span
             className="
               block h-5 leading-5
-              transition-transform duration-500
-              ease-[cubic-bezier(0.76,0,0.24,1)]
-              group-hover:-translate-y-full
-              motion-reduce:transform-none
+
+              transition-[translate]
+              duration-300
+
+              motion-safe:group-hover:-translate-y-full
+              motion-reduce:transition-none
             "
           >
             Let's talk
@@ -113,9 +189,11 @@ function FooterCTA() {
             className="
               absolute left-0 top-full
               h-5 leading-5
-              transition-transform duration-500
-              ease-[cubic-bezier(0.76,0,0.24,1)]
-              group-hover:-translate-y-full
+
+              transition-[translate]
+              duration-300
+
+              motion-safe:group-hover:-translate-y-full
               motion-reduce:hidden
             "
           >
@@ -123,57 +201,50 @@ function FooterCTA() {
           </span>
         </span>
 
-        {/* Arrow */}
+        {/* Button Arrow */}
 
         <span
           className="
-            relative flex h-10 w-10
+            flex h-10 w-10 shrink-0
             items-center justify-center
-            overflow-hidden rounded-full
-            bg-[#090909] text-white
+
+            rounded-full
+            bg-[#101619] text-[#B2E2EB]
           "
         >
-          <ArrowUpRight
+          <FiArrowUpRight
             size={19}
-            strokeWidth={1.6}
             aria-hidden="true"
             className="
-              transition-transform duration-500
-              group-hover:translate-x-8
-              group-hover:-translate-y-8
-              motion-reduce:transform-none
-            "
-          />
+              transition-[translate]
+              duration-200
 
-          <ArrowUpRight
-            size={19}
-            strokeWidth={1.6}
-            aria-hidden="true"
-            className="
-              absolute -translate-x-8 translate-y-8
-              transition-transform duration-500
-              group-hover:translate-x-0
-              group-hover:translate-y-0
-              motion-reduce:hidden
+              motion-safe:group-hover:-translate-y-0.5
+              motion-safe:group-hover:translate-x-0.5
+
+              motion-reduce:transition-none
             "
           />
         </span>
       </a>
-    </div>
+    </motion.div>
   );
 }
 
 /* ========================================
-   Reusable Navigation Group
+   Footer Navigation Group
 ======================================== */
 
 function FooterLinkGroup({ group }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h3
         className="
           mb-4 text-[14px]
-          font-semibold text-[#EEEEEE]
+          font-semibold
+          tracking-[-0.015em]
+
+          text-[#E3E8EB]
           sm:mb-5
         "
       >
@@ -186,20 +257,51 @@ function FooterLinkGroup({ group }) {
             <Link
               to={link.path}
               className="
-                inline-block
-                text-[13px] leading-relaxed
-                text-[#929292]
+                group inline-flex
+                max-w-full items-center gap-1.5
+
+                text-[13px] font-normal
+                leading-relaxed text-[#A1ADB3]
 
                 transition-colors duration-200
-                hover:text-white
-                focus-visible:text-white
+
+                hover:text-[#B2E2EB]
+                focus-visible:text-[#B2E2EB]
+
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
+                focus-visible:outline-[#B2E2EB]
 
                 sm:text-[14px]
               "
             >
-              {link.title}
+              <span className="min-w-0">
+                {link.title}
+              </span>
+
+              {/* Subtle Hover Arrow */}
+
+              <FiArrowUpRight
+                size={12}
+                aria-hidden="true"
+                className="
+                  shrink-0
+                  text-[#A9DCE6]
+
+                  opacity-0 translate-y-0.5
+
+                  transition-[opacity,translate]
+                  duration-200
+
+                  group-hover:opacity-100
+                  group-focus-visible:opacity-100
+
+                  motion-safe:group-hover:translate-y-0
+
+                  motion-reduce:transition-none
+                  motion-reduce:translate-y-0
+                "
+              />
             </Link>
           </li>
         ))}
@@ -209,77 +311,116 @@ function FooterLinkGroup({ group }) {
 }
 
 /* ========================================
+   Company Identity
+======================================== */
+
+function CompanyIdentity() {
+  return (
+    <div className="max-w-[340px]">
+      <Link
+        to="/"
+        aria-label="Aetosmic home"
+        className="
+          inline-block
+
+          text-[28px] font-extrabold
+          leading-none tracking-[-0.045em]
+
+          text-[#E3E8EB]
+
+          transition-colors duration-200
+          hover:text-[#B2E2EB]
+
+          focus-visible:outline-2
+          focus-visible:outline-offset-4
+          focus-visible:outline-[#B2E2EB]
+
+          sm:text-[30px]
+        "
+      >
+        AETOSMIC
+      </Link>
+
+      <p
+        className="
+          mt-4 text-[13px]
+          font-normal leading-[1.8]
+          text-[#A1ADB3]
+
+          sm:text-[14px]
+        "
+      >
+        An independent technology company building
+        custom software, intelligent systems,
+        secure digital infrastructure and
+        next-generation technology.
+      </p>
+
+      {/* Company Location */}
+
+      <div
+        className="
+          mt-5 flex items-center gap-2
+
+          text-[12px]
+          leading-relaxed text-[#A1ADB3]
+        "
+      >
+        <span
+          aria-hidden="true"
+          className="
+            h-1.5 w-1.5 shrink-0
+            rounded-full bg-[#A9DCE6]
+          "
+        />
+
+        Based in India. Working globally.
+      </div>
+    </div>
+  );
+}
+
+/* ========================================
    Footer Navigation
 ======================================== */
 
-function FooterNavigation() {
+function FooterNavigation({ reducedMotion }) {
   return (
-    <div
+    <motion.div
+      {...reveal(reducedMotion, 0.05)}
       className="
-        grid grid-cols-1 gap-10
-        border-t border-[#242424]
-        pt-10
+        grid grid-cols-1 gap-9
 
-        lg:grid-cols-[1fr_2fr]
-        lg:gap-16 lg:pt-12
+        border-t border-[#29363C]
+        pt-9
+
+        sm:pt-10
+
+        lg:grid-cols-[1fr_2.4fr]
+        lg:gap-12
+        lg:pt-12
+
+        xl:gap-16
       "
     >
-      {/* Company Identity */}
+      {/* Company Information */}
 
-      <div className="max-w-[300px]">
-        <Link
-          to="/"
-          aria-label="Aetosmic home"
-          className="
-            inline-block
-            font-['Space_Grotesk',sans-serif]
-            text-[30px] font-bold
-            leading-none tracking-[-0.055em]
-            text-[#F5F5F5]
-          "
-        >
-          AETOSMIC
-        </Link>
+      <CompanyIdentity />
 
-        <p
-          className="
-            mt-4 text-[14px]
-            leading-[1.8] text-[#929292]
-          "
-        >
-          An independent technology company building
-          custom software, intelligent systems,
-          secure digital infrastructure and
-          next-generation technology.
-        </p>
-
-        <div
-          className="
-            mt-5 flex items-center gap-2
-            text-[12px] text-[#858585]
-          "
-        >
-          <span
-            aria-hidden="true"
-            className="
-              h-1.5 w-1.5 rounded-full
-              bg-[#A3A3A3]
-            "
-          />
-
-          Based in India. Working globally.
-        </div>
-      </div>
-
-      {/* Navigation Links */}
+      {/* Navigation Columns */}
 
       <nav
         aria-label="Footer navigation"
         className="
           grid grid-cols-2
-          gap-x-6 gap-y-9
+
+          gap-x-5 gap-y-8
+
           sm:grid-cols-4
-          lg:gap-x-8
+          sm:gap-x-6
+
+          lg:gap-x-5
+          xl:gap-x-8
         "
       >
         {navigation.map((group) => (
@@ -289,22 +430,44 @@ function FooterNavigation() {
           />
         ))}
       </nav>
-    </div>
+    </motion.div>
   );
 }
 
 /* ========================================
-   Oversized Brand Wordmark
+   Oversized AETOSMIC Wordmark
 ======================================== */
 
-function FooterWordmark() {
+function FooterWordmark({ reducedMotion }) {
   return (
-    <div
+    <motion.div
       aria-hidden="true"
+      initial={
+        reducedMotion
+          ? false
+          : {
+              opacity: 0,
+              y: 12,
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.1,
+      }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.65,
+        ease: EASE,
+      }}
       className="
         pointer-events-none
         mt-10 select-none
-        sm:mt-12 lg:mt-16
+
+        sm:mt-12
+        lg:mt-14
       "
     >
       <svg
@@ -316,18 +479,20 @@ function FooterWordmark() {
           x="500"
           y="125"
           textAnchor="middle"
-          textLength="990"
+          textLength="985"
           lengthAdjust="spacingAndGlyphs"
           className="
-            fill-[#222222]
-            font-['Space_Grotesk',sans-serif]
-            text-[145px] font-bold
+            fill-[#243138]
+
+            text-[145px]
+            font-extrabold
+            tracking-[-4px]
           "
         >
           AETOSMIC
         </text>
       </svg>
-    </div>
+    </motion.div>
   );
 }
 
@@ -336,7 +501,7 @@ function FooterWordmark() {
 ======================================== */
 
 function BackToTop() {
-  const handleClick = () => {
+  function handleClick() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -345,7 +510,7 @@ function BackToTop() {
       top: 0,
       behavior: reducedMotion ? "instant" : "smooth",
     });
-  };
+  }
 
   return (
     <button
@@ -353,29 +518,37 @@ function BackToTop() {
       onClick={handleClick}
       aria-label="Back to top"
       className="
-        group flex h-10 w-10 shrink-0
+        group flex h-11 w-11 shrink-0
         cursor-pointer items-center
-        justify-center overflow-hidden
+        justify-center
+
         rounded-full
+        border border-[#35474E]
 
-        bg-[#171717] text-[#B5B5B5]
+        bg-[#182126]
+        text-[#A9DCE6]
 
-        transition-colors duration-300
-        hover:bg-[#F5F5F5]
-        hover:text-[#090909]
+        transition-colors duration-200
+
+        hover:border-[#B2E2EB]
+        hover:bg-[#B2E2EB]
+        hover:text-[#101619]
 
         focus-visible:outline-2
         focus-visible:outline-offset-4
+        focus-visible:outline-[#B2E2EB]
       "
     >
-      <ArrowUp
+      <FiArrowUp
         size={18}
-        strokeWidth={1.5}
         aria-hidden="true"
         className="
-          transition-transform duration-300
-          group-hover:-translate-y-0.5
-          motion-reduce:transform-none
+          transition-[translate]
+          duration-200
+
+          motion-safe:group-hover:-translate-y-0.5
+
+          motion-reduce:transition-none
         "
       />
     </button>
@@ -383,7 +556,7 @@ function BackToTop() {
 }
 
 /* ========================================
-   Legal and Copyright
+   Copyright and Legal Links
 ======================================== */
 
 function FooterBottom() {
@@ -391,36 +564,45 @@ function FooterBottom() {
     <div
       className="
         flex flex-col gap-5
-        border-t border-[#242424]
+
+        border-t border-[#29363C]
         py-5
 
-        sm:flex-row sm:flex-wrap
-        sm:items-center
-        sm:justify-between
+        md:flex-row md:flex-wrap
+        md:items-center md:justify-between
       "
     >
+      {/* Copyright */}
+
       <p
         className="
-          text-[12px] text-[#858585]
+          text-[12px]
+          leading-relaxed
+          text-[#A1ADB3]
         "
       >
-        © {CURRENT_YEAR} Aetosmic.
-        All rights reserved.
+        © {CURRENT_YEAR} Aetosmic. All rights reserved.
       </p>
 
       <div
         className="
           flex flex-wrap items-center
+          justify-between
+
           gap-x-5 gap-y-3
-          sm:gap-x-6
+          md:justify-end
+          md:gap-x-6
         "
       >
+        {/* Legal Navigation */}
+
         <nav
           aria-label="Legal navigation"
           className="
             flex flex-wrap items-center
+
             gap-x-4 gap-y-3
-            sm:gap-x-6
+            sm:gap-x-5
           "
         >
           {LEGAL_LINKS.map((link) => (
@@ -428,12 +610,18 @@ function FooterBottom() {
               key={link.path}
               to={link.path}
               className="
-                text-[12px] text-[#929292]
+                text-[12px]
+                leading-relaxed
+                text-[#A1ADB3]
+
                 transition-colors duration-200
-                hover:text-white
-                focus-visible:text-white
+
+                hover:text-[#B2E2EB]
+                focus-visible:text-[#B2E2EB]
+
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
+                focus-visible:outline-[#B2E2EB]
               "
             >
               {link.title}
@@ -448,30 +636,49 @@ function FooterBottom() {
 }
 
 /* ========================================
-   Main Footer Component
+   Main Footer
 ======================================== */
 
 export default function Footer() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <footer
       className="
-        relative w-full
-        bg-[#090909] text-[#F5F5F5]
+        relative isolate w-full
+
+        border-t border-[#29363C]
+
+        bg-[#101619]
+        text-[#F2F5F6]
+
+        font-['Manrope_Variable',sans-serif]
       "
     >
       <div
         className="
-          mx-auto w-full max-w-[1600px]
+          mx-auto w-full max-w-[1800px]
+
           px-5 pt-12
-          sm:px-8 sm:pt-16
-          lg:px-16 lg:pt-20
+
+          sm:px-8 sm:pt-14
+
+          lg:px-12 lg:pt-16
+
+          xl:px-16
         "
       >
-        <FooterCTA />
+        <FooterCTA
+          reducedMotion={reducedMotion}
+        />
 
-        <FooterNavigation />
+        <FooterNavigation
+          reducedMotion={reducedMotion}
+        />
 
-        <FooterWordmark />
+        <FooterWordmark
+          reducedMotion={reducedMotion}
+        />
 
         <FooterBottom />
       </div>

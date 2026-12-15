@@ -1,22 +1,25 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import {
-  FiArrowUpRight as ArrowUpRight,
-  FiGlobe as Globe,
-  FiCode as CodeXml,
-  FiCompass as Compass,
+  FiArrowUpRight,
+  FiGlobe,
+  FiCode,
+  FiCompass,
 } from "react-icons/fi";
 
-import {
-  FaLinkedinIn as Linkedin,
-} from "react-icons/fa";
+import { FaLinkedinIn } from "react-icons/fa";
+import { HiOutlineLightBulb } from "react-icons/hi2";
 
-import {
-  HiOutlineLightBulb as Lightbulb,
-} from "react-icons/hi2";
+import "@fontsource-variable/manrope";
 
+/* ========================================
+   Configuration
+======================================== */
 
 const EASE = [0.22, 1, 0.36, 1];
+
+const FOUNDER_IMAGE =
+  `${import.meta.env.BASE_URL}images/Founder.png`;
 
 const LEADER = {
   name: "Raxit Zora",
@@ -32,12 +35,12 @@ const LEADER = {
   socialLinks: [
     {
       title: "LinkedIn",
-      icon: Linkedin,
+      icon: FaLinkedinIn,
       url: "https://www.linkedin.com/in/raxitzora/",
     },
     {
       title: "Website",
-      icon: Globe,
+      icon: FiGlobe,
       url: "https://raxitzora.in",
     },
   ],
@@ -46,50 +49,97 @@ const LEADER = {
 const PRINCIPLES = [
   {
     title: "Engineering",
-    icon: CodeXml,
+    icon: FiCode,
     description:
       "Building reliable, purposeful technology through thoughtful design and engineering.",
   },
   {
     title: "Innovation",
-    icon: Lightbulb,
+    icon: HiOutlineLightBulb,
     description:
       "Exploring new ideas and challenging conventional approaches to solving problems.",
   },
   {
     title: "Exploration",
-    icon: Compass,
+    icon: FiCompass,
     description:
       "Continuously learning, researching and investigating the future of technology.",
   },
 ];
 
 /* ========================================
-   Reusable Animation Configuration
+   Lightweight Reveal Animation
 ======================================== */
 
-function getReveal(reducedMotion, delay = 0) {
+function reveal(
+  reducedMotion,
+  delay = 0,
+  inView = false
+) {
+  if (reducedMotion) {
+    return { initial: false };
+  }
+
+  const visible = {
+    opacity: 1,
+    y: 0,
+  };
+
   return {
-    initial: reducedMotion
-      ? false
-      : { opacity: 0, y: 24 },
-
-    whileInView: {
-      opacity: 1,
-      y: 0,
+    initial: {
+      opacity: 0,
+      y: 12,
     },
 
-    viewport: {
-      once: true,
-      amount: 0.15,
-    },
+    ...(inView
+      ? {
+          whileInView: visible,
+          viewport: {
+            once: true,
+            amount: 0.1,
+          },
+        }
+      : {
+          animate: visible,
+        }),
 
     transition: {
-      duration: reducedMotion ? 0 : 0.7,
-      delay: reducedMotion ? 0 : delay,
+      duration: 0.55,
+      delay,
       ease: EASE,
     },
   };
+}
+
+/* ========================================
+   Reusable Section Label
+======================================== */
+
+function SectionLabel({ children }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className="
+          h-px w-6 shrink-0
+          bg-[#A9DCE6]
+        "
+      />
+
+      <span
+        className="
+          text-[10px] font-medium
+          uppercase tracking-[0.16em]
+
+          text-[#A9DCE6]
+
+          sm:text-[11px]
+        "
+      >
+        {children}
+      </span>
+    </div>
+  );
 }
 
 /* ========================================
@@ -100,138 +150,244 @@ function LeadershipHero({ reducedMotion }) {
   return (
     <section
       aria-labelledby="leadership-heading"
-      className="py-12 sm:py-16 lg:py-20"
+      className="
+        py-12
+
+        sm:py-16
+        lg:py-20
+        xl:py-24
+      "
     >
-      <motion.p
-        {...getReveal(reducedMotion)}
-        className="
-          mb-6 text-[11px] font-medium
-          uppercase tracking-[0.2em]
-          text-neutral-400
-        "
+      <motion.div
+        {...reveal(reducedMotion)}
+        className="mb-6 sm:mb-8"
       >
-        Leadership
-      </motion.p>
+        <SectionLabel>
+          Leadership
+        </SectionLabel>
+      </motion.div>
 
       <div
         className="
-          grid items-center gap-6
-          lg:grid-cols-[1.2fr_1fr]
-          lg:gap-16 xl:gap-24
+          grid grid-cols-1 items-center
+          gap-7
+
+          sm:gap-9
+
+          lg:grid-cols-[1.15fr_1fr]
+          lg:gap-12
+
+          xl:gap-20
         "
       >
-        {/* Left heading */}
+        {/* Main Heading */}
 
-        <h1
-          id="leadership-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(34px,4.5vw,72px)]
-            font-medium leading-[1.08]
-            tracking-[-0.055em]
-          "
+        <motion.div
+          {...reveal(reducedMotion, 0.05)}
+          className="min-w-0"
         >
-          <span className="block overflow-hidden">
-            <motion.span
-              initial={
-                reducedMotion
-                  ? false
-                  : { y: "105%" }
-              }
-              animate={{ y: 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.8,
-                ease: EASE,
-              }}
-              className="block pb-1"
-            >
-              Driven by curiosity.
-            </motion.span>
-          </span>
+          <h1
+            id="leadership-heading"
+            className="
+              max-w-[780px]
 
-          <span className="mt-2 block overflow-hidden">
-            <motion.span
-              initial={
-                reducedMotion
-                  ? false
-                  : { y: "105%" }
-              }
-              animate={{ y: 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.8,
-                delay: reducedMotion ? 0 : 0.12,
-                ease: EASE,
-              }}
-              className="block pb-1 text-[#858585]"
+              text-[clamp(34px,4.5vw,72px)]
+              font-normal
+
+              leading-[1.12]
+              tracking-[-0.05em]
+
+              text-[#F2F5F6]
+              text-balance
+            "
+          >
+            <span className="block">
+              Driven by curiosity.
+            </span>{" "}
+
+            <span
+              className="
+                mt-2 block
+                text-[#B2E2EB]
+              "
             >
               Built with purpose.
-            </motion.span>
-          </span>
-        </h1>
+            </span>
+          </h1>
 
-        {/* Right description */}
+          <span
+            aria-hidden="true"
+            className="
+              mt-6 block
+              h-[2px] w-12
 
-        <motion.p
-          {...getReveal(reducedMotion, 0.2)}
+              bg-[#A9DCE6]
+
+              sm:mt-8
+            "
+          />
+        </motion.div>
+
+        {/* Leadership Introduction */}
+
+        <motion.div
+          {...reveal(reducedMotion, 0.12)}
           className="
-            max-w-[650px]
-            text-[15px] leading-[1.8]
-            text-neutral-400
-            sm:text-[17px] lg:text-[19px]
+            min-w-0 max-w-[650px]
+            space-y-4
+
+            text-[15px] font-normal
+            leading-[1.85]
+            tracking-[-0.01em]
+
+            text-[#A1ADB3]
+
+            sm:text-[16px]
+            xl:text-[18px]
           "
         >
-          Our leadership is guided by engineering,
-          innovation and a commitment to exploring
-          the next generation of technology.
+          <p>
+            Our leadership is guided by engineering,
+            innovation and a commitment to exploring
+            the next generation of technology.
+          </p>
 
-          We believe in building meaningful products,
-          solving practical challenges and continuously
-          exploring what comes next.
-        </motion.p>
+          <p>
+            We believe in building meaningful products,
+            solving practical challenges and continuously
+            exploring what comes next.
+          </p>
+        </motion.div>
       </div>
     </section>
   );
 }
 
 /* ========================================
-   Founder Image
+   Founder Portrait
 ======================================== */
-function FounderPortrait({ reducedMotion }) {
+
+function FounderPortrait() {
   return (
-    <motion.div
-      {...getReveal(reducedMotion)}
+    <figure
       className="
-        group relative aspect-[4/5]
-        w-full max-w-[420px]
-        overflow-hidden bg-[#151515]
+        group relative
+        mx-auto w-full max-w-[420px]
+
+        overflow-hidden
+        rounded-sm
+
+        bg-[#182126]
+
+        md:mx-0
       "
     >
-      <img
-        src="/images/Founder.png"
-        alt="Raxit Zora, Founder of Aetosmic"
-        loading="lazy"
-        decoding="async"
+      {/* Founder Image */}
+
+      <div
         className="
-          h-full w-full object-cover object-center
-          grayscale
-          transition-[transform,filter]
-          duration-700 ease-out
-          group-hover:scale-[1.025]
-          group-hover:grayscale-0
-          motion-reduce:transition-none
-          motion-reduce:group-hover:scale-100
+          relative aspect-[4/5]
+          overflow-hidden
         "
-      />
-    </motion.div>
+      >
+        <img
+          src={FOUNDER_IMAGE}
+          alt="Raxit Zora, Founder of Aetosmic"
+          loading="lazy"
+          decoding="async"
+          className="
+            block h-full w-full
+
+            object-cover object-center
+            grayscale
+
+            transition-[scale,filter]
+            duration-500 ease-out
+
+            group-hover:grayscale-0
+            motion-safe:group-hover:scale-[1.025]
+
+            motion-reduce:transition-none
+          "
+        />
+
+        {/* Minimal Corner Accents */}
+
+        <span
+          aria-hidden="true"
+          className="
+            pointer-events-none absolute
+            left-3 top-3
+
+            h-5 w-5
+
+            border-l border-t
+            border-[#B2E2EB]/70
+          "
+        />
+
+        <span
+          aria-hidden="true"
+          className="
+            pointer-events-none absolute
+            bottom-3 right-3
+
+            h-5 w-5
+
+            border-b border-r
+            border-[#B2E2EB]/70
+          "
+        />
+      </div>
+
+      {/* Portrait Caption */}
+
+      <figcaption
+        className="
+          flex items-center
+          justify-between gap-3
+
+          border-t border-[#29363C]
+          bg-[#141B1F]
+
+          px-4 py-3
+        "
+      >
+        <span
+          className="
+            text-[11px] font-medium
+            uppercase tracking-[0.12em]
+
+            text-[#A1ADB3]
+          "
+        >
+          Founder / AETOSMIC
+        </span>
+
+        <span
+          aria-hidden="true"
+          className="
+            h-1.5 w-1.5 shrink-0
+            rounded-full bg-[#A9DCE6]
+          "
+        />
+      </figcaption>
+    </figure>
   );
 }
+
 /* ========================================
    Social Links
 ======================================== */
 
 function SocialLinks() {
   return (
-    <div className="flex flex-wrap items-center gap-6">
+    <div
+      className="
+        flex flex-wrap items-center
+        gap-3 sm:gap-4
+      "
+    >
       {LEADER.socialLinks.map(
         ({ title, url, icon: Icon }) => (
           <a
@@ -240,33 +396,51 @@ function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             className="
-              group inline-flex items-center gap-2
-              text-sm text-neutral-400
+              group inline-flex min-h-11
+
+              items-center justify-center
+              gap-2.5 rounded-full
+
+              border border-[#35474E]
+
+              px-4 py-2.5
+
+              text-[13px] font-medium
+              text-[#E3E8EB]
+
               transition-colors duration-200
-              hover:text-white
+
+              hover:border-[#A9DCE6]
+              hover:bg-[#20292E]
+              hover:text-[#B2E2EB]
 
               focus-visible:outline-2
               focus-visible:outline-offset-4
+              focus-visible:outline-[#B2E2EB]
             "
           >
             <Icon
-              size={17}
-              strokeWidth={1.5}
+              size={16}
               aria-hidden="true"
             />
 
             {title}
 
-            <ArrowUpRight
+            <FiArrowUpRight
               size={14}
-              strokeWidth={1.5}
               aria-hidden="true"
               className="
-                transition-transform duration-200
-                group-hover:-translate-y-0.5
-                group-hover:translate-x-0.5
+                text-[#82969F]
+
+                transition-[color,translate]
+                duration-200
+
+                group-hover:text-[#B2E2EB]
+
+                motion-safe:group-hover:-translate-y-0.5
+                motion-safe:group-hover:translate-x-0.5
+
                 motion-reduce:transition-none
-                motion-reduce:translate-0
               "
             />
           </a>
@@ -285,56 +459,71 @@ function FounderProfile({ reducedMotion }) {
     <section
       aria-labelledby="founder-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+
+        py-10
+
+        sm:py-14
+        lg:py-16
+        xl:py-20
       "
     >
-      <div
+      <motion.div
+        {...reveal(reducedMotion, 0, true)}
         className="
-          grid items-center gap-8
-          md:grid-cols-[0.85fr_1.4fr]
-          lg:gap-16 xl:gap-24
+          grid grid-cols-1
+          items-center gap-8
+
+          md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)]
+          md:gap-10
+
+          lg:gap-16
+          xl:gap-24
         "
       >
-        <FounderPortrait
-          reducedMotion={reducedMotion}
-        />
+        {/* Founder Portrait */}
 
-        <motion.div
-          {...getReveal(reducedMotion, 0.15)}
-          className="max-w-[750px]"
-        >
-          {/* Designation */}
+        <FounderPortrait />
 
-          <p
-            className="
-              mb-4 text-[11px] font-medium
-              uppercase tracking-[0.2em]
-              text-neutral-400
-            "
-          >
+        {/* Founder Information */}
+
+        <div className="min-w-0 max-w-[750px]">
+          <SectionLabel>
             {LEADER.designation}
-          </p>
+          </SectionLabel>
 
-          {/* Founder name */}
+          {/* Founder Name */}
 
           <h2
             id="founder-heading"
             className="
-              font-['Space_Grotesk',sans-serif]
+              mt-5
+
               text-[clamp(36px,5vw,76px)]
-              font-medium leading-[1.08]
-              tracking-[-0.055em]
-              text-[#F5F5F5]
+              font-normal
+
+              leading-[1.1]
+              tracking-[-0.05em]
+
+              text-[#F2F5F6]
             "
           >
             {LEADER.name}
           </h2>
 
+          {/* Profession */}
+
           <p
             className="
-              mt-3 text-sm font-medium
-              text-neutral-400 sm:text-base
+              mt-3
+
+              text-[14px] font-medium
+              leading-relaxed
+              tracking-[-0.01em]
+
+              text-[#B2E2EB]
+
+              sm:text-[16px]
             "
           >
             {LEADER.profession}
@@ -345,22 +534,108 @@ function FounderProfile({ reducedMotion }) {
           <div
             className="
               mt-6 space-y-4
-              text-[15px] leading-[1.85]
-              text-neutral-400
-              sm:text-[17px]
+
+              text-[15px] font-normal
+              leading-[1.85]
+              tracking-[-0.01em]
+
+              text-[#A1ADB3]
+
+              sm:text-[16px]
+              xl:text-[17px]
             "
           >
-            {LEADER.description.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            {LEADER.description.map(
+              (paragraph) => (
+                <p key={paragraph}>
+                  {paragraph}
+                </p>
+              )
+            )}
           </div>
 
-          <div className="mt-7">
+          {/* Social Profiles */}
+
+          <div className="mt-7 sm:mt-8">
             <SocialLinks />
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </section>
+  );
+}
+
+/* ========================================
+   Leadership Principle
+======================================== */
+
+function PrincipleItem({ item }) {
+  const Icon = item.icon;
+
+  return (
+    <li
+      className="
+        group min-w-0
+
+        border-t border-[#29363C]
+        pt-6 pb-4
+
+        transition-colors duration-200
+        hover:border-[#A9DCE6]
+      "
+    >
+      <Icon
+        size={42}
+        aria-hidden="true"
+        className="
+          mb-5
+
+          text-[#82969F]
+
+          transition-[color,translate]
+          duration-300 ease-out
+
+          group-hover:text-[#B2E2EB]
+
+          motion-safe:group-hover:-translate-y-1
+
+          motion-reduce:transition-none
+        "
+      />
+
+      <h3
+        className="
+          text-[20px] font-semibold
+          leading-[1.35]
+          tracking-[-0.035em]
+
+          text-[#E3E8EB]
+
+          transition-colors duration-200
+          group-hover:text-[#B2E2EB]
+
+          sm:text-[22px]
+        "
+      >
+        {item.title}
+      </h3>
+
+      <p
+        className="
+          mt-3 max-w-[400px]
+
+          text-[14px] font-normal
+          leading-[1.8]
+          tracking-[-0.01em]
+
+          text-[#A1ADB3]
+
+          lg:text-[15px]
+        "
+      >
+        {item.description}
+      </p>
+    </li>
   );
 }
 
@@ -373,107 +648,102 @@ function LeadershipPhilosophy({ reducedMotion }) {
     <section
       aria-labelledby="philosophy-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+
+        py-10
+
+        sm:py-14
+        lg:py-16
+        xl:py-20
       "
     >
-      <motion.div {...getReveal(reducedMotion)}>
-        <p
-          className="
-            mb-4 text-[11px] font-medium
-            uppercase tracking-[0.2em]
-            text-neutral-400
-          "
-        >
+      {/* Philosophy Heading */}
+
+      <motion.div
+        {...reveal(reducedMotion, 0, true)}
+        className="max-w-[1100px]"
+      >
+        <SectionLabel>
           Leadership Philosophy
-        </p>
+        </SectionLabel>
 
         <h2
           id="philosophy-heading"
           className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(28px,4vw,58px)]
-            font-medium leading-[1.12]
+            mt-5
+
+            text-[clamp(30px,3.8vw,56px)]
+            font-normal
+
+            leading-[1.15]
             tracking-[-0.045em]
+
+            text-[#F2F5F6]
+            text-balance
           "
         >
-          Engineering today.
-          <span className="text-neutral-500">
-            {" "}Exploring tomorrow.
+          Engineering today.{" "}
+
+          <span className="text-[#B2E2EB]">
+            Exploring tomorrow.
           </span>
         </h2>
       </motion.div>
 
-      <ul
+      {/* Philosophy Principles */}
+
+      <motion.ul
+        {...reveal(reducedMotion, 0.08, true)}
         className="
-          mt-8 grid grid-cols-1 gap-8
-          sm:mt-10 sm:grid-cols-3
-          lg:gap-16
+          mt-9 grid grid-cols-1
+
+          gap-x-6 gap-y-6
+
+          sm:mt-12
+          md:grid-cols-3
+          md:gap-8
+
+          lg:gap-12
+          xl:gap-16
         "
       >
-        {PRINCIPLES.map(
-          ({ title, description, icon: Icon }, index) => (
-            <motion.li
-              key={title}
-              {...getReveal(
-                reducedMotion,
-                index * 0.1
-              )}
-              className="group"
-            >
-              <Icon
-                size={40}
-                strokeWidth={1.2}
-                aria-hidden="true"
-                className="
-                  mb-4 text-neutral-400
-                  transition-colors duration-200
-                  group-hover:text-white
-                "
-              />
-
-              <h3
-                className="
-                  font-['Space_Grotesk',sans-serif]
-                  text-xl font-medium
-                  tracking-tight sm:text-2xl
-                "
-              >
-                {title}
-              </h3>
-
-              <p
-                className="
-                  mt-3 max-w-[400px]
-                  text-sm leading-[1.8]
-                  text-neutral-400
-                  sm:text-[15px]
-                "
-              >
-                {description}
-              </p>
-            </motion.li>
-          )
-        )}
-      </ul>
+        {PRINCIPLES.map((item) => (
+          <PrincipleItem
+            key={item.title}
+            item={item}
+          />
+        ))}
+      </motion.ul>
     </section>
   );
 }
 
 /* ========================================
-   Leadership Page
+   Main Leadership Page
 ======================================== */
 
 export default function Leadership() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="w-full bg-[#090909] text-[#F5F5F5]">
+    <div
+      className="
+        relative w-full
+
+        bg-[#101619]
+        text-[#F2F5F6]
+
+        font-['Manrope_Variable',sans-serif]
+      "
+    >
       <div
         className="
-          mx-auto w-full max-w-[1600px]
-          px-5 sm:px-8
-          lg:px-16 xl:px-20
+          mx-auto w-full max-w-[1800px]
+
+          px-5
+          sm:px-8
+          lg:px-12
+          xl:px-16
         "
       >
         <LeadershipHero

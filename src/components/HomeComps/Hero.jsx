@@ -1,14 +1,12 @@
-import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { FiArrowUpRight } from "react-icons/fi";
 
-import { ArrowUpRight } from "lucide-react";
+import "@fontsource-variable/manrope";
 
-const NAVBAR_HEIGHT = 76;
+const EASE = [0.22, 1, 0.36, 1];
+
+const EYE_IMAGE =
+  `${import.meta.env.BASE_URL}images/cybernetic-eye.webp`;
 
 const WHATSAPP_URL =
   "https://wa.me/918490007820?text=" +
@@ -17,429 +15,340 @@ const WHATSAPP_URL =
   );
 
 /* ========================================
-   Company Introduction
+   Animation Configuration
 ======================================== */
 
-function Introduction() {
-  return (
-    <h1
-      id="hero-heading"
-      className="
-        mx-auto max-w-[1100px]
-        text-center
-        font-['Space_Grotesk',sans-serif]
-        text-[clamp(24px,3.2vw,50px)]
-        font-medium leading-[1.3]
-        tracking-[-0.045em]
-        text-[#F5F5F5]
-        text-balance
-      "
-    >
-      Aetosmic builds custom software,
-      AI and cybersecurity solutions.{" "}
+function reveal(reducedMotion, delay = 0) {
+  return {
+    initial: reducedMotion
+      ? false
+      : { opacity: 0, y: 12 },
 
-      <span className="text-[#929292]">
-        Researching the next generation
-        of technology.
-      </span>
-    </h1>
-  );
+    animate: {
+      opacity: 1,
+      y: 0,
+    },
+
+    transition: {
+      duration: reducedMotion ? 0 : 0.65,
+      delay: reducedMotion ? 0 : delay,
+      ease: EASE,
+    },
+  };
 }
 
 /* ========================================
-   Customized Chat Button
+   Hero Background
 ======================================== */
 
-function ChatButton() {
-  return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Aetosmic on WhatsApp"
-      className="
-        group inline-flex shrink-0
-        items-center gap-4
-
-        rounded-full
-        border border-[#303030]
-        bg-[#171717]
-        py-1.5 pl-5 pr-1.5
-        text-[#F5F5F5]
-
-        transition-colors duration-300
-        hover:bg-[#242424]
-        hover:border-neutral-600
-
-        focus-visible:outline-2
-        focus-visible:outline-offset-4
-        focus-visible:outline-white
-
-        sm:gap-6 sm:pl-6
-      "
-    >
-      {/* Waterfall text */}
-
-      <span
-        className="
-          relative h-5 overflow-hidden
-          whitespace-nowrap
-          text-[13px] font-medium
-          sm:text-[14px]
-        "
-      >
-        <span
-          className="
-            block h-5 leading-5
-            transition-transform duration-300
-            group-hover:-translate-y-full
-            motion-reduce:transform-none
-            motion-reduce:translate-y-0
-          "
-        >
-          Chat with us
-        </span>
-
-        <span
-          aria-hidden="true"
-          className="
-            absolute left-0 top-full
-            h-5 leading-5
-            transition-transform duration-300
-            group-hover:-translate-y-full
-            motion-reduce:hidden
-          "
-        >
-          Chat with us
-        </span>
-      </span>
-
-      {/* Arrow */}
-
-      <span
-        className="
-          flex h-10 w-10 shrink-0
-          items-center justify-center
-          rounded-full
-          bg-[#F5F5F5] text-[#090909]
-          sm:h-11 sm:w-11
-        "
-      >
-        <ArrowUpRight
-          size={19}
-          strokeWidth={1.6}
-          aria-hidden="true"
-          className="
-            transition-transform duration-300
-            group-hover:-translate-y-0.5
-            group-hover:translate-x-0.5
-            motion-reduce:transform-none
-            motion-reduce:translate-0
-          "
-        />
-      </span>
-    </a>
-  );
-}
-/* ========================================
-   Metallic Glass Wordmark
-======================================== */
-function GlassWordmark() {
-  return (
-    <svg
-      viewBox="0 0 1000 180"
-      aria-hidden="true"
-      className="
-        pointer-events-none
-        relative z-10
-        block h-auto w-[94%]
-        select-none
-      "
-    >
-      <defs>
-        <linearGradient
-          id="hero-dark-wordmark"
-          x1="0%"
-          y1="0%"
-          x2="0%"
-          y2="100%"
-        >
-          <stop offset="0%" stopColor="#414141" />
-          <stop offset="50%" stopColor="#292929" />
-          <stop offset="100%" stopColor="#171717" />
-        </linearGradient>
-      </defs>
-
-      <text
-        x="500"
-        y="148"
-        textAnchor="middle"
-        textLength="980"
-        lengthAdjust="spacingAndGlyphs"
-        fill="url(#hero-dark-wordmark)"
-        stroke="#505050"
-        strokeWidth="0.6"
-        className="
-          font-['Space_Grotesk',sans-serif]
-          text-[160px] font-bold
-        "
-      >
-        AETOSMIC
-      </text>
-    </svg>
-  );
-}
-/* ========================================
-   Lightweight Metallic Screen
-======================================== */
-
-function LiquidScreen({
-  contentVisibility = "visible",
-}) {
+function HeroBackground() {
   return (
     <div
+      aria-hidden="true"
       className="
-        relative isolate flex
-        h-full w-full
-        items-center justify-center
-        overflow-hidden
-        bg-[#0C0C0C]
-        ring-1 ring-inset ring-[#222222]
+        pointer-events-none absolute inset-0
+        bg-[radial-gradient(ellipse_at_50%_40%,#20292E_0%,#141B1F_45%,#0B0F12_100%)]
       "
     >
-      {/* Top screen information */}
-
       <div
         className="
-          absolute left-[5%] right-[5%]
-          top-[6%] z-20
-          flex items-center justify-between gap-4
+          absolute inset-x-0 bottom-0 h-[15%]
+          bg-linear-to-t
+          from-[#090909] to-transparent
         "
-      >
-        <div
-          aria-hidden="true"
-          className="
-            flex items-center gap-2
-            text-[10px] font-medium
-            tracking-[0.18em]
-            text-neutral-400
-            sm:text-[12px]
-          "
-        >
-          <span
-            className="
-              h-1.5 w-1.5
-              rounded-full bg-neutral-500
-            "
-          />
-
-          AETOSMIC
-        </div>
-
-        <span
-          className="
-            hidden text-[10px]
-            font-medium tracking-[0.15em]
-            text-neutral-400 sm:block
-          "
-        >
-          ENGINEERED FOR TOMORROW
-        </span>
-      </div>
-
-      {/* Dark brand typography */}
-
-      <GlassWordmark />
-
-      {/* Bottom screen content */}
-
-      <motion.div
-        style={{
-          visibility: contentVisibility,
-        }}
-        className="
-          absolute bottom-[6%]
-          left-[5%] right-[5%]
-          z-20 flex flex-wrap
-          items-end justify-between gap-3
-        "
-      >
-        <p
-          className="
-            text-[11px] font-medium
-            leading-relaxed text-neutral-400
-            sm:text-[15px]
-          "
-        >
-          Technology.
-          <br />
-          Without boundaries.
-        </p>
-
-        <ChatButton />
-      </motion.div>
+      />
     </div>
   );
 }
 
 /* ========================================
-   Reduced Motion Layout
+   Top Information
 ======================================== */
 
-function StaticHero() {
+function HeroInformation({ reducedMotion }) {
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="w-full bg-[#090909]"
+    <motion.div
+      {...reveal(reducedMotion)}
+      className="
+        relative z-30 flex items-center
+        justify-between gap-4
+      "
     >
-      <div
+      <span
         className="
-          flex min-h-[calc(100svh-76px)]
-          items-center justify-center
-          px-6 py-12
-          sm:px-12 lg:px-20
+          text-[9px] font-medium uppercase
+          tracking-[0.14em] text-[#A1ADB3]
+          sm:text-[11px]
         "
       >
-        <Introduction />
-      </div>
+        Independent technology company
+      </span>
 
-      <div
-        className="
-          mx-auto h-[65svh]
-          min-h-[320px]
-          max-w-[1600px]
-          px-3 pb-3
-          sm:px-6 lg:px-10
-        "
-      >
-        <LiquidScreen />
+      <div className="hidden items-center gap-3 sm:flex">
+        <span className="h-px w-6 bg-[#A9DCE6]" />
+
+        <span
+          className="
+            text-[10px] font-medium uppercase
+            tracking-[0.15em] text-[#D4DDE1]
+          "
+        >
+          Designed for a smarter digital world
+        </span>
+
+        <span className="h-px w-6 bg-[#A9DCE6]" />
       </div>
-    </section>
+    </motion.div>
   );
 }
 
 /* ========================================
-   Scroll Driven Hero
+   Full Width Brand Typography
 ======================================== */
-function ScrollHero() {
-  const sectionRef = useRef(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: [
-      `start ${NAVBAR_HEIGHT}px`,
-      "end end",
-    ],
-  });
-
-  // Introduction fades out on scroll.
-  const introOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.15, 0.65],
-    [1, 1, 0]
-  );
-
-  const introY = useTransform(
-    scrollYProgress,
-    [0, 0.8],
-    [0, -40]
-  );
-
-  // Screen is partially visible initially.
-  const screenY = useTransform(
-    scrollYProgress,
-    [0, 0.85, 1],
-    ["60%", "0%", "0%"]
-  );
-
-  // Screen expands horizontally.
-  const screenWidth = useTransform(
-    scrollYProgress,
-    [0, 0.4, 0.85, 1],
-    ["75%", "90%", "100%", "100%"]
-  );
-
-  // Corners become square as the screen expands.
-  const screenRadius = useTransform(
-    scrollYProgress,
-    [0, 0.85],
-    [24, 0]
-  );
-
-  // Prevent interaction until the bottom content is visible.
-  const contentVisibility = useTransform(
-    scrollYProgress,
-    (progress) =>
-      progress >= 0.85 ? "visible" : "hidden"
-  );
-
+function BrandTypography({ reducedMotion }) {
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="hero-heading"
+    <motion.div
+      {...reveal(reducedMotion, 0.05)}
+      aria-hidden="true"
       className="
-        relative isolate w-full
-        h-[calc(145svh-76px)]
-        bg-[#090909] text-white
-        sm:h-[calc(155svh-76px)]
+        pointer-events-none relative z-10
+        w-full select-none
       "
     >
-      {/* Sticky viewport */}
+      <svg
+        viewBox="0 0 1000 155"
+        className="block h-auto w-full"
+      >
+        <defs>
+          <linearGradient
+            id="aetosmic-hero-silver"
+            x1="0%"
+            y1="0%"
+            x2="0%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stopColor="#E3E8EB"
+            />
 
-      <div
+            <stop
+              offset="100%"
+              stopColor="#A0ADB5"
+            />
+          </linearGradient>
+        </defs>
+
+        <text
+          x="500"
+          y="136"
+          textAnchor="middle"
+          textLength="990"
+          lengthAdjust="spacingAndGlyphs"
+          fill="url(#aetosmic-hero-silver)"
+          className="
+            font-['Manrope_Variable',sans-serif]
+            text-[165px]
+            font-extrabold
+            tracking-[-4px]
+          "
+        >
+          AETOSMIC
+        </text>
+      </svg>
+    </motion.div>
+  );
+}
+
+/* ========================================
+   Cybernetic Eye
+======================================== */
+
+function CyberneticEye({ reducedMotion }) {
+  return (
+    <motion.div
+      initial={
+        reducedMotion
+          ? false
+          : {
+              opacity: 0,
+              scale: 0.96,
+              y: 8,
+            }
+      }
+      animate={{
+        opacity: 1,
+        scale: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.85,
+        delay: reducedMotion ? 0 : 0.1,
+        ease: EASE,
+      }}
+      className="
+        pointer-events-none relative
+        flex h-full w-full
+        items-center justify-center
+      "
+    >
+      <img
+        src={EYE_IMAGE}
+        alt=""
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+        draggable={false}
         className="
-          sticky top-[76px]
-          h-[calc(100svh-76px)]
-          w-full overflow-hidden
+          block w-full
+          max-w-[850px]
+
+          max-h-[28svh]
+          sm:max-h-[34svh]
+          lg:max-h-[48svh]
+
+          select-none object-contain
+        "
+      />
+    </motion.div>
+  );
+}
+
+/* ========================================
+   Company Introduction
+======================================== */
+
+function HeroIntroduction({ reducedMotion }) {
+  return (
+    <motion.div
+      {...reveal(reducedMotion, 0.15)}
+      className="
+        relative z-30
+        w-full max-w-[400px]
+      "
+    >
+      {/* Proper heading typography */}
+
+      <h1
+        id="hero-heading"
+        className="
+          font-normal
+          text-[clamp(27px,3.1vw,48px)]
+
+          leading-[1.12]
+          tracking-[-0.045em]
+
+          text-[#F2F5F6]
+
+          lg:text-[clamp(27px,min(2.65vw,5.5svh),46px)]
         "
       >
-        {/* Company introduction */}
+        <span className="block">
+          Building
+        </span>{" "}
 
-        <motion.div
-          style={{
-            opacity: introOpacity,
-            y: introY,
-          }}
+        <span className="block">
+          Intelligent Digital
+        </span>{" "}
+
+        <span className="block text-[#B2E2EB]">
+          Experiences
+        </span>
+      </h1>
+
+      {/* Accent line */}
+
+      <span
+        aria-hidden="true"
+        className="
+          mt-4 block h-[2px] w-10
+          bg-[#A9DCE6]
+          lg:mt-5
+        "
+      />
+
+      {/* Company description */}
+
+      <p
+        className="
+          mt-4 max-w-[340px]
+
+          text-[12px] font-normal
+          leading-[1.7]
+          tracking-[-0.01em]
+
+          text-[#B9C4CA]
+
+          sm:text-[13px]
+          xl:text-[14px]
+        "
+      >
+        Custom software, AI and cybersecurity
+        solutions that help ambitious organizations
+        build, scale and stay secure in a
+        digital-first world.
+      </p>
+    </motion.div>
+  );
+}
+
+/* ========================================
+   Project Button
+======================================== */
+
+function ProjectButton({ reducedMotion }) {
+  return (
+    <motion.div
+      {...reveal(reducedMotion, 0.2)}
+      className="
+        relative z-30 flex items-center
+        lg:justify-end
+      "
+    >
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="
+          group inline-flex min-h-12
+
+          items-center justify-center
+          gap-4 whitespace-nowrap
+
+          rounded-full bg-[#B2E2EB]
+
+          px-5 py-3
+          sm:px-6
+
+          text-[13px] font-semibold
+          text-[#101619]
+
+          transition-colors duration-200
+          hover:bg-[#D0EFF4]
+
+          focus-visible:outline-2
+          focus-visible:outline-offset-4
+          focus-visible:outline-[#B2E2EB]
+        "
+      >
+        Start Your Project
+
+        <FiArrowUpRight
+          size={18}
+          aria-hidden="true"
           className="
-            absolute inset-x-0 top-0
-            flex h-[60%]
-            items-center justify-center
-            px-6 sm:px-12 lg:px-20
+            transition-transform duration-200
+
+            group-hover:-translate-y-0.5
+            group-hover:translate-x-0.5
+
+            motion-reduce:transition-none
+            motion-reduce:translate-0
           "
-        >
-          <Introduction />
-        </motion.div>
-
-        {/* Screen vertical movement */}
-
-        <motion.div
-          style={{
-            y: screenY,
-          }}
-          className="
-            absolute inset-0 z-20
-            flex items-center justify-center
-          "
-        >
-          {/* Screen horizontal expansion */}
-
-          <motion.div
-            style={{
-              width: screenWidth,
-              borderRadius: screenRadius,
-            }}
-            className="
-              relative h-full
-              shrink-0 overflow-hidden
-            "
-          >
-            <LiquidScreen
-              contentVisibility={contentVisibility}
-            />
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
+        />
+      </a>
+    </motion.div>
   );
 }
 
@@ -450,7 +359,147 @@ function ScrollHero() {
 export default function Hero() {
   const reducedMotion = useReducedMotion();
 
-  return reducedMotion
-    ? <StaticHero />
-    : <ScrollHero />;
+  return (
+    <section
+      aria-labelledby="hero-heading"
+      className="
+        relative isolate w-full
+        overflow-hidden
+
+        bg-[#101619] text-white
+        font-['Manrope_Variable',sans-serif]
+      "
+    >
+      <HeroBackground />
+
+      {/* Viewport-constrained hero container */}
+
+      <div
+        className="
+          relative mx-auto
+          flex w-full max-w-[1800px]
+          flex-col
+
+          min-h-[calc(100svh-69px)]
+
+          px-5 pb-6 pt-5
+          sm:px-8
+
+          lg:min-h-[calc(100svh-77px)]
+          lg:px-12 lg:pb-8 lg:pt-7
+
+          xl:px-16
+
+          [@media(min-width:1024px)_and_(min-height:650px)]:h-[calc(100svh-77px)]
+          [@media(min-width:1024px)_and_(min-height:650px)]:min-h-0
+        "
+      >
+        {/* Small top information */}
+
+        <HeroInformation
+          reducedMotion={reducedMotion}
+        />
+
+        {/* Oversized AETOSMIC typography */}
+
+        <div
+          className="
+            relative shrink-0
+
+            mt-5 sm:mt-7
+            lg:mt-[clamp(16px,4svh,36px)]
+          "
+        >
+          <BrandTypography
+            reducedMotion={reducedMotion}
+          />
+        </div>
+
+        {/* Main visual composition */}
+
+        <div
+          className="
+            relative flex min-h-0
+            flex-1 flex-col
+
+            lg:grid
+            lg:grid-cols-[28%_44%_28%]
+            lg:items-center
+
+            [@media(min-width:1024px)_and_(max-height:649px)]:min-h-[300px]
+          "
+        >
+          {/* Cybernetic eye */}
+
+          <div
+            className="
+              relative z-20 mx-auto
+
+              -mt-1 w-full
+              max-w-[680px]
+
+              sm:-mt-3
+
+              lg:absolute
+              lg:inset-y-0
+              lg:left-1/2
+
+              lg:mt-0
+              lg:w-[55%]
+              lg:max-w-[850px]
+
+              lg:-translate-x-1/2
+              lg:-translate-y-[4%]
+            "
+          >
+            <CyberneticEye
+              reducedMotion={reducedMotion}
+            />
+          </div>
+
+          {/* Left introduction */}
+
+          <div
+            className="
+              relative z-30
+
+              mt-4 sm:mt-5
+
+              lg:col-start-1
+              lg:row-start-1
+
+              lg:mt-0
+              lg:self-center
+              lg:pr-3
+            "
+          >
+            <HeroIntroduction
+              reducedMotion={reducedMotion}
+            />
+          </div>
+
+          {/* Right project button */}
+
+          <div
+            className="
+              relative z-30
+
+              mt-5
+
+              lg:col-start-3
+              lg:row-start-1
+
+              lg:mt-0
+              lg:self-end
+              lg:pb-[clamp(12px,5svh,48px)]
+            "
+          >
+            <ProjectButton
+              reducedMotion={reducedMotion}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

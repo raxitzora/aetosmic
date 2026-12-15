@@ -12,9 +12,8 @@ import {
   FiTablet,
   FiActivity,
   FiPlay,
-  FiEye,
-  FiCheckCircle,
   FiZap,
+  FiCheckCircle,
 } from "react-icons/fi";
 
 import {
@@ -25,6 +24,19 @@ import {
   FaJs,
 } from "react-icons/fa";
 
+import {
+  SiNextdotjs,
+  SiVite,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
+
+import "@fontsource-variable/manrope";
+
+/* ========================================
+   Configuration
+======================================== */
+
 const EASE = [0.22, 1, 0.36, 1];
 
 const WHATSAPP_URL =
@@ -33,312 +45,235 @@ const WHATSAPP_URL =
     "Hello Aetosmic, I would like to discuss a design engineering project."
   );
 
+const SECTION_CLASS =
+  "border-t border-[#29363C] py-9 sm:py-12 lg:py-14";
+
+const FOCUS_CLASS =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B2E2EB]";
+
 /* ========================================
    Design Engineering Capabilities
 ======================================== */
 
 const CAPABILITIES = [
   {
-    id: "ui-ux",
-    title: "UI / UX Engineering",
-    label: "EXPERIENCE DESIGN",
+    title: "Digital Product Design",
     icon: FiGrid,
     description:
-      "Designing intuitive digital experiences through visual hierarchy, information architecture and user-centered interaction patterns.",
-    features: [
-      "Interface design",
-      "User experience architecture",
-      "Wireframing and prototyping",
-      "Interaction patterns",
+      "Design intuitive experiences for SaaS platforms, AI applications and business products.",
+    technologies: [
+      "UI / UX",
+      "Prototyping",
+      "Product Strategy",
     ],
   },
   {
-    id: "design-systems",
     title: "Design Systems",
-    label: "SYSTEMATIC DESIGN",
     icon: FiLayers,
     description:
-      "Engineering reusable visual systems that maintain consistency across applications, platforms and product experiences.",
-    features: [
-      "Design tokens",
-      "Component libraries",
-      "Typography and color systems",
-      "Scalable UI architecture",
+      "Build consistent and scalable visual foundations across digital products.",
+    technologies: [
+      "Design Tokens",
+      "Component Libraries",
+      "Typography",
     ],
   },
   {
-    id: "motion",
-    title: "Motion & Interaction Design",
-    label: "INTERACTIVE EXPERIENCES",
+    title: "Motion & Interaction",
     icon: FiActivity,
     description:
-      "Creating meaningful motion that communicates system behavior, guides attention and improves digital interactions.",
-    features: [
+      "Engineer meaningful animations and interactions that improve the user experience.",
+    technologies: [
       "Micro-interactions",
-      "Scroll-driven animations",
-      "Gesture-based interactions",
-      "Page transitions",
+      "Motion Design",
+      "Scroll Animations",
     ],
   },
   {
-    id: "creative-development",
     title: "Creative Development",
-    label: "DESIGN TO CODE",
     icon: FiCode,
     description:
-      "Translating visual concepts into functional interfaces through modern frontend technologies and creative engineering.",
-    features: [
-      "Custom frontend development",
-      "SVG illustrations",
-      "Interactive websites",
-      "Creative digital experiences",
+      "Transform design concepts into functional, expressive and production-ready interfaces.",
+    technologies: [
+      "Frontend Engineering",
+      "SVG",
+      "Creative Websites",
     ],
   },
   {
-    id: "responsive",
     title: "Responsive Engineering",
-    label: "ADAPTIVE INTERFACES",
     icon: FiSmartphone,
     description:
-      "Building flexible interfaces that adapt naturally across screen sizes, device capabilities and interaction methods.",
-    features: [
-      "Fluid typography",
-      "Responsive layout systems",
-      "Mobile-first development",
-      "Cross-device experiences",
+      "Build adaptive interfaces across screen sizes, devices and interaction methods.",
+    technologies: [
+      "Mobile First",
+      "Fluid Layouts",
+      "Adaptive UI",
     ],
   },
   {
-    id: "performance",
-    title: "Performance & Accessibility",
-    label: "EXPERIENCE QUALITY",
+    title: "Experience Optimization",
     icon: FiZap,
     description:
-      "Optimizing digital experiences for loading performance, responsiveness, accessibility and long-term usability.",
-    features: [
+      "Improve loading performance, accessibility, visual stability and usability.",
+    technologies: [
       "Core Web Vitals",
-      "Semantic HTML",
-      "Keyboard accessibility",
-      "Rendering optimization",
+      "Accessibility",
+      "Rendering Performance",
     ],
   },
 ];
 
 /* ========================================
-   Technology Stack
+   Technology Ecosystem
 ======================================== */
 
-const TECHNOLOGIES = [
+const TECHNOLOGY_GROUPS = [
   {
-    name: "Figma",
-    category: "Design",
-    icon: FaFigma,
-    description: "Interface design and prototyping",
-  },
-  {
-    name: "React",
-    category: "Development",
-    icon: FaReact,
-    description: "Component-driven UI engineering",
-  },
-  {
-    name: "Next.js",
-    category: "Development",
-    initials: "N",
-    description: "React application framework",
-  },
-  {
-    name: "Vite",
-    category: "Development",
-    initials: "V",
-    description: "Frontend development tooling",
-  },
-  {
-    name: "Tailwind CSS",
-    category: "Styling",
-    initials: "TW",
-    description: "Utility-based design implementation",
-  },
-  {
-    name: "CSS",
-    category: "Styling",
-    icon: FaCss3Alt,
-    description: "Layouts and visual systems",
-  },
-  {
-    name: "Motion",
-    category: "Animation",
-    initials: "M",
-    description: "Declarative interface animations",
-  },
-  {
-    name: "GSAP",
-    category: "Animation",
-    initials: "GS",
-    description: "Advanced animation timelines",
-  },
-  {
-    name: "SVG",
-    category: "Graphics",
+    title: "Design & Prototyping",
     icon: FiPenTool,
-    description: "Scalable vector graphics",
+    items: [
+      ["Figma", FaFigma, "#B2E2EB"],
+      ["Design Tokens", FiLayers],
+      ["Prototyping", FiGrid],
+    ],
   },
   {
-    name: "Canvas API",
-    category: "Graphics",
-    initials: "CA",
-    description: "Programmatic graphics rendering",
+    title: "Frontend Engineering",
+    icon: FiCode,
+    items: [
+      ["React", FaReact, "#61DAFB"],
+      ["Next.js", SiNextdotjs],
+      ["Vite", SiVite, "#A78BFA"],
+      ["TypeScript", SiTypescript, "#3178C6"],
+      ["JavaScript", FaJs, "#F7DF1E"],
+    ],
   },
   {
-    name: "JavaScript",
-    category: "Development",
-    icon: FaJs,
-    description: "Interactive application logic",
-  },
-  {
-    name: "HTML",
-    category: "Development",
-    icon: FaHtml5,
-    description: "Semantic interface structure",
-  },
-];
-
-const TECHNOLOGY_CATEGORIES = [
-  "All",
-  "Design",
-  "Development",
-  "Styling",
-  "Animation",
-  "Graphics",
-];
-
-/* ========================================
-   Design Engineering Process
-======================================== */
-
-const PROCESS = [
-  {
-    number: "01",
-    title: "Discover",
-    description:
-      "Understand the product, audience, business objectives and experience requirements.",
-  },
-  {
-    number: "02",
-    title: "Explore",
-    description:
-      "Explore creative directions, visual concepts, interface patterns and interaction possibilities.",
-  },
-  {
-    number: "03",
-    title: "Design",
-    description:
-      "Define typography, layouts, components, design tokens and high-fidelity interfaces.",
-  },
-  {
-    number: "04",
-    title: "Engineer",
-    description:
-      "Translate design into reusable, maintainable and responsive frontend components.",
-  },
-  {
-    number: "05",
-    title: "Refine",
-    description:
-      "Evaluate motion, accessibility, responsiveness, usability and visual consistency.",
-  },
-  {
-    number: "06",
-    title: "Deliver",
-    description:
-      "Release the experience with production-ready code and reusable design foundations.",
-  },
-];
-
-/* ========================================
-   Design Principles
-======================================== */
-
-const PRINCIPLES = [
-  {
-    title: "Form follows function.",
-    description:
-      "Visual decisions should support the purpose of the product, not distract from it.",
-    icon: FiPenTool,
-  },
-  {
-    title: "Motion with meaning.",
-    description:
-      "Animation should communicate change, provide feedback and establish spatial relationships.",
-    icon: FiActivity,
-  },
-  {
-    title: "Consistency through systems.",
-    description:
-      "Design tokens and reusable components create predictable, maintainable experiences.",
+    title: "Visual Engineering",
     icon: FiLayers,
+    items: [
+      ["Tailwind CSS", SiTailwindcss, "#38BDF8"],
+      ["CSS", FaCss3Alt, "#699EC8"],
+      ["HTML", FaHtml5, "#E98765"],
+      ["SVG", FiPenTool],
+    ],
   },
   {
-    title: "Accessibility by design.",
-    description:
-      "Interfaces should consider keyboard navigation, contrast, reduced motion and diverse user needs.",
-    icon: FiEye,
-  },
-  {
-    title: "Performance is experience.",
-    description:
-      "Loading speed, input responsiveness and visual stability are fundamental design considerations.",
-    icon: FiZap,
-  },
-  {
-    title: "Precision in implementation.",
-    description:
-      "The final product should preserve design intent while respecting technical constraints.",
-    icon: FiCheckCircle,
+    title: "Motion & Graphics",
+    icon: FiActivity,
+    items: [
+      ["Motion", FiActivity],
+      ["GSAP", FiZap, "#A8D897"],
+      ["Canvas API", FiGrid],
+      ["CSS Animations", FaCss3Alt],
+    ],
   },
 ];
 
 /* ========================================
-   Animation Configuration
+   Motion Configuration
 ======================================== */
 
-function getReveal(reducedMotion, delay = 0) {
+const EASINGS = [
+  {
+    name: "Linear",
+    css: "linear",
+    path: "M30 170L210 30",
+    description: "Constant movement throughout the animation.",
+  },
+  {
+    name: "Ease In",
+    css: "cubic-bezier(0.42,0,1,1)",
+    path: "M30 170C105.6 170 210 30 210 30",
+    description: "Starts slowly and gradually accelerates.",
+  },
+  {
+    name: "Ease Out",
+    css: "cubic-bezier(0,0,0.58,1)",
+    path: "M30 170C30 170 134.4 30 210 30",
+    description: "Responds quickly and finishes smoothly.",
+  },
+  {
+    name: "Custom Bézier",
+    css: "cubic-bezier(0.22,1,0.36,1)",
+    path: "M30 170C69.6 30 94.8 30 210 30",
+    description: "Fast initial response with a refined finish.",
+  },
+];
+
+/* ========================================
+   Responsive Device Configuration
+======================================== */
+
+const DEVICES = [
+  {
+    name: "Desktop",
+    icon: FiMonitor,
+    width: "100%",
+    columns: 3,
+    resolution: "1440px",
+  },
+  {
+    name: "Tablet",
+    icon: FiTablet,
+    width: "75%",
+    columns: 2,
+    resolution: "768px",
+  },
+  {
+    name: "Mobile",
+    icon: FiSmartphone,
+    width: "45%",
+    columns: 1,
+    resolution: "390px",
+  },
+];
+
+/* ========================================
+   Lightweight Animations
+======================================== */
+
+function reveal(reducedMotion, delay = 0, inView = false) {
+  if (reducedMotion) {
+    return { initial: false };
+  }
+
+  const visible = { opacity: 1, y: 0 };
+
   return {
-    initial: reducedMotion
-      ? false
-      : { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: 10 },
 
-    whileInView: {
-      opacity: 1,
-      y: 0,
-    },
-
-    viewport: {
-      once: true,
-      amount: 0.1,
-    },
+    ...(inView
+      ? {
+          whileInView: visible,
+          viewport: { once: true, amount: 0.1 },
+        }
+      : {
+          animate: visible,
+        }),
 
     transition: {
-      duration: reducedMotion ? 0 : 0.65,
-      delay: reducedMotion ? 0 : delay,
+      duration: 0.45,
+      delay,
       ease: EASE,
     },
   };
 }
 
 /* ========================================
-   Shared Section Components
+   Shared Typography
 ======================================== */
 
 function SectionLabel({ children }) {
   return (
-    <div className="mb-5 flex items-center gap-3">
+    <div className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="h-1.5 w-1.5 shrink-0 bg-neutral-400"
+        className="h-px w-6 shrink-0 bg-[#A9DCE6]"
       />
 
-      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-400 sm:text-[11px]">
+      <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#A9DCE6] sm:text-[11px]">
         {children}
       </span>
     </div>
@@ -350,74 +285,71 @@ function SectionHeading({
   label,
   children,
   description,
-  reducedMotion,
 }) {
   return (
-    <motion.div {...getReveal(reducedMotion)}>
-      {label && <SectionLabel>{label}</SectionLabel>}
+    <div className="max-w-[900px]">
+      <SectionLabel>{label}</SectionLabel>
 
       <h2
         id={id}
         className="
-          font-['Space_Grotesk',sans-serif]
-          text-[clamp(30px,4vw,58px)]
-          font-medium leading-[1.12]
+          mt-4 text-[clamp(28px,3.5vw,52px)]
+          font-normal leading-[1.15]
           tracking-[-0.045em]
+          text-[#F2F5F6] text-balance
         "
       >
         {children}
       </h2>
 
       {description && (
-        <p className="mt-4 max-w-[850px] text-[15px] leading-[1.8] text-neutral-400 sm:text-[17px]">
+        <p className="mt-3 max-w-[750px] text-[14px] leading-[1.8] text-[#A1ADB3] sm:text-[16px]">
           {description}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
 
 /* ========================================
-   Project Discussion Button
+   Project Button
 ======================================== */
 
-function ProjectButton() {
+function ProjectButton({
+  children = "Discuss your project",
+}) {
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="
-        group inline-flex w-fit items-center gap-5
-        rounded-full border border-[#333333]
-        bg-[#151515] py-1.5 pl-5 pr-1.5
-        text-sm font-medium text-white
-        transition-colors duration-300
-        hover:border-neutral-500 hover:bg-[#242424]
-        focus-visible:outline-2
-        focus-visible:outline-offset-4
-      "
+      className={`
+        group inline-flex min-h-12 w-fit max-w-full
+        items-center justify-center gap-4
+        rounded-full bg-[#B2E2EB]
+
+        px-5 py-3 sm:px-6
+
+        text-[13px] font-semibold text-[#101619]
+
+        transition-colors duration-200
+        hover:bg-[#D0EFF4]
+
+        ${FOCUS_CLASS}
+      `}
     >
-      <span className="relative h-5 overflow-hidden whitespace-nowrap">
-        <span className="block h-5 leading-5 transition-transform duration-300 group-hover:-translate-y-full motion-reduce:translate-y-0">
-          Discuss your project
-        </span>
+      {children}
 
-        <span
-          aria-hidden="true"
-          className="absolute left-0 top-full h-5 leading-5 transition-transform duration-300 group-hover:-translate-y-full motion-reduce:hidden"
-        >
-          Discuss your project
-        </span>
-      </span>
-
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-[#090909]">
-        <FiArrowUpRight
-          size={19}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:translate-0"
-        />
-      </span>
+      <FiArrowUpRight
+        size={18}
+        aria-hidden="true"
+        className="
+          shrink-0 transition-[translate] duration-200
+          motion-safe:group-hover:-translate-y-0.5
+          motion-safe:group-hover:translate-x-0.5
+          motion-reduce:transition-none
+        "
+      />
     </a>
   );
 }
@@ -426,85 +358,65 @@ function ProjectButton() {
    Typography Blueprint
 ======================================== */
 
-function TypographyBlueprint({ reducedMotion }) {
+function TypographyBlueprint() {
   return (
-    <motion.div
-      {...getReveal(reducedMotion, 0.1)}
-      className="
-        relative flex aspect-square min-w-0
-        flex-col justify-between overflow-hidden
-        border border-[#292929] bg-[#0D0D0D]
-        p-4 sm:p-6
-      "
-    >
-      <div className="flex justify-between gap-2 font-mono text-[9px] tracking-wider text-neutral-500">
-        <span>01 / TYPOGRAPHY</span>
-        <span>TYPE SYSTEM</span>
+    <div className="flex min-w-0 flex-col justify-between rounded-lg border border-[#29363C] bg-[#141B1F] p-4 sm:p-5">
+
+      <div className="flex justify-between gap-2 text-[10px] font-medium uppercase tracking-wider text-[#82969F]">
+        <span>01 / Typography</span>
+        <span>Type system</span>
       </div>
 
       <svg
-        viewBox="0 0 300 230"
+        viewBox="0 0 300 210"
         aria-hidden="true"
-        className="block w-full"
+        className="mx-auto block w-full max-w-[260px]"
       >
-        {[35, 85, 170, 210].map((y) => (
+        {[35, 85, 160, 195].map((y) => (
           <line
             key={y}
             x1="0"
             y1={y}
             x2="300"
             y2={y}
-            stroke="#444444"
+            stroke="#496069"
             strokeDasharray="4 5"
             strokeWidth="0.7"
           />
         ))}
 
         <path
-          d="M20 20V220 M280 20V220"
-          stroke="#444444"
+          d="M20 15V200M280 15V200"
+          stroke="#35474E"
           strokeDasharray="4 5"
           fill="none"
         />
 
-        <motion.text
+        <text
           x="150"
-          y="170"
+          y="160"
           textAnchor="middle"
-          fill="#DEDEDE"
-          fontSize="180"
+          fill="#E3E8EB"
+          fontSize="165"
           fontWeight="500"
-          letterSpacing="-12"
-          className="font-['Space_Grotesk',sans-serif]"
-          initial={
-            reducedMotion ? false : { opacity: 0, y: 10 }
-          }
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.8,
-          }}
+          letterSpacing="-10"
         >
           Aa
-        </motion.text>
+        </text>
 
-        <g
-          fontSize="8"
-          fill="#858585"
-          className="font-mono"
-        >
-          <text x="5" y="30">ASCENDER</text>
-          <text x="5" y="80">X-HEIGHT</text>
-          <text x="5" y="165">BASELINE</text>
-          <text x="5" y="225">DESCENDER</text>
+        <g fill="#82969F" fontSize="8">
+          <text x="5" y="29">ASCENDER</text>
+          <text x="5" y="79">X-HEIGHT</text>
+          <text x="5" y="154">BASELINE</text>
+          <text x="5" y="207">DESCENDER</text>
         </g>
       </svg>
 
-      <div className="flex items-center justify-between gap-2 font-mono text-[9px] text-neutral-500">
-        <span>SPACE GROTESK</span>
-        <span>FORM / 001</span>
+      <div className="flex justify-between text-[10px] text-[#A1ADB3]">
+        <span>Manrope Variable</span>
+        <span>400 — 800</span>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -512,160 +424,142 @@ function TypographyBlueprint({ reducedMotion }) {
    Geometry Blueprint
 ======================================== */
 
-function GeometryBlueprint({ reducedMotion }) {
+function GeometryBlueprint() {
   return (
-    <motion.div
-      {...getReveal(reducedMotion, 0.2)}
-      className="
-        relative flex aspect-square min-w-0
-        flex-col justify-between overflow-hidden
-        border border-[#292929] bg-[#0D0D0D]
-        p-4 sm:p-6
-      "
-    >
-      <div className="flex justify-between gap-2 font-mono text-[9px] tracking-wider text-neutral-500">
-        <span>02 / GEOMETRY</span>
-        <span>VECTOR SYSTEM</span>
+    <div className="flex min-w-0 flex-col justify-between rounded-lg border border-[#29363C] bg-[#141B1F] p-4 sm:p-5">
+
+      <div className="flex justify-between gap-2 text-[10px] font-medium uppercase tracking-wider text-[#82969F]">
+        <span>02 / Geometry</span>
+        <span>Vector system</span>
       </div>
 
       <svg
-        viewBox="0 0 300 230"
+        viewBox="0 0 300 210"
         aria-hidden="true"
-        className="block w-full"
+        className="mx-auto block w-full max-w-[260px]"
       >
-        {[50, 75, 100].map((radius) => (
+        {[45, 70, 95].map((radius) => (
           <circle
             key={radius}
             cx="150"
-            cy="115"
+            cy="105"
             r={radius}
-            stroke="#303030"
             fill="none"
+            stroke="#29363C"
           />
         ))}
 
         <rect
-          x="50"
+          x="60"
           y="15"
-          width="200"
-          height="200"
-          stroke="#444444"
+          width="180"
+          height="180"
+          fill="none"
+          stroke="#35474E"
+        />
+
+        <path
+          d="M60 195V15H150M240 15V195H150"
+          stroke="#82969F"
+          strokeDasharray="4 5"
           fill="none"
         />
 
         <path
-          d="M50 215V15H150 M250 15V215H150"
-          stroke="#777777"
-          strokeDasharray="5 5"
-          fill="none"
-        />
-
-        <motion.path
-          d="M50 215C50 15 250 215 250 15"
-          stroke="#DDDDDD"
+          d="M60 195C60 15 240 195 240 15"
+          stroke="#B2E2EB"
           strokeWidth="2"
           fill="none"
-          initial={
-            reducedMotion ? false : { pathLength: 0 }
-          }
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: reducedMotion ? 0 : 1.5,
-            ease: EASE,
-          }}
+          strokeLinecap="round"
         />
 
         {[
-          [50, 215],
-          [50, 15],
-          [250, 215],
-          [250, 15],
-        ].map(([x, y], index) => (
+          [60, 195],
+          [60, 15],
+          [240, 195],
+          [240, 15],
+        ].map(([x, y]) => (
           <rect
-            key={index}
+            key={`${x}-${y}`}
             x={x - 4}
             y={y - 4}
             width="8"
             height="8"
-            fill="#111111"
-            stroke="#BBBBBB"
+            fill="#141B1F"
+            stroke="#B2E2EB"
           />
         ))}
 
         <circle
           cx="150"
-          cy="115"
+          cy="105"
           r="5"
-          fill="#111111"
-          stroke="#BBBBBB"
+          fill="#141B1F"
+          stroke="#B2E2EB"
         />
       </svg>
 
-      <div className="flex items-center justify-between gap-2 font-mono text-[9px] text-neutral-500">
-        <span>CUBIC BÉZIER</span>
-        <span>FORM / 002</span>
+      <div className="flex justify-between text-[10px] text-[#A1ADB3]">
+        <span>Cubic Bézier</span>
+        <span>Vector geometry</span>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 /* ========================================
-   Component Blueprint
+   Interactive Component Blueprint
 ======================================== */
 
-function ComponentBlueprint({ reducedMotion }) {
+function ComponentBlueprint() {
   const [enabled, setEnabled] = useState(true);
-  const [value, setValue] = useState(65);
   const [pressed, setPressed] = useState(false);
+  const [value, setValue] = useState(65);
 
   return (
-    <motion.div
-      {...getReveal(reducedMotion, 0.3)}
-      className="
-        relative flex aspect-square min-w-0
-        flex-col justify-between overflow-hidden
-        border border-[#292929] bg-[#0D0D0D]
-        p-4 sm:p-6
-      "
-    >
-      <div className="flex justify-between gap-2 font-mono text-[9px] tracking-wider text-neutral-500">
-        <span>03 / COMPONENTS</span>
-        <span>UI SYSTEM</span>
+    <div className="flex min-w-0 flex-col justify-between gap-5 rounded-lg border border-[#29363C] bg-[#141B1F] p-4 sm:p-5">
+
+      <div className="flex justify-between gap-2 text-[10px] font-medium uppercase tracking-wider text-[#82969F]">
+        <span>03 / Components</span>
+        <span>UI system</span>
       </div>
 
-      <div className="space-y-5 sm:space-y-7">
+      <div className="space-y-5">
+
         {/* Interactive button */}
 
-        <motion.button
+        <button
           type="button"
-          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-          onClick={() => setPressed(!pressed)}
           aria-pressed={pressed}
-          className="
-            flex w-full cursor-pointer items-center
-            justify-between gap-3 rounded-full
-            bg-[#E5E5E5] py-2 pl-4 pr-2
-            text-xs font-medium text-[#090909]
-            focus-visible:outline-2
-            focus-visible:outline-offset-4
-          "
+          onClick={() => setPressed((previous) => !previous)}
+          className={`
+            flex min-h-11 w-full cursor-pointer
+            items-center justify-between gap-3
+            rounded-full bg-[#B2E2EB]
+
+            px-4 py-2
+            text-[12px] font-semibold text-[#101619]
+
+            transition-[scale,background-color] duration-150
+            hover:bg-[#D0EFF4]
+            motion-safe:active:scale-[0.98]
+
+            ${FOCUS_CLASS}
+          `}
         >
           {pressed ? "Interaction complete" : "Explore interaction"}
 
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#090909] text-white">
-            {pressed ? (
-              <FiCheckCircle size={15} />
-            ) : (
-              <FiArrowUpRight size={15} />
-            )}
-          </span>
-        </motion.button>
+          {pressed ? (
+            <FiCheckCircle size={17} aria-hidden="true" />
+          ) : (
+            <FiArrowUpRight size={17} aria-hidden="true" />
+          )}
+        </button>
 
-        {/* Interactive toggle */}
+        {/* Accessible switch */}
 
-        <div className="flex items-center justify-between gap-3 border-b border-[#252525] pb-4">
-          <span className="text-xs text-neutral-400">
+        <div className="flex items-center justify-between gap-3 border-b border-[#29363C] pb-3">
+          <span className="text-[12px] text-[#A1ADB3]">
             Component state
           </span>
 
@@ -674,38 +568,53 @@ function ComponentBlueprint({ reducedMotion }) {
             role="switch"
             aria-checked={enabled}
             aria-label="Toggle component state"
-            onClick={() => setEnabled(!enabled)}
+            onClick={() => setEnabled((previous) => !previous)}
             className={`
-              flex h-6 w-11 cursor-pointer items-center
-              rounded-full p-1 transition-colors
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              ${enabled ? "bg-neutral-300" : "bg-neutral-700"}
+              relative flex h-11 w-14 shrink-0
+              cursor-pointer items-center
+              rounded-full
+
+              ${FOCUS_CLASS}
             `}
           >
-            <motion.span
-              animate={{ x: enabled ? 20 : 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.2,
-              }}
-              className="block h-4 w-4 rounded-full bg-[#111111]"
-            />
+            <span
+              aria-hidden="true"
+              className={`
+                relative flex h-7 w-14 items-center
+                rounded-full p-1
+                transition-colors duration-200
+
+                ${enabled ? "bg-[#B2E2EB]" : "bg-[#35474E]"}
+              `}
+            >
+              <span
+                className={`
+                  h-5 w-5 rounded-full bg-[#101619]
+                  transition-[translate] duration-200
+                  motion-reduce:transition-none
+
+                  ${enabled ? "translate-x-7" : "translate-x-0"}
+                `}
+              />
+            </span>
           </button>
         </div>
 
-        {/* Interactive slider */}
+        {/* Variable control */}
 
         <div>
-          <div className="mb-3 flex justify-between text-xs text-neutral-400">
-            <label htmlFor="component-value">
+          <div className="mb-2 flex justify-between text-[12px] text-[#A1ADB3]">
+            <label htmlFor="component-variable">
               Variable
             </label>
 
-            <span className="font-mono">{value}%</span>
+            <span className="tabular-nums text-[#B2E2EB]">
+              {value}%
+            </span>
           </div>
 
           <input
-            id="component-value"
+            id="component-variable"
             type="range"
             min="0"
             max="100"
@@ -713,308 +622,186 @@ function ComponentBlueprint({ reducedMotion }) {
             onChange={(event) =>
               setValue(Number(event.target.value))
             }
-            className="w-full cursor-pointer accent-neutral-200"
+            className="h-7 w-full cursor-pointer accent-[#B2E2EB]"
           />
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 font-mono text-[9px] text-neutral-500">
-        <span>INTERACTIVE STATES</span>
-        <span>FORM / 003</span>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ========================================
-   Design Blueprint Collection
-======================================== */
-
-function DesignBlueprint({ reducedMotion }) {
-  return (
-    <div
-      className="
-        relative mt-12 overflow-hidden
-        border border-[#252525] p-4
-        sm:mt-16 sm:p-6 lg:p-8
-      "
-    >
-      {/* Lightweight static construction grid */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(#1c1c1c 1px, transparent 1px),
-            linear-gradient(90deg, #1c1c1c 1px, transparent 1px)
-          `,
-          backgroundSize: "28px 28px",
-          opacity: 0.45,
-        }}
-      />
-
-      <div className="relative">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-wider text-neutral-500">
-          <span>DESIGN ENGINEERING / EXPLORATION 001</span>
-          <span>FORM. FUNCTION. INTERACTION.</span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <TypographyBlueprint reducedMotion={reducedMotion} />
-
-          <GeometryBlueprint reducedMotion={reducedMotion} />
-
-          <ComponentBlueprint reducedMotion={reducedMotion} />
-        </div>
-      </div>
+      <p className="text-[10px] text-[#82969F]">
+        Interactive component states
+      </p>
     </div>
   );
 }
 
 /* ========================================
-   Design Engineering Hero
+   Design Hero
 ======================================== */
 
 function DesignHero({ reducedMotion }) {
-  const headings = [
-    "Designed with intent.",
-    "Engineered with precision.",
-  ];
-
   return (
     <section
       aria-labelledby="design-heading"
-      className="py-12 sm:py-16 lg:py-20"
+      className="py-10 sm:py-14 lg:py-16"
     >
-      <motion.div {...getReveal(reducedMotion)}>
+      <motion.div {...reveal(reducedMotion)}>
         <SectionLabel>
           Solutions / Design Engineering
         </SectionLabel>
-      </motion.div>
 
-      <div className="mx-auto max-w-[1150px] py-6 text-center sm:py-10">
-        <h1
-          id="design-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(34px,5.5vw,86px)]
-            font-medium leading-[1.08]
-            tracking-[-0.055em]
-            text-balance
-          "
-        >
-          {headings.map((heading, index) => (
-            <span
-              key={heading}
-              className={`block overflow-hidden ${
-                index === 1 ? "mt-2 text-[#858585]" : ""
-              }`}
-            >
-              <motion.span
-                initial={
-                  reducedMotion ? false : { y: "105%" }
-                }
-                animate={{ y: 0 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.85,
-                  delay: reducedMotion ? 0 : index * 0.12,
-                  ease: EASE,
-                }}
-                className="block pb-1"
-              >
-                {heading}
-              </motion.span>
+        <div className="mx-auto mt-7 max-w-[1100px] text-center sm:mt-10">
+
+          <h1
+            id="design-heading"
+            className="
+              text-[clamp(34px,5vw,76px)]
+              font-normal leading-[1.12]
+              tracking-[-0.05em]
+              text-[#F2F5F6] text-balance
+            "
+          >
+            Designed with intent.{" "}
+
+            <span className="block text-[#B2E2EB]">
+              Engineered with precision.
             </span>
-          ))}
-        </h1>
+          </h1>
 
-        <motion.div {...getReveal(reducedMotion, 0.25)}>
-          <p className="mx-auto mt-6 max-w-[800px] text-[15px] leading-[1.85] text-neutral-400 sm:text-[18px]">
-            At AETOSMIC, we combine visual design,
-            interaction design and frontend engineering
-            to create digital experiences where
-            aesthetics and functionality work together.
+          <p className="mx-auto mt-5 max-w-[720px] text-[15px] leading-[1.8] text-[#A1ADB3] sm:text-[17px]">
+            We combine digital product design, interaction
+            design and frontend engineering to create
+            intelligent, accessible and high-performance
+            experiences.
           </p>
 
-          <div className="mt-7 flex justify-center">
+          <div className="mt-6 flex justify-center">
             <ProjectButton />
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
 
-      <DesignBlueprint reducedMotion={reducedMotion} />
+      {/* Compact design blueprint */}
 
-      {/* Technical terminology */}
+      <motion.div
+        {...reveal(reducedMotion, 0.08)}
+        className="
+          mx-auto mt-9 grid max-w-[1250px]
+          grid-cols-1 gap-3
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {[
-          "UI / UX",
-          "DESIGN TOKENS",
-          "MOTION DESIGN",
-          "DESIGN SYSTEMS",
-          "CREATIVE DEVELOPMENT",
-          "FRONTEND ENGINEERING",
-        ].map((term) => (
-          <span
-            key={term}
-            className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-neutral-500"
-          >
-            <span className="h-1 w-1 bg-neutral-500" />
-            {term}
-          </span>
-        ))}
-      </div>
+          sm:mt-12 sm:grid-cols-2
+          lg:grid-cols-3
+        "
+      >
+        <TypographyBlueprint />
+        <GeometryBlueprint />
+        <ComponentBlueprint />
+      </motion.div>
     </section>
   );
 }
 
 /* ========================================
-   Design Engineering Capabilities
+   Capability Item
+======================================== */
+
+function CapabilityItem({ item }) {
+  const Icon = item.icon;
+
+  return (
+    <article className="group min-w-0 border-t border-[#29363C] pt-5 transition-colors duration-200 hover:border-[#A9DCE6]">
+
+      <Icon
+        size={34}
+        strokeWidth={1.4}
+        aria-hidden="true"
+        className="
+          mb-4 text-[#82969F]
+
+          transition-[color,translate] duration-250
+          group-hover:text-[#B2E2EB]
+
+          motion-safe:group-hover:-translate-y-1
+          motion-reduce:transition-none
+        "
+      />
+
+      <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.025em] text-[#E3E8EB] sm:text-[20px]">
+        {item.title}
+      </h3>
+
+      <p className="mt-3 text-[14px] leading-[1.75] text-[#A1ADB3] xl:text-[15px]">
+        {item.description}
+      </p>
+
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {item.technologies.map((technology) => (
+          <li
+            key={technology}
+            className="rounded border border-[#29363C] px-2.5 py-1.5 text-[11px] leading-relaxed text-[#B9C4CA]"
+          >
+            {technology}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/* ========================================
+   Design Capabilities
 ======================================== */
 
 function DesignCapabilities({ reducedMotion }) {
   return (
     <section
-      aria-labelledby="design-capabilities-heading"
-      className="border-t border-[#252525] py-10 sm:py-14 lg:py-16"
+      aria-labelledby="capabilities-heading"
+      className={SECTION_CLASS}
     >
-      <SectionHeading
-        id="design-capabilities-heading"
-        label="Design Engineering Disciplines"
-        description="From interface concepts to production-ready applications, we engineer experiences across visual systems, interaction and frontend technology."
-        reducedMotion={reducedMotion}
+      <motion.div {...reveal(reducedMotion, 0, true)}>
+        <SectionHeading
+          id="capabilities-heading"
+          label="Design Engineering"
+        >
+          Engineering digital{" "}
+
+          <span className="text-[#B2E2EB]">
+            experiences.
+          </span>
+        </SectionHeading>
+      </motion.div>
+
+      <motion.div
+        {...reveal(reducedMotion, 0.05, true)}
+        className="
+          mt-8 grid grid-cols-1
+          gap-x-7 gap-y-7
+
+          sm:grid-cols-2
+          lg:grid-cols-3
+          lg:gap-x-10 lg:gap-y-9
+        "
       >
-        Engineering digital experiences.
-      </SectionHeading>
-
-      <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
-        {CAPABILITIES.map((item, index) => {
-          const Icon = item.icon;
-
-          return (
-            <motion.article
-              key={item.id}
-              {...getReveal(
-                reducedMotion,
-                (index % 3) * 0.1
-              )}
-              className="group min-w-0"
-            >
-              <Icon
-                size={42}
-                aria-hidden="true"
-                className="
-                  mb-5 text-neutral-400
-                  transition-[transform,color] duration-300
-                  group-hover:-translate-y-1
-                  group-hover:text-white
-                  motion-reduce:translate-y-0
-                "
-              />
-
-              <p className="mb-3 font-mono text-[10px] tracking-wider text-neutral-500">
-                {item.label}
-              </p>
-
-              <h3 className="font-['Space_Grotesk',sans-serif] text-xl font-medium tracking-tight sm:text-[25px]">
-                {item.title}
-              </h3>
-
-              <p className="mt-3 text-[14px] leading-[1.8] text-neutral-400 sm:text-[15px]">
-                {item.description}
-              </p>
-
-              <ul className="mt-5 space-y-2.5">
-                {item.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-[13px] leading-relaxed text-neutral-400"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-[7px] h-1 w-1 shrink-0 bg-neutral-600"
-                    />
-
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </motion.article>
-          );
-        })}
-      </div>
+        {CAPABILITIES.map((item) => (
+          <CapabilityItem
+            key={item.title}
+            item={item}
+          />
+        ))}
+      </motion.div>
     </section>
   );
 }
 
 /* ========================================
-   Motion Laboratory Configuration
-======================================== */
-
-const EASINGS = [
-  {
-    id: "linear",
-    name: "Linear",
-    ease: "linear",
-    css: "linear",
-    path: "M30 170L210 30",
-    description:
-      "Constant movement without acceleration or deceleration.",
-  },
-  {
-    id: "ease-in",
-    name: "Ease In",
-    ease: [0.42, 0, 1, 1],
-    css: "cubic-bezier(0.42, 0, 1, 1)",
-    path: "M30 170C105.6 170 210 30 210 30",
-    description:
-      "A gradual start followed by faster movement.",
-  },
-  {
-    id: "ease-out",
-    name: "Ease Out",
-    ease: [0, 0, 0.58, 1],
-    css: "cubic-bezier(0, 0, 0.58, 1)",
-    path: "M30 170C30 170 134.4 30 210 30",
-    description:
-      "A responsive start with gradual deceleration.",
-  },
-  {
-    id: "ease-in-out",
-    name: "Ease In Out",
-    ease: [0.42, 0, 0.58, 1],
-    css: "cubic-bezier(0.42, 0, 0.58, 1)",
-    path: "M30 170C105.6 170 134.4 30 210 30",
-    description:
-      "Smooth acceleration and deceleration.",
-  },
-  {
-    id: "custom",
-    name: "Custom Bézier",
-    ease: [0.22, 1, 0.36, 1],
-    css: "cubic-bezier(0.22, 1, 0.36, 1)",
-    path: "M30 170C69.6 30 94.8 30 210 30",
-    description:
-      "A fast initial response followed by a soft, extended finish.",
-  },
-];
-
-/* ========================================
-   Interactive Motion Laboratory
+   Motion Laboratory
 ======================================== */
 
 function MotionLaboratory({ reducedMotion }) {
-  const [selectedEasing, setSelectedEasing] =
-    useState("custom");
-
-  const [duration, setDuration] = useState(800);
-
+  const [easing, setEasing] = useState(3);
+  const [duration, setDuration] = useState(600);
   const [animationKey, setAnimationKey] = useState(0);
 
-  const selected = EASINGS.find(
-    (item) => item.id === selectedEasing
-  );
+  const selected = EASINGS[easing];
 
   function replay() {
     setAnimationKey((previous) => previous + 1);
@@ -1023,82 +810,77 @@ function MotionLaboratory({ reducedMotion }) {
   return (
     <section
       aria-labelledby="motion-heading"
-      className="border-t border-[#252525] py-10 sm:py-14 lg:py-16"
+      className={SECTION_CLASS}
     >
-      <SectionHeading
-        id="motion-heading"
-        label="Interactive Experiment / 001"
-        description="Motion is not decoration. Explore how duration and easing change the perception and behavior of an interface."
-        reducedMotion={reducedMotion}
-      >
-        The motion laboratory.
-      </SectionHeading>
+      <motion.div {...reveal(reducedMotion, 0, true)}>
+        <SectionHeading
+          id="motion-heading"
+          label="Interactive Engineering / 01"
+          description="Explore how timing and easing influence the behavior of a digital interface."
+        >
+          Motion with{" "}
 
-      <div className="mt-9 grid gap-8 border border-[#292929] bg-[#0D0D0D] p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <span className="text-[#B2E2EB]">
+            meaning.
+          </span>
+        </SectionHeading>
+      </motion.div>
+
+      <div className="mt-7 grid gap-7 rounded-xl border border-[#29363C] bg-[#141B1F] p-5 sm:p-7 lg:grid-cols-2 lg:gap-12">
+
         {/* Animation controls */}
 
-        <div>
-          <p className="mb-4 font-mono text-[10px] tracking-wider text-neutral-500">
-            EASING FUNCTION
+        <div className="min-w-0">
+
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-[#82969F]">
+            Easing function
           </p>
 
           <div
             role="group"
             aria-label="Select animation easing"
-            className="space-y-2"
+            className="grid grid-cols-2 gap-2"
           >
-            {EASINGS.map((item) => {
-              const active = selectedEasing === item.id;
+            {EASINGS.map((item, index) => (
+              <button
+                key={item.name}
+                type="button"
+                aria-pressed={easing === index}
+                onClick={() => {
+                  setEasing(index);
+                  replay();
+                }}
+                className={`
+                  min-h-11 cursor-pointer rounded-md
+                  border px-3 py-2.5
+                  text-left text-[12px] font-medium
 
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setSelectedEasing(item.id);
-                    replay();
-                  }}
-                  className={`
-                    flex w-full cursor-pointer
-                    items-center justify-between
-                    border px-4 py-3 text-left text-sm
-                    transition-colors duration-200
-                    focus-visible:outline-2
-                    focus-visible:outline-offset-2
-                    ${
-                      active
-                        ? "border-neutral-500 bg-[#1B1B1B] text-white"
-                        : "border-[#252525] text-neutral-400 hover:border-neutral-600"
-                    }
-                  `}
-                >
-                  {item.name}
+                  transition-colors duration-200
 
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      active
-                        ? "bg-neutral-200"
-                        : "bg-neutral-700"
-                    }`}
-                  />
-                </button>
-              );
-            })}
+                  ${FOCUS_CLASS}
+
+                  ${
+                    easing === index
+                      ? "border-[#82969F] bg-[#20292E] text-[#B2E2EB]"
+                      : "border-[#29363C] text-[#A1ADB3] hover:bg-[#182126]"
+                  }
+                `}
+              >
+                {item.name}
+              </button>
+            ))}
           </div>
 
-          {/* Duration control */}
+          {/* Duration */}
 
-          <div className="mt-7">
-            <div className="mb-3 flex items-center justify-between">
-              <label
-                htmlFor="motion-duration"
-                className="font-mono text-[10px] tracking-wider text-neutral-400"
-              >
-                DURATION
+          <div className="mt-6">
+            <div className="mb-2 flex justify-between gap-3 text-[12px] text-[#A1ADB3]">
+
+              <label htmlFor="motion-duration">
+                Duration
               </label>
 
-              <span className="font-mono text-xs text-neutral-300">
+              <span className="tabular-nums text-[#B2E2EB]">
                 {duration}ms
               </span>
             </div>
@@ -1107,46 +889,49 @@ function MotionLaboratory({ reducedMotion }) {
               id="motion-duration"
               type="range"
               min="200"
-              max="2000"
+              max="1500"
               step="100"
               value={duration}
               onChange={(event) =>
                 setDuration(Number(event.target.value))
               }
-              className="w-full cursor-pointer accent-neutral-200"
+              className="h-7 w-full cursor-pointer accent-[#B2E2EB]"
             />
           </div>
 
           <button
             type="button"
             onClick={replay}
-            className="
-              mt-6 flex cursor-pointer items-center gap-3
-              rounded-full bg-neutral-200 px-5 py-3
-              text-sm font-medium text-[#090909]
-              transition-colors hover:bg-white
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-            "
+            className={`
+              mt-5 inline-flex min-h-11 cursor-pointer
+              items-center gap-3 rounded-full
+              bg-[#B2E2EB] px-5 py-2.5
+              text-[12px] font-semibold text-[#101619]
+
+              transition-colors duration-200
+              hover:bg-[#D0EFF4]
+
+              ${FOCUS_CLASS}
+            `}
           >
             <FiPlay size={15} aria-hidden="true" />
             Replay animation
           </button>
+
+          <p className="mt-4 text-[13px] leading-relaxed text-[#A1ADB3]">
+            {selected.description}
+          </p>
         </div>
 
-        {/* Easing graph and motion preview */}
+        {/* Easing graph */}
 
         <div className="min-w-0">
-          <div className="flex items-center justify-between gap-3 font-mono text-[10px] tracking-wider text-neutral-500">
-            <span>ANIMATION PREVIEW</span>
-            <span>{selected.name.toUpperCase()}</span>
-          </div>
 
           <svg
             viewBox="0 0 240 200"
             role="img"
             aria-label={`${selected.name} easing curve`}
-            className="mx-auto mt-4 block w-full max-w-[330px]"
+            className="mx-auto block w-full max-w-[230px]"
           >
             {[30, 65, 100, 135, 170].map((y) => (
               <line
@@ -1155,7 +940,7 @@ function MotionLaboratory({ reducedMotion }) {
                 y1={y}
                 x2="210"
                 y2={y}
-                stroke="#292929"
+                stroke="#29363C"
               />
             ))}
 
@@ -1166,45 +951,33 @@ function MotionLaboratory({ reducedMotion }) {
                 y1="30"
                 x2={x}
                 y2="170"
-                stroke="#292929"
+                stroke="#29363C"
               />
             ))}
 
             <path
               d="M30 20V170H220"
-              stroke="#666666"
+              stroke="#82969F"
               fill="none"
             />
 
             <path
               d={selected.path}
-              stroke="#EEEEEE"
+              stroke="#B2E2EB"
               strokeWidth="2"
               fill="none"
               strokeLinecap="round"
             />
 
-            <circle
-              cx="30"
-              cy="170"
-              r="4"
-              fill="#DDDDDD"
-            />
-
-            <circle
-              cx="210"
-              cy="30"
-              r="4"
-              fill="#DDDDDD"
-            />
+            <circle cx="30" cy="170" r="3" fill="#B2E2EB" />
+            <circle cx="210" cy="30" r="3" fill="#B2E2EB" />
 
             <text
               x="120"
               y="192"
               textAnchor="middle"
               fontSize="8"
-              fill="#858585"
-              className="font-mono"
+              fill="#82969F"
             >
               TIME
             </text>
@@ -1215,47 +988,46 @@ function MotionLaboratory({ reducedMotion }) {
               transform="rotate(-90 12 100)"
               textAnchor="middle"
               fontSize="8"
-              fill="#858585"
-              className="font-mono"
+              fill="#82969F"
             >
               PROGRESS
             </text>
           </svg>
 
-          {/* Responsive animation track */}
+          {/* Transform-based animation track */}
 
-          <div className="mt-4 rounded-full border border-[#333333] bg-[#151515] p-2">
-            <div className="relative h-9">
-              <motion.div
-                key={animationKey}
-                initial={
-                  reducedMotion ? false : { left: "0%" }
-                }
-                animate={{
-                  left: "calc(100% - 36px)",
-                }}
-                transition={{
-                  duration: reducedMotion
-                    ? 0
-                    : duration / 1000,
-                  ease: selected.ease,
-                }}
-                className="
-                  absolute top-0 h-9 w-9
-                  rounded-full bg-[#E5E5E5]
-                "
-              />
-            </div>
+          <div className="mt-3 overflow-hidden rounded-full border border-[#35474E] bg-[#101619] p-2">
+
+            <motion.div
+              key={animationKey}
+              initial={
+                reducedMotion ? false : { x: "0%" }
+              }
+              animate={{ x: "100%" }}
+              transition={{
+                duration: reducedMotion ? 0 : duration / 1000,
+                ease:
+                  easing === 0
+                    ? "linear"
+                    : easing === 1
+                      ? [0.42, 0, 1, 1]
+                      : easing === 2
+                        ? [0, 0, 0.58, 1]
+                        : EASE,
+              }}
+              className="relative mr-8 h-8"
+            >
+              <span className="absolute left-0 top-0 h-8 w-8 rounded-full bg-[#B2E2EB]" />
+            </motion.div>
+
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-neutral-400">
-            {selected.description}
-          </p>
+          <div className="mt-3 rounded-md border border-[#29363C] bg-[#101619] p-3">
 
-          <div className="mt-4 overflow-x-auto border border-[#252525] bg-[#090909] p-4">
-            <code className="whitespace-nowrap font-mono text-[11px] text-neutral-400">
-              transition: {duration}ms {selected.css};
+            <code className="block break-all font-mono text-[11px] leading-relaxed text-[#A1ADB3]">
+              transition: transform {duration}ms {selected.css};
             </code>
+
           </div>
         </div>
       </div>
@@ -1264,89 +1036,66 @@ function MotionLaboratory({ reducedMotion }) {
 }
 
 /* ========================================
-   Responsive Layout Configuration
-======================================== */
-
-const DEVICES = [
-  {
-    id: "desktop",
-    name: "Desktop",
-    width: "100%",
-    resolution: "1440px",
-    columns: 3,
-    icon: FiMonitor,
-  },
-  {
-    id: "tablet",
-    name: "Tablet",
-    width: "72%",
-    resolution: "768px",
-    columns: 2,
-    icon: FiTablet,
-  },
-  {
-    id: "mobile",
-    name: "Mobile",
-    width: "42%",
-    resolution: "390px",
-    columns: 1,
-    icon: FiSmartphone,
-  },
-];
-
-/* ========================================
-   Responsive Layout Simulator
+   Responsive Laboratory
 ======================================== */
 
 function ResponsiveLaboratory({ reducedMotion }) {
-  const [device, setDevice] = useState("desktop");
+  const [device, setDevice] = useState(0);
 
-  const selected = DEVICES.find(
-    (item) => item.id === device
-  );
+  const selected = DEVICES[device];
 
   return (
     <section
       aria-labelledby="responsive-heading"
-      className="border-t border-[#252525] py-10 sm:py-14 lg:py-16"
+      className={SECTION_CLASS}
     >
-      <SectionHeading
-        id="responsive-heading"
-        label="Interactive Experiment / 002"
-        description="Responsive design is an adaptive system, not a collection of separate screen layouts. Explore how interface components reorganize across different device sizes."
-        reducedMotion={reducedMotion}
-      >
-        One experience. Every screen.
-      </SectionHeading>
+      <motion.div {...reveal(reducedMotion, 0, true)}>
+        <SectionHeading
+          id="responsive-heading"
+          label="Interactive Engineering / 02"
+          description="Adaptive interfaces engineered around different devices, screen sizes and interaction methods."
+        >
+          One experience.{" "}
 
-      <div className="mt-9 overflow-hidden border border-[#292929] bg-[#0D0D0D]">
+          <span className="text-[#B2E2EB]">
+            Every screen.
+          </span>
+        </SectionHeading>
+      </motion.div>
+
+      <div className="mt-7 overflow-hidden rounded-xl border border-[#29363C] bg-[#141B1F]">
+
         {/* Device controls */}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#252525] p-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#29363C] p-4">
+
           <div
             role="group"
             aria-label="Select preview device"
             className="flex flex-wrap gap-2"
           >
-            {DEVICES.map((item) => {
+            {DEVICES.map((item, index) => {
               const Icon = item.icon;
-              const active = item.id === device;
 
               return (
                 <button
-                  key={item.id}
+                  key={item.name}
                   type="button"
-                  aria-pressed={active}
-                  onClick={() => setDevice(item.id)}
+                  aria-pressed={device === index}
+                  onClick={() => setDevice(index)}
                   className={`
-                    flex cursor-pointer items-center gap-2
-                    px-3 py-2 text-xs
+                    flex min-h-11 cursor-pointer
+                    items-center gap-2 rounded-md
+                    px-3 py-2 text-[12px]
+
                     transition-colors duration-200
-                    focus-visible:outline-2
+
+                    ${FOCUS_CLASS}
+
                     ${
-                      active
-                        ? "bg-[#242424] text-white"
-                        : "text-neutral-500 hover:text-neutral-200"
+                      device === index
+                        ? "bg-[#20292E] text-[#B2E2EB]"
+                        : "text-[#A1ADB3] hover:bg-[#182126]"
                     }
                   `}
                 >
@@ -1357,122 +1106,129 @@ function ResponsiveLaboratory({ reducedMotion }) {
             })}
           </div>
 
-          <span className="font-mono text-[10px] text-neutral-500">
-            {selected.resolution} / SIMULATED VIEW
+          <span className="text-[11px] text-[#82969F]">
+            {selected.resolution} / Simulated view
           </span>
         </div>
 
-        {/* Responsive interface preview */}
+        {/* Responsive interface */}
 
-        <div className="flex min-h-[440px] items-start justify-center p-4 sm:p-8 lg:p-12">
-          <motion.div
-            animate={{ width: selected.width }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.6,
-              ease: EASE,
-            }}
+        <div className="flex min-h-[330px] items-start justify-center p-4 sm:p-7">
+
+          <div
+            style={{ width: selected.width }}
             className="
-              min-w-[min(100%,240px)] max-w-[900px]
-              overflow-hidden border border-[#444444]
-              bg-[#111111]
+              min-w-[min(100%,240px)]
+              max-w-[850px]
+
+              overflow-hidden rounded-md
+              border border-[#35474E]
+              bg-[#101619]
+
+              transition-[width] duration-300
+              motion-reduce:transition-none
             "
           >
-            {/* Mock browser bar */}
+            {/* Browser bar */}
 
-            <div className="flex items-center justify-between gap-2 border-b border-[#303030] p-3">
-              <div className="flex gap-1.5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#29363C] px-3 py-2.5">
+
+              <div
+                aria-hidden="true"
+                className="flex gap-1.5"
+              >
                 {[0, 1, 2].map((item) => (
                   <span
                     key={item}
-                    className="h-1.5 w-1.5 rounded-full bg-neutral-600"
+                    className="h-1.5 w-1.5 rounded-full bg-[#496069]"
                   />
                 ))}
               </div>
 
-              <span className="truncate font-mono text-[8px] text-neutral-500">
+              <span className="truncate text-[9px] text-[#82969F]">
                 design.aetosmic
               </span>
             </div>
 
-            {/* Mock interface navigation */}
+            {/* Preview navigation */}
 
-            <div className="flex items-center justify-between gap-3 border-b border-[#252525] p-4">
-              <span className="text-xs font-bold tracking-tight">
+            <div className="flex items-center justify-between gap-3 border-b border-[#29363C] p-3">
+
+              <span className="text-[12px] font-extrabold tracking-tight text-[#E3E8EB]">
                 AETOSMIC
               </span>
 
-              <div className="flex gap-2">
-                <span className="h-1 w-5 bg-neutral-600" />
-                <span className="h-1 w-5 bg-neutral-600" />
+              <div aria-hidden="true" className="flex gap-2">
+                <span className="h-1 w-4 bg-[#496069]" />
+                <span className="h-1 w-4 bg-[#496069]" />
               </div>
             </div>
 
-            {/* Mock hero */}
+            {/* Preview hero */}
 
-            <div className="px-4 py-9 text-center sm:px-6">
-              <p className="font-mono text-[8px] tracking-wider text-neutral-500">
-                DESIGN ENGINEERING
+            <div className="px-3 py-7 text-center">
+
+              <p className="text-[8px] uppercase tracking-wider text-[#82969F]">
+                Design engineering
               </p>
 
-              <p
-                className="
-                  mt-3 font-['Space_Grotesk',sans-serif]
-                  text-xl font-medium leading-tight
-                  tracking-tight sm:text-2xl
-                "
-              >
-                Form meets function.
+              <p className="mt-3 text-[clamp(18px,2.5vw,28px)] font-normal leading-tight tracking-[-0.04em] text-[#E3E8EB]">
+                Form meets{" "}
+                <span className="text-[#B2E2EB]">
+                  function.
+                </span>
               </p>
 
-              <div className="mx-auto mt-4 h-1 w-3/4 max-w-[250px] bg-[#333333]" />
+              <div className="mx-auto mt-4 h-1 w-3/4 max-w-[230px] rounded bg-[#29363C]" />
 
-              <div className="mx-auto mt-2 h-1 w-1/2 max-w-[180px] bg-[#333333]" />
+              <div className="mx-auto mt-2 h-1 w-1/2 max-w-[150px] rounded bg-[#29363C]" />
 
-              <div className="mx-auto mt-5 h-6 w-20 rounded-full bg-neutral-300" />
+              <div className="mx-auto mt-5 h-6 w-20 rounded-full bg-[#B2E2EB]" />
+
             </div>
 
-            {/* Adaptive components */}
+            {/* Adaptive component grid */}
 
             <div
-              className="grid gap-2 px-4 pb-5"
               style={{
                 gridTemplateColumns: `repeat(${selected.columns}, minmax(0, 1fr))`,
               }}
+              className="grid gap-2 px-3 pb-4"
             >
               {[1, 2, 3].map((item) => (
-                <motion.div
-                  layout={!reducedMotion}
+                <div
                   key={item}
-                  transition={{
-                    duration: reducedMotion ? 0 : 0.4,
-                  }}
-                  className="min-w-0 border border-[#303030] p-3"
+                  className="min-w-0 rounded border border-[#29363C] p-2"
                 >
-                  <div className="flex aspect-[2/1] items-center justify-center bg-[#1B1B1B]">
+                  <div className="flex aspect-[2/1] items-center justify-center rounded bg-[#182126]">
+
                     <FiGrid
-                      size={20}
+                      size={18}
                       aria-hidden="true"
-                      className="text-neutral-600"
+                      className="text-[#82969F]"
                     />
                   </div>
 
-                  <p className="mt-3 text-[10px] text-neutral-300">
+                  <p className="mt-2 text-[10px] leading-snug text-[#A1ADB3]">
                     Component 0{item}
                   </p>
 
-                  <div className="mt-2 h-1 w-3/4 bg-[#333333]" />
-                </motion.div>
+                  <div className="mt-2 h-1 w-3/4 rounded bg-[#29363C]" />
+
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#252525] px-5 py-4 font-mono text-[10px] text-neutral-500">
-          <span>ADAPTIVE INTERFACE SYSTEM</span>
-          <span>
-            {selected.columns} COLUMN
-            {selected.columns > 1 ? "S" : ""} /{" "}
-            {selected.name.toUpperCase()}
+        <div className="flex flex-wrap justify-between gap-3 border-t border-[#29363C] px-4 py-3 text-[10px] text-[#82969F]">
+
+          <span>Adaptive interface system</span>
+
+          <span aria-live="polite">
+            {selected.columns}{" "}
+            {selected.columns === 1 ? "column" : "columns"}{" "}
+            / {selected.name}
           </span>
         </div>
       </div>
@@ -1481,402 +1237,175 @@ function ResponsiveLaboratory({ reducedMotion }) {
 }
 
 /* ========================================
-   Design Technology Stack
+   Technology Category
 ======================================== */
 
-function DesignTechnologyStack({ reducedMotion }) {
-  const [category, setCategory] = useState("All");
+function TechnologyCategory({ group }) {
+  const GroupIcon = group.icon;
 
-  const filteredTechnologies =
-    category === "All"
-      ? TECHNOLOGIES
-      : TECHNOLOGIES.filter(
-          (item) => item.category === category
-        );
+  return (
+    <div className="min-w-0">
 
+      <div className="mb-4 flex items-center gap-3">
+
+        <GroupIcon
+          size={19}
+          aria-hidden="true"
+          className="shrink-0 text-[#A9DCE6]"
+        />
+
+        <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#E3E8EB]">
+          {group.title}
+        </h3>
+      </div>
+
+      <ul className="flex flex-wrap gap-2">
+
+        {group.items.map(([name, Icon, color]) => (
+          <li
+            key={name}
+            className="
+              group flex min-w-0 items-center gap-2.5
+              rounded-md border border-[#29363C]
+              px-3 py-2.5
+
+              transition-colors duration-200
+              hover:border-[#496069]
+              hover:bg-[#182126]
+            "
+          >
+            <Icon
+              size={18}
+              aria-hidden="true"
+              style={{ color: color || "#A9DCE6" }}
+              className="
+                shrink-0 transition-[scale] duration-200
+                motion-safe:group-hover:scale-110
+                motion-reduce:transition-none
+              "
+            />
+
+            <span className="text-[12px] font-medium leading-relaxed text-[#C9D3D8] sm:text-[13px]">
+              {name}
+            </span>
+
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ========================================
+   Technology Stack
+======================================== */
+
+function TechnologyStack({ reducedMotion }) {
   return (
     <section
       aria-labelledby="technology-heading"
-      className="border-t border-[#252525] py-10 sm:py-14 lg:py-16"
+      className={SECTION_CLASS}
     >
-      <SectionHeading
-        id="technology-heading"
-        label="Design and Development Ecosystem"
-        description="Design tools, frontend frameworks, animation libraries and graphics technologies that connect creative exploration with production engineering."
-        reducedMotion={reducedMotion}
-      >
-        Design engineering toolkit.
-      </SectionHeading>
+      <motion.div {...reveal(reducedMotion, 0, true)}>
 
-      <div
-        role="group"
-        aria-label="Filter design technologies"
-        className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-[#252525] pb-3"
-      >
-        {TECHNOLOGY_CATEGORIES.map((item) => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={category === item}
-            onClick={() => setCategory(item)}
-            className={`
-              relative cursor-pointer pb-2
-              text-[13px] font-medium
-              transition-colors duration-200
-              focus-visible:outline-2
-              ${
-                category === item
-                  ? "text-white"
-                  : "text-neutral-500 hover:text-neutral-200"
-              }
-            `}
-          >
-            {item}
-
-            {category === item && (
-              <span className="absolute inset-x-0 bottom-0 h-px bg-neutral-200" />
-            )}
-          </button>
-        ))}
-      </div>
-
-      <p
-        aria-live="polite"
-        className="mt-5 font-mono text-[10px] tracking-wider text-neutral-500"
-      >
-        {String(filteredTechnologies.length).padStart(2, "0")}{" "}
-        TECHNOLOGIES
-      </p>
-
-      <motion.div
-        key={category}
-        initial={reducedMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.25,
-        }}
-        className="mt-2 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-      >
-        {filteredTechnologies.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <div
-              key={item.name}
-              className="group flex min-w-0 items-center gap-4 border-b border-[#252525] py-6"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center text-neutral-400 transition-colors group-hover:text-white">
-                {Icon ? (
-                  <Icon size={30} aria-hidden="true" />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-xl font-medium tracking-tight"
-                  >
-                    {item.initials}
-                  </span>
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <h3 className="text-[15px] font-medium">
-                  {item.name}
-                </h3>
-
-                <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </motion.div>
-    </section>
-  );
-}
-
-/* ========================================
-   Design Tokens
-======================================== */
-
-function DesignTokenSystem({ reducedMotion }) {
-  const COLORS = [
-    { name: "Background", value: "#090909" },
-    { name: "Surface", value: "#151515" },
-    { name: "Border", value: "#252525" },
-    { name: "Secondary", value: "#858585" },
-    { name: "Foreground", value: "#F5F5F5" },
-  ];
-
-  return (
-    <section
-      aria-labelledby="tokens-heading"
-      className="grid gap-8 border-t border-[#252525] py-10 sm:py-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-16"
-    >
-      <SectionHeading
-        id="tokens-heading"
-        label="Systematic Design"
-        description="Design tokens establish a shared visual foundation between design and code. Colors, typography, spacing and component states become consistent engineering decisions."
-        reducedMotion={reducedMotion}
-      >
-        A system, not just a screen.
-      </SectionHeading>
-
-      <motion.div
-        {...getReveal(reducedMotion, 0.15)}
-        className="min-w-0"
-      >
-        {/* Color tokens */}
-
-        <p className="mb-4 font-mono text-[10px] tracking-wider text-neutral-500">
-          01 / COLOR TOKENS
-        </p>
-
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {COLORS.map((color) => (
-            <div key={color.name}>
-              <div
-                className="aspect-square border border-[#353535]"
-                style={{
-                  backgroundColor: color.value,
-                }}
-              />
-
-              <p className="mt-2 text-[11px] text-neutral-300">
-                {color.name}
-              </p>
-
-              <p className="mt-1 font-mono text-[10px] text-neutral-500">
-                {color.value}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Typography tokens */}
-
-        <div className="mt-8 border-t border-[#252525] pt-6">
-          <p className="mb-5 font-mono text-[10px] tracking-wider text-neutral-500">
-            02 / TYPE SCALE
-          </p>
-
-          {[
-            ["Display", "48px", "text-5xl"],
-            ["Heading", "32px", "text-[32px]"],
-            ["Title", "24px", "text-2xl"],
-            ["Body", "16px", "text-base"],
-            ["Caption", "12px", "text-xs"],
-          ].map(([name, size, className]) => (
-            <div
-              key={name}
-              className="flex items-baseline justify-between gap-4 border-b border-[#252525] py-3"
-            >
-              <span
-                className={`font-['Space_Grotesk',sans-serif] tracking-tight ${className}`}
-              >
-                {name}
-              </span>
-
-              <span className="font-mono text-[10px] text-neutral-500">
-                {size}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Spacing tokens */}
-
-        <div className="mt-8">
-          <p className="mb-5 font-mono text-[10px] tracking-wider text-neutral-500">
-            03 / SPACING SYSTEM
-          </p>
-
-          <div className="flex flex-wrap items-end gap-4">
-            {[4, 8, 12, 16, 24, 32, 48, 64].map(
-              (size) => (
-                <div
-                  key={size}
-                  className="flex flex-col items-center gap-2"
-                >
-                  <div
-                    className="bg-[#353535]"
-                    style={{
-                      width: size,
-                      height: 24,
-                    }}
-                  />
-
-                  <span className="font-mono text-[9px] text-neutral-500">
-                    {size}px
-                  </span>
-                </div>
-              )
-            )}
-          </div>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ========================================
-   Design Engineering Process
-======================================== */
-
-function DesignProcess({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="design-process-heading"
-      className="border-t border-[#252525] py-10 sm:py-14 lg:py-16"
-    >
-      <SectionHeading
-        id="design-process-heading"
-        label="Design to Production"
-        description="A connected workflow where visual exploration, interaction design and frontend engineering continuously inform each other."
-        reducedMotion={reducedMotion}
-      >
-        From imagination to implementation.
-      </SectionHeading>
-
-      <ol className="mt-10 grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        {PROCESS.map((step, index) => (
-          <motion.li
-            key={step.number}
-            {...getReveal(reducedMotion, index * 0.07)}
-            className="relative min-w-0 border-t border-[#353535] pt-5"
-          >
-            <span className="absolute -top-px left-0 h-[2px] w-8 bg-neutral-500" />
-
-            <span className="font-mono text-4xl font-medium text-[#555555]">
-              {step.number}
-            </span>
-
-            <h3 className="mt-4 font-['Space_Grotesk',sans-serif] text-xl font-medium">
-              {step.title}
-            </h3>
-
-            <p className="mt-3 text-[13px] leading-[1.8] text-neutral-400">
-              {step.description}
-            </p>
-          </motion.li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-/* ========================================
-   Design Philosophy
-======================================== */
-
-function DesignPhilosophy({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="philosophy-heading"
-      className="grid gap-10 border-t border-[#252525] py-10 sm:py-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:py-16"
-    >
-      <div>
         <SectionHeading
-          id="philosophy-heading"
-          label="Our Engineering Philosophy"
-          description="Good design is not measured by visual complexity. It is measured by how effectively an experience communicates, responds and solves problems."
-          reducedMotion={reducedMotion}
+          id="technology-heading"
+          label="Engineering Ecosystem"
+          description="Modern design tools, frontend frameworks and graphics technologies connecting creative exploration with production engineering."
         >
-          Purpose in every pixel.
+          Technologies behind{" "}
+
+          <span className="text-[#B2E2EB]">
+            the experience.
+          </span>
         </SectionHeading>
 
-        <div className="mt-6 flex flex-col items-start gap-3">
-          <a
-            href="https://www.w3.org/WAI/standards-guidelines/wcag/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
-          >
-            WCAG accessibility guidelines
-            <FiArrowUpRight size={14} aria-hidden="true" />
-          </a>
+      </motion.div>
 
-          <a
-            href="https://web.dev/vitals/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
-          >
-            Core Web Vitals
-            <FiArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
-      <div className="grid gap-8 sm:grid-cols-2">
-        {PRINCIPLES.map((item, index) => {
-          const Icon = item.icon;
-
-          return (
-            <motion.article
-              key={item.title}
-              {...getReveal(
-                reducedMotion,
-                (index % 2) * 0.1
-              )}
-            >
-              <Icon
-                size={28}
-                aria-hidden="true"
-                className="mb-4 text-neutral-400"
-              />
-
-              <h3 className="font-['Space_Grotesk',sans-serif] text-xl font-medium tracking-tight">
-                {item.title}
-              </h3>
-
-              <p className="mt-3 text-sm leading-[1.8] text-neutral-400">
-                {item.description}
-              </p>
-            </motion.article>
-          );
-        })}
-      </div>
+      <motion.div
+        {...reveal(reducedMotion, 0.05, true)}
+        className="
+          mt-8 grid grid-cols-1 gap-8
+          sm:grid-cols-2
+          lg:gap-x-12 lg:gap-y-10
+        "
+      >
+        {TECHNOLOGY_GROUPS.map((group) => (
+          <TechnologyCategory
+            key={group.title}
+            group={group}
+          />
+        ))}
+      </motion.div>
     </section>
   );
 }
 
 /* ========================================
-   Project Contact
+   Design Contact
 ======================================== */
 
 function DesignContact({ reducedMotion }) {
   return (
     <motion.section
-      {...getReveal(reducedMotion)}
-      aria-labelledby="design-contact-heading"
-      className="flex flex-col items-start justify-between gap-8 border-t border-[#252525] py-10 sm:py-14 lg:flex-row lg:items-center"
+      {...reveal(reducedMotion, 0, true)}
+      aria-labelledby="contact-heading"
+      className={SECTION_CLASS}
     >
-      <div>
-        <SectionLabel>
-          Design / Technology / Experience
-        </SectionLabel>
+      {/* Engineering principles */}
 
-        <h2
-          id="design-contact-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(28px,3.5vw,48px)]
-            font-medium tracking-[-0.045em]
-          "
-        >
-          Beyond interfaces. Into experiences.
-        </h2>
+      <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
 
-        <p className="mt-4 max-w-[750px] text-[15px] leading-[1.8] text-neutral-400 sm:text-[17px]">
-          We bring design and technology together to
-          engineer digital experiences that are visually
-          considered, technically reliable and
-          meaningfully interactive.
-        </p>
+        {[
+          "Performance First",
+          "Accessible Design",
+          "Responsive Engineering",
+          "Reusable Components",
+        ].map((item) => (
+          <span
+            key={item}
+            className="flex items-center gap-2 text-[12px] text-[#A1ADB3]"
+          >
+            <FiCheckCircle
+              size={15}
+              aria-hidden="true"
+              className="shrink-0 text-[#A9DCE6]"
+            />
+
+            {item}
+          </span>
+        ))}
+
       </div>
 
-      <ProjectButton />
+      <div className="flex flex-col items-start justify-between gap-6 border-t border-[#29363C] pt-8 lg:flex-row lg:items-center">
+
+        <div>
+          <h2
+            id="contact-heading"
+            className="
+              text-[clamp(28px,3.5vw,48px)]
+              font-normal leading-[1.15]
+              tracking-[-0.045em]
+              text-[#F2F5F6]
+            "
+          >
+            Beyond interfaces.{" "}
+
+            <span className="text-[#B2E2EB]">
+              Into experiences.
+            </span>
+          </h2>
+
+          <p className="mt-3 max-w-[650px] text-[14px] leading-[1.8] text-[#A1ADB3] sm:text-[16px]">
+            Bring design and engineering together to create
+            purposeful digital products.
+          </p>
+        </div>
+
+        <ProjectButton />
+
+      </div>
     </motion.section>
   );
 }
@@ -1889,44 +1418,32 @@ export default function DesignEngineering() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="w-full bg-[#090909] text-[#F5F5F5]">
-      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-16 xl:px-20">
+    <div
+      className="
+        w-full bg-[#101619]
+        text-[#F2F5F6]
+        font-['Manrope_Variable',sans-serif]
+      "
+    >
+      <div
+        className="
+          mx-auto w-full max-w-[1800px]
 
-        <DesignHero
-          reducedMotion={reducedMotion}
-        />
+          px-5 sm:px-8
+          lg:px-12 xl:px-16
+        "
+      >
+        <DesignHero reducedMotion={reducedMotion} />
 
-        <DesignCapabilities
-          reducedMotion={reducedMotion}
-        />
+        <DesignCapabilities reducedMotion={reducedMotion} />
 
-        <MotionLaboratory
-          reducedMotion={reducedMotion}
-        />
+        <MotionLaboratory reducedMotion={reducedMotion} />
 
-        <ResponsiveLaboratory
-          reducedMotion={reducedMotion}
-        />
+        <ResponsiveLaboratory reducedMotion={reducedMotion} />
 
-        <DesignTokenSystem
-          reducedMotion={reducedMotion}
-        />
+        <TechnologyStack reducedMotion={reducedMotion} />
 
-        <DesignTechnologyStack
-          reducedMotion={reducedMotion}
-        />
-
-        <DesignProcess
-          reducedMotion={reducedMotion}
-        />
-
-        <DesignPhilosophy
-          reducedMotion={reducedMotion}
-        />
-
-        <DesignContact
-          reducedMotion={reducedMotion}
-        />
+        <DesignContact reducedMotion={reducedMotion} />
 
       </div>
     </div>

@@ -1,106 +1,290 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
-import "@fontsource/space-grotesk/700.css";
+import { Link, useLocation } from "react-router-dom";
+
+import {
+  FiArrowUpRight,
+  FiChevronDown,
+  FiPlus,
+  FiMinus,
+  FiMenu,
+  FiX,
+  FiCode,
+  FiShield,
+  FiCpu,
+  FiPenTool,
+  FiLayers,
+  FiTerminal,
+  FiUsers,
+  FiGlobe,
+  FiTrendingUp,
+  FiCompass,
+  FiGrid,
+} from "react-icons/fi";
+
+import "@fontsource-variable/manrope";
 
 import { navigation } from "./navbarData";
 
+/* ========================================
+   Configuration
+======================================== */
+
 const SCROLL_THRESHOLD = 60;
 
+const MENU_WIDTHS = {
+  company: "w-[420px]",
+  solutions: "w-[540px]",
+  products: "w-[420px]",
+  research: "w-[520px]",
+};
 
+const LINK_ICONS = {
+  "/company/about": FiGrid,
+  "/company/leadership": FiUsers,
 
-/* --------------------------------
+  "/solutions/custom-software": FiCode,
+  "/solutions/cybersecurity": FiShield,
+  "/solutions/ai": FiCpu,
+  "/solutions/design-engineering": FiPenTool,
+
+  "/products": FiLayers,
+  "/products/developer-tools": FiTerminal,
+
+  "/research": FiCompass,
+  "/research/engineering": FiCode,
+  "/research/ai": FiCpu,
+  "/research/social-impact": FiGlobe,
+  "/research/stock-market": FiTrendingUp,
+};
+
+const METALLIC_GRADIENT =
+  "linear-gradient(180deg, #F2F5F6 0%, #D5DFE3 40%, #A0ADB5 100%)";
+
+/* ========================================
    Animated Brand
--------------------------------- */
+======================================== */
 
-function Brand({ onClick, isScrolled }) {
+const Brand = memo(function Brand({
+  onClick,
+  isScrolled,
+}) {
   return (
     <Link
       to="/"
       onClick={onClick}
       aria-label="AETOSMIC — Home"
       className="
-        inline-flex shrink-0 items-center
+        inline-flex w-fit shrink-0 items-center
         rounded-sm outline-none
+
         focus-visible:ring-2
-        focus-visible:ring-white/70
+        focus-visible:ring-[#B2E2EB]
       "
     >
       <span
         aria-hidden="true"
         className="
-          inline-flex items-center
-          font-['Space_Grotesk',sans-serif]
-          text-[27px] font-bold
-          leading-none tracking-[-1.5px]
-          text-white
-          sm:text-[32px]
+          relative inline-flex items-center
+          whitespace-nowrap select-none
+
+          text-[23px] font-extrabold
+          leading-none tracking-[-0.045em]
+
+          text-[#E3E8EB]
+
+          sm:text-[26px]
+          lg:text-[27px]
+          xl:text-[29px]
         "
       >
-        <span>AET</span>
+        {/* Animated first letter A */}
 
-        {/* Animated O and Logo */}
-        <span className="relative inline-flex items-center justify-center">
+        <span
+          className={`
+            relative inline-flex h-[1em]
+            shrink-0 items-center justify-center
 
-          {/* Original letter O */}
+            transition-[width] duration-500
+            ease-[cubic-bezier(0.22,1,0.36,1)]
+
+            motion-reduce:transition-none
+
+            ${
+              isScrolled
+                ? "w-[42px] sm:w-[46px] lg:w-[50px]"
+                : "w-[0.72em]"
+            }
+          `}
+        >
           <span
             className={`
               block
-              transition-[opacity,transform]
-              duration-500
-              ease-[cubic-bezier(0.22,1,0.36,1)]
+
+              transition-[opacity,scale,translate]
+              duration-300
+
               motion-reduce:transition-none
+
               ${
                 isScrolled
-                  ? "scale-50 opacity-0"
-                  : "scale-100 opacity-100"
+                  ? "-translate-y-1 scale-50 opacity-0"
+                  : "translate-y-0 scale-100 opacity-100"
               }
             `}
           >
-            O
+            A
           </span>
 
-          {/* Logo appears on scroll */}
+          {/* AETOSMIC emblem */}
+
           <img
-            src={`${import.meta.env.BASE_URL}favicon.jpg`}
+            src={`${import.meta.env.BASE_URL}logo.jpeg`}
             alt=""
+            width={54}
+            height={54}
+            decoding="async"
             draggable={false}
-            width={42}
-            height={42}
             className={`
               pointer-events-none absolute
               left-1/2 top-1/2
-              h-[27px] w-[27px]
-              -translate-x-1/2 -translate-y-1/2
-              select-none rounded-full
-              object-contain mix-blend-screen
-              sm:h-[32px] sm:w-[32px]
+
+              h-[42px] w-[42px]
+              sm:h-[48px] sm:w-[48px]
+              lg:h-[52px] lg:w-[52px]
+
+              max-w-none object-contain
+              select-none mix-blend-screen
+
+              -translate-x-1/2
+              -translate-y-1/2
 
               transition-[opacity,scale,rotate]
               duration-500
               ease-[cubic-bezier(0.22,1,0.36,1)]
+
               motion-reduce:transition-none
 
               ${
                 isScrolled
                   ? "scale-100 rotate-0 opacity-100"
-                  : "scale-50 -rotate-45 opacity-0"
+                  : "scale-50 -rotate-30 opacity-0"
               }
             `}
           />
         </span>
 
-        <span>SMIC</span>
+        {/* Remaining wordmark */}
+
+        <span className="relative inline-flex shrink-0 items-center">
+
+          <span
+            className={`
+              block text-[#E3E8EB]
+
+              transition-opacity duration-300
+              motion-reduce:transition-none
+
+              ${
+                isScrolled
+                  ? "opacity-0"
+                  : "opacity-100"
+              }
+            `}
+          >
+            ETOSMIC
+          </span>
+
+          {/* Silver typography */}
+
+          <span
+            style={{
+              backgroundImage: METALLIC_GRADIENT,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+            className={`
+              pointer-events-none absolute
+              inset-0 block text-transparent
+
+              transition-opacity duration-500
+              motion-reduce:transition-none
+
+              ${
+                isScrolled
+                  ? "opacity-100"
+                  : "opacity-0"
+              }
+            `}
+          >
+            ETOSMIC
+          </span>
+
+          {/* Upper accent line */}
+
+          <span
+            className={`
+              pointer-events-none absolute
+              -left-0.5 -right-0.5 -top-1
+
+              h-px origin-left
+              bg-[#A9DCE6]/70
+
+              transition-[scale,opacity]
+              duration-500
+
+              motion-reduce:transition-none
+              motion-reduce:delay-0
+
+              ${
+                isScrolled
+                  ? "scale-x-100 opacity-100 delay-100"
+                  : "scale-x-0 opacity-0"
+              }
+            `}
+          />
+
+          {/* Lower accent line */}
+
+          <span
+            className={`
+              pointer-events-none absolute
+              -left-0.5 -right-0.5 -bottom-1
+
+              h-px origin-right
+              bg-[#A9DCE6]/70
+
+              transition-[scale,opacity]
+              duration-500
+
+              motion-reduce:transition-none
+              motion-reduce:delay-0
+
+              ${
+                isScrolled
+                  ? "scale-x-100 opacity-100 delay-150"
+                  : "scale-x-0 opacity-0"
+              }
+            `}
+          />
+        </span>
       </span>
     </Link>
   );
-}
-/* --------------------------------
-   Contact Button
--------------------------------- */
+});
 
-function ContactButton({
+/* ========================================
+   Contact Button
+======================================== */
+
+const ContactButton = memo(function ContactButton({
   onClick,
   className = "",
 }) {
@@ -109,324 +293,559 @@ function ContactButton({
       to="/contact"
       onClick={onClick}
       className={`
-        group inline-flex items-center
-        justify-center gap-3
-        rounded-md bg-[#F5F5F5]
-        px-4 py-2.5
-        text-[13px] font-semibold
-        text-[#090909]
+        group inline-flex shrink-0
+        items-center justify-center gap-3
+
+        min-h-10 rounded-full
+        border border-[#A9DCE6]/60
+
+        px-5 py-2.5
+
+        text-[13px] font-medium
+        text-[#F2F5F6]
+
         transition-colors duration-200
-        hover:bg-[#D4D4D4]
-        focus-visible:outline
+
+        hover:border-[#B2E2EB]
+        hover:bg-[#B2E2EB]
+        hover:text-[#101619]
+
         focus-visible:outline-2
         focus-visible:outline-offset-4
-        focus-visible:outline-white
+        focus-visible:outline-[#B2E2EB]
+
         ${className}
       `}
     >
       Contact us
 
-      <ArrowUpRight
-        size={15}
-        strokeWidth={1.6}
+      <FiArrowUpRight
+        size={16}
         aria-hidden="true"
         className="
           transition-transform duration-200
+
           group-hover:-translate-y-0.5
           group-hover:translate-x-0.5
-          motion-reduce:transform-none
+
+          motion-reduce:transition-none
+          motion-reduce:translate-0
+        "
+      />
+    </Link>
+  );
+});
+
+/* ========================================
+   Navigation Card
+======================================== */
+
+function NavigationCard({
+  link,
+  pathname,
+  onClick,
+}) {
+  const Icon =
+    LINK_ICONS[link.path] || FiArrowUpRight;
+
+  const isCurrentPage =
+    pathname === link.path;
+
+  return (
+    <Link
+      to={link.path}
+      onClick={onClick}
+      aria-current={
+        isCurrentPage ? "page" : undefined
+      }
+      className={`
+        group flex min-w-0 items-start
+        gap-3 rounded-lg border p-3
+
+        transition-colors duration-200
+
+        hover:border-[#35474E]
+        hover:bg-[#20292E]
+
+        focus-visible:outline-2
+        focus-visible:outline-[#B2E2EB]
+
+        ${
+          isCurrentPage
+            ? "border-[#35474E] bg-[#20292E]"
+            : "border-transparent"
+        }
+      `}
+    >
+      {/* Navigation icon */}
+
+      <span
+        className="
+          flex h-9 w-9 shrink-0
+          items-center justify-center
+
+          rounded-md
+          bg-[#20292E]
+          text-[#A9DCE6]
+
+          transition-colors duration-200
+
+          group-hover:bg-[#B2E2EB]
+          group-hover:text-[#101619]
+        "
+      >
+        <Icon
+          size={18}
+          aria-hidden="true"
+        />
+      </span>
+
+      {/* Navigation content */}
+
+      <span className="min-w-0 flex-1">
+        <span
+          className="
+            block text-[13px] font-semibold
+            text-[#E3E8EB]
+
+            transition-colors duration-200
+            group-hover:text-[#B2E2EB]
+          "
+        >
+          {link.title}
+        </span>
+
+        {link.description && (
+          <span
+            className="
+              mt-1 block
+              text-[11px] leading-relaxed
+              text-[#A1ADB3]
+            "
+          >
+            {link.description}
+          </span>
+        )}
+      </span>
+
+      <FiArrowUpRight
+        size={14}
+        aria-hidden="true"
+        className="
+          mt-1 shrink-0
+
+          text-[#A9DCE6]
+          opacity-0 translate-y-1
+
+          transition-[opacity,translate]
+          duration-200
+
+          group-hover:opacity-100
+          group-hover:translate-y-0
+
+          group-focus-visible:opacity-100
+
+          motion-reduce:transition-none
+          motion-reduce:translate-0
         "
       />
     </Link>
   );
 }
 
-/* --------------------------------
+/* ========================================
    Desktop Dropdown
--------------------------------- */
+======================================== */
 
-function DesktopDropdown({
+function DropdownPanel({
   item,
-  isOpen,
-  onOpen,
+  pathname,
   onClose,
-  onToggle,
 }) {
-  const triggerRef = useRef(null);
-
   return (
-    <li
-      className="relative flex h-full items-center"
-      onMouseEnter={onOpen}
-      onMouseLeave={onClose}
-      onBlur={(event) => {
-        if (
-          !event.currentTarget.contains(
-            event.relatedTarget
-          )
-        ) {
-          onClose();
-        }
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && isOpen) {
-          event.stopPropagation();
-          onClose();
-          triggerRef.current?.focus();
-        }
-      }}
+    <div
+      id={`desktop-${item.id}`}
+      className={`
+        absolute left-1/2 top-full z-50
+
+        -translate-x-1/2 pt-2
+
+        max-w-[calc(100vw-32px)]
+
+        ${MENU_WIDTHS[item.id] || "w-[420px]"}
+      `}
     >
-      {/* Navigation trigger */}
-
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={`desktop-${item.id}`}
-        onClick={(event) => {
-          // Keyboard and touch activation.
-          // Mouse users already open through hover.
-          if (
-            event.detail === 0 ||
-            !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-          ) {
-            onToggle();
-          } else {
-            onOpen();
-          }
-        }}
-        className={`
-          flex h-full cursor-pointer
-          items-center gap-1.5
-          whitespace-nowrap
-          rounded-sm text-[14px]
-          font-medium outline-none
-          transition-colors duration-200
-          focus-visible:ring-1
-          focus-visible:ring-white/60
-          ${
-            isOpen
-              ? "text-white"
-              : "text-[#A1A1A1] hover:text-white"
-          }
-        `}
-      >
-        {item.title}
-
-        <ChevronDown
-          size={13}
-          strokeWidth={1.5}
-          aria-hidden="true"
-          className={`
-            transition-transform duration-200
-            motion-reduce:transition-none
-            ${isOpen ? "rotate-180" : ""}
-          `}
-        />
-      </button>
-
-      {/* Compact dropdown */}
-      {/* Padding creates a hover bridge */}
-
       <div
-        id={`desktop-${item.id}`}
-        inert={!isOpen}
-        className={`
-          absolute left-1/2 top-full z-50
-          w-[230px] -translate-x-1/2
-          pt-2
-          transition-[opacity,transform,visibility]
-          duration-200
+        className="
+          max-h-[calc(100dvh-92px)]
+          overflow-y-auto overscroll-contain
+
+          rounded-xl
+          border border-[#29363C]
+
+          bg-[#141B1F] p-2
+
+          shadow-xl shadow-black/25
+
+          transition-opacity duration-200
+          motion-safe:starting:opacity-0
           motion-reduce:transition-none
-          ${
-            isOpen
-              ? "visible translate-y-0 opacity-100"
-              : "invisible pointer-events-none translate-y-2 opacity-0"
-          }
-        `}
+        "
       >
-        <ul
+        {/* Section heading */}
+
+        <div
           className="
-            space-y-0.5 rounded-xl
-            border border-[#262626]
-            bg-[#111111] p-1.5
-            shadow-[0_12px_40px_rgba(0,0,0,0.4)]
+            border-b border-[#29363C]
+            px-3 pb-3 pt-2
           "
         >
-          {item.links.map((link) => (
-            <li key={link.path}>
-              <Link
-                to={link.path}
-                onClick={onClose}
-                className="
-                  group flex items-center
-                  justify-between gap-3
-                  rounded-lg px-3 py-3
-                  text-[13px] font-medium
-                  text-[#B5B5B5]
-                  outline-none
-                  transition-colors duration-200
-                  hover:bg-[#1C1C1C]
-                  hover:text-white
-                  focus-visible:bg-[#1C1C1C]
-                  focus-visible:text-white
-                "
-              >
-                <span>{link.title}</span>
+          <div className="flex items-center gap-2">
+            <span
+              className="
+                h-1.5 w-1.5 rounded-full
+                bg-[#A9DCE6]
+              "
+            />
 
-                <ArrowUpRight
-                  size={14}
-                  strokeWidth={1.4}
-                  aria-hidden="true"
-                  className="
-                    shrink-0 text-[#666666]
-                    transition-all duration-200
-                    group-hover:-translate-y-0.5
-                    group-hover:translate-x-0.5
-                    group-hover:text-white
-                    motion-reduce:transform-none
-                  "
-                />
-              </Link>
-            </li>
+            <p
+              className="
+                text-[13px] font-semibold
+                text-[#E3E8EB]
+              "
+            >
+              {item.title}
+            </p>
+          </div>
+
+          {item.description && (
+            <p
+              className="
+                mt-1 text-[11px]
+                leading-relaxed
+                text-[#A1ADB3]
+              "
+            >
+              {item.description}
+            </p>
+          )}
+        </div>
+
+        {/* Dropdown links */}
+
+        <div className="grid grid-cols-2 gap-1 pt-2">
+          {item.links.map((link) => (
+            <NavigationCard
+              key={link.path}
+              link={link}
+              pathname={pathname}
+              onClick={onClose}
+            />
           ))}
-        </ul>
+        </div>
       </div>
-    </li>
+    </div>
   );
 }
 
-/* --------------------------------
+/* ========================================
+   Desktop Navigation
+======================================== */
+
+const DesktopNavigation = memo(
+  function DesktopNavigation({
+    activeMenu,
+    setActiveMenu,
+    pathname,
+    onClose,
+  }) {
+    const navRef = useRef(null);
+
+    function handleEscape(event) {
+      if (
+        event.key !== "Escape" ||
+        !activeMenu
+      ) {
+        return;
+      }
+
+      event.stopPropagation();
+
+      const trigger =
+        navRef.current?.querySelector(
+          `[data-menu="${activeMenu}"]`
+        );
+
+      onClose();
+      trigger?.focus();
+    }
+
+    return (
+      <nav
+        ref={navRef}
+        aria-label="Primary navigation"
+
+        onPointerLeave={(event) => {
+          if (
+            event.pointerType === "mouse" &&
+            !navRef.current?.contains(
+              document.activeElement
+            )
+          ) {
+            onClose();
+          }
+        }}
+
+        onBlur={(event) => {
+          if (
+            !event.currentTarget.contains(
+              event.relatedTarget
+            )
+          ) {
+            onClose();
+          }
+        }}
+
+        onKeyDown={handleEscape}
+
+        className="
+          relative hidden h-full
+          lg:flex lg:items-center
+        "
+      >
+        <ul className="flex h-full items-center gap-2 xl:gap-4">
+          {navigation.map((item) => {
+            const isOpen =
+              activeMenu === item.id;
+
+            const isCurrentSection =
+              item.links.some(
+                (link) => link.path === pathname
+              );
+
+            return (
+              <li
+                key={item.id}
+                className="flex h-full items-center"
+
+                onPointerEnter={(event) => {
+                  if (
+                    event.pointerType === "mouse"
+                  ) {
+                    setActiveMenu(item.id);
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  data-menu={item.id}
+
+                  aria-expanded={isOpen}
+
+                  aria-controls={
+                    isOpen
+                      ? `desktop-${item.id}`
+                      : undefined
+                  }
+
+                  onClick={(event) => {
+                    const usesMouse =
+                      event.detail !== 0 &&
+                      window.matchMedia(
+                        "(hover: hover) and (pointer: fine)"
+                      ).matches;
+
+                    setActiveMenu((previous) =>
+                      usesMouse
+                        ? item.id
+                        : previous === item.id
+                          ? null
+                          : item.id
+                    );
+                  }}
+
+                  className={`
+                    group relative inline-flex
+                    cursor-pointer items-center
+                    gap-1.5 whitespace-nowrap
+
+                    rounded-md px-3 py-2.5
+
+                    text-[13px] font-medium
+                    xl:text-[14px]
+
+                    outline-none
+
+                    transition-colors duration-200
+
+                    focus-visible:ring-1
+                    focus-visible:ring-[#B2E2EB]
+
+                    ${
+                      isOpen
+                        ? "text-[#B2E2EB]"
+                        : isCurrentSection
+                          ? "text-[#F2F5F6]"
+                          : "text-[#C1CBD0] hover:text-[#B2E2EB]"
+                    }
+                  `}
+                >
+                  {item.title}
+
+                  <FiChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    className={`
+                      transition-[rotate,color]
+                      duration-200
+
+                      motion-reduce:transition-none
+
+                      ${
+                        isOpen
+                          ? "rotate-180 text-[#B2E2EB]"
+                          : "text-[#87959C]"
+                      }
+                    `}
+                  />
+                </button>
+
+                {/* Render only open dropdown */}
+
+                {isOpen && (
+                  <DropdownPanel
+                    item={item}
+                    pathname={pathname}
+                    onClose={onClose}
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
+);
+
+/* ========================================
    Mobile Navigation
--------------------------------- */
+======================================== */
 
 function MobileNavigation({
   isOpen,
   activeMenu,
   onToggle,
   onClose,
+  pathname,
 }) {
+  if (!isOpen) return null;
+
   return (
     <nav
       id="mobile-navigation"
       aria-label="Mobile navigation"
-      inert={!isOpen}
-      className={`
-        absolute left-0 top-full
-        w-full overflow-hidden
-        border-b border-[#242424]
-        bg-[#090909]
-        transition-[opacity,transform,visibility]
-        duration-300
+      className="
+        absolute left-0 top-full z-50
+        w-full
+
+        border-b border-[#29363C]
+        bg-[#101619]
+
+        transition-opacity duration-200
+        motion-safe:starting:opacity-0
         motion-reduce:transition-none
+
         lg:hidden
-        ${
-          isOpen
-            ? "visible translate-y-0 opacity-100"
-            : "invisible pointer-events-none -translate-y-3 opacity-0"
-        }
-      `}
+      "
     >
       <div
         className="
-          max-h-[calc(100dvh-76px)]
+          max-h-[calc(100dvh-69px)]
           overflow-y-auto overscroll-contain
-          px-5 pb-6 pt-2 sm:px-8
+
+          px-5 pb-6 pt-2
+          sm:px-8
         "
       >
         <ul>
           {navigation.map((item) => {
-            const isActive = activeMenu === item.id;
+            const isActive =
+              activeMenu === item.id;
 
             return (
               <li
                 key={item.id}
-                className="border-b border-[#202020]"
+                className="border-b border-[#29363C]"
               >
-                {/* Mobile accordion trigger */}
+                {/* Mobile section trigger */}
 
                 <button
                   type="button"
+
                   aria-expanded={isActive}
-                  aria-controls={`mobile-${item.id}`}
+
+                  aria-controls={
+                    isActive
+                      ? `mobile-${item.id}`
+                      : undefined
+                  }
+
                   onClick={() => onToggle(item.id)}
+
                   className={`
-                    flex w-full cursor-pointer
-                    items-center justify-between
-                    py-5 text-left
-                    text-[20px] font-medium
-                    tracking-tight
+                    flex min-h-14 w-full
+                    cursor-pointer items-center
+                    justify-between gap-3
+
+                    py-4 text-left
+
+                    text-[16px] font-medium
+
                     transition-colors duration-200
+
+                    focus-visible:outline-2
+                    focus-visible:outline-[#B2E2EB]
+
                     ${
                       isActive
-                        ? "text-white"
-                        : "text-[#A1A1A1]"
+                        ? "text-[#B2E2EB]"
+                        : "text-[#E3E8EB]"
                     }
                   `}
                 >
-                  {item.title}
+                  <span>{item.title}</span>
 
-                  <ChevronDown
-                    size={19}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className={`
-                      transition-transform duration-300
-                      motion-reduce:transition-none
-                      ${isActive ? "rotate-180" : ""}
-                    `}
-                  />
+                  {isActive ? (
+                    <FiMinus
+                      size={18}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <FiPlus
+                      size={18}
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
 
-                {/* Accordion content */}
+                {/* Mobile navigation links */}
 
-                <div
-                  id={`mobile-${item.id}`}
-                  inert={!isActive}
-                  className={`
-                    grid
-                    transition-[grid-template-rows,opacity]
-                    duration-300
-                    motion-reduce:transition-none
-                    ${
-                      isActive
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }
-                  `}
-                >
-                  <div className="overflow-hidden">
-                    <ul className="space-y-1 pb-4">
-                      {item.links.map((link) => (
-                        <li key={link.path}>
-                          <Link
-                            to={link.path}
-                            onClick={onClose}
-                            className="
-                              flex items-center
-                              justify-between
-                              rounded-md px-3 py-3
-                              text-[14px]
-                              text-[#B5B5B5]
-                              transition-colors
-                              hover:bg-[#151515]
-                              hover:text-white
-                            "
-                          >
-                            {link.title}
-
-                            <ArrowUpRight
-                              size={15}
-                              strokeWidth={1.4}
-                              aria-hidden="true"
-                              className="text-[#777777]"
-                            />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                {isActive && (
+                  <div
+                    id={`mobile-${item.id}`}
+                    className="space-y-1 pb-3"
+                  >
+                    {item.links.map((link) => (
+                      <NavigationCard
+                        key={link.path}
+                        link={link}
+                        pathname={pathname}
+                        onClick={onClose}
+                      />
+                    ))}
                   </div>
-                </div>
+                )}
               </li>
             );
           })}
@@ -434,53 +853,47 @@ function MobileNavigation({
 
         <ContactButton
           onClick={onClose}
-          className="mt-6 w-full py-3.5"
+          className="mt-6 min-h-11 w-full"
         />
       </div>
     </nav>
   );
 }
 
-/* --------------------------------
-   Main Navbar
--------------------------------- */
+/* ========================================
+   Scroll Detection
+======================================== */
 
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeMenu, setActiveMenu] = useState(null);
-  const [mobileMenu, setMobileMenu] = useState(false);
-
-  const navbarRef = useRef(null);
-  const mobileTriggerRef = useRef(null);
-
-  const location = useLocation();
-
-  const closeMenus = () => {
-    setActiveMenu(null);
-    setMobileMenu(false);
-  };
-
-  const toggleMenu = (id) => {
-    setActiveMenu((previous) =>
-      previous === id ? null : id
-    );
-  };
-
-  /* Scroll detection */
+function useNavbarScroll() {
+  const [isScrolled, setIsScrolled] =
+    useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let previousState;
+    let frameId = null;
+
+    function updateScrollState() {
       const nextState =
         window.scrollY > SCROLL_THRESHOLD;
 
-      setIsScrolled((previous) =>
-        previous === nextState
-          ? previous
-          : nextState
-      );
-    };
+      if (nextState !== previousState) {
+        previousState = nextState;
+        setIsScrolled(nextState);
+      }
+    }
 
-    handleScroll();
+    function handleScroll() {
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(
+        () => {
+          frameId = null;
+          updateScrollState();
+        }
+      );
+    }
+
+    updateScrollState();
 
     window.addEventListener(
       "scroll",
@@ -493,55 +906,98 @@ export default function Navbar() {
         "scroll",
         handleScroll
       );
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
     };
   }, []);
+
+  return isScrolled;
+}
+
+/* ========================================
+   Main Navbar
+======================================== */
+
+export default function Navbar() {
+  const isScrolled = useNavbarScroll();
+
+  const [activeMenu, setActiveMenu] =
+    useState(null);
+
+  const [mobileMenu, setMobileMenu] =
+    useState(false);
+
+  const [
+    mobileActiveMenu,
+    setMobileActiveMenu,
+  ] = useState(null);
+
+  const navbarRef = useRef(null);
+  const mobileTriggerRef = useRef(null);
+
+  const { pathname } = useLocation();
+
+  /* Close all menus */
+
+  const closeMenus = useCallback(() => {
+    setActiveMenu(null);
+    setMobileMenu(false);
+    setMobileActiveMenu(null);
+  }, []);
+
+  /* Toggle mobile accordion */
+
+  const toggleMobileSection = useCallback(
+    (id) => {
+      setMobileActiveMenu((previous) =>
+        previous === id ? null : id
+      );
+    },
+    []
+  );
 
   /* Close menus on route change */
 
   useEffect(() => {
-    setActiveMenu(null);
-    setMobileMenu(false);
-  }, [location.pathname]);
+    closeMenus();
+  }, [pathname, closeMenus]);
 
-  /* Outside interaction */
+  /* Outside click and Escape */
 
   useEffect(() => {
-    const handleOutsideClick = (event) => {
+    if (!activeMenu && !mobileMenu) return;
+
+    function handleOutsideClick(event) {
       if (
         navbarRef.current &&
         !navbarRef.current.contains(event.target)
       ) {
-        setActiveMenu(null);
-        setMobileMenu(false);
+        closeMenus();
       }
-    };
+    }
+
+    function handleEscape(event) {
+      if (event.key !== "Escape") return;
+
+      if (mobileMenu) {
+        mobileTriggerRef.current?.focus();
+      } else if (activeMenu) {
+        navbarRef.current
+          ?.querySelector(
+            `[data-menu="${activeMenu}"]`
+          )
+          ?.focus();
+      }
+
+      closeMenus();
+    }
 
     document.addEventListener(
       "pointerdown",
       handleOutsideClick
     );
-
-    return () => {
-      document.removeEventListener(
-        "pointerdown",
-        handleOutsideClick
-      );
-    };
-  }, []);
-
-  /* Escape key */
-
-  useEffect(() => {
-    const handleEscape = (event) => {
-      if (event.key !== "Escape") return;
-
-      setActiveMenu(null);
-      setMobileMenu(false);
-
-      if (mobileMenu) {
-        mobileTriggerRef.current?.focus();
-      }
-    };
 
     document.addEventListener(
       "keydown",
@@ -550,137 +1006,163 @@ export default function Navbar() {
 
     return () => {
       document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+
+      document.removeEventListener(
         "keydown",
         handleEscape
       );
     };
-  }, [mobileMenu]);
+  }, [activeMenu, mobileMenu, closeMenus]);
 
-  /* Reset menus when switching viewport */
+  /* Responsive breakpoint */
 
   useEffect(() => {
     const media = window.matchMedia(
       "(min-width: 1024px)"
     );
 
-    const handleResize = () => {
-      setMobileMenu(false);
-      setActiveMenu(null);
-    };
-
-    media.addEventListener("change", handleResize);
+    media.addEventListener(
+      "change",
+      closeMenus
+    );
 
     return () => {
       media.removeEventListener(
         "change",
-        handleResize
+        closeMenus
       );
     };
-  }, []);
+  }, [closeMenus]);
 
   return (
     <header
       ref={navbarRef}
+      data-aetosmic-navbar
+
       className={`
         sticky top-0 z-50 w-full
-        border-b bg-[#090909]
-        text-white
+        border-b
+
+        font-['Manrope_Variable',sans-serif]
+        text-[#F2F5F6]
+
         transition-colors duration-300
+
         ${
-          isScrolled || mobileMenu
-            ? "border-[#242424]"
-            : "border-transparent"
+          isScrolled ||
+          activeMenu ||
+          mobileMenu
+            ? "border-[#29363C] bg-[#101619]"
+            : "border-transparent bg-[#101619]"
         }
       `}
     >
       <div
         className="
-          mx-auto grid h-[76px]
-          max-w-[1600px]
-          grid-cols-[1fr_auto]
-          items-center gap-4
+          mx-auto grid
+
+          h-[68px] lg:h-[76px]
+
+          w-full max-w-[1800px]
+
+          grid-cols-[minmax(0,1fr)_auto]
+
+          items-center gap-3
+
           px-5 sm:px-8
-          lg:grid-cols-[1fr_auto_1fr]
-          lg:px-12 xl:px-16
+
+          lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+
+          lg:px-12 lg:gap-4
+
+          xl:px-16
         "
       >
-        {/* Left — Brand */}
+        {/* Left — AETOSMIC brand */}
 
-        <div className="flex items-center">
-<Brand
-  onClick={closeMenus}
-  isScrolled={isScrolled}
-/>        </div>
-
-        {/* Center — Desktop Navigation */}
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden h-full lg:block"
-        >
-          <ul className="flex h-full items-center gap-8 xl:gap-10">
-            {navigation.map((item) => (
-              <DesktopDropdown
-                key={item.id}
-                item={item}
-                isOpen={activeMenu === item.id}
-                onOpen={() => setActiveMenu(item.id)}
-                onClose={() =>
-                  setActiveMenu((previous) =>
-                    previous === item.id
-                      ? null
-                      : previous
-                  )
-                }
-                onToggle={() => toggleMenu(item.id)}
-              />
-            ))}
-          </ul>
-        </nav>
-
-        {/* Right — Desktop Contact */}
-
-        <div className="hidden justify-end lg:flex">
-          <ContactButton onClick={closeMenus} />
+        <div className="flex min-w-0 items-center">
+          <Brand
+            onClick={closeMenus}
+            isScrolled={isScrolled}
+          />
         </div>
 
-        {/* Right — Mobile Toggle */}
+        {/* Center — Desktop navigation */}
+
+        <DesktopNavigation
+          activeMenu={activeMenu}
+          setActiveMenu={setActiveMenu}
+          pathname={pathname}
+          onClose={closeMenus}
+        />
+
+        {/* Right — Contact */}
+
+        <div className="hidden justify-end lg:flex">
+          <ContactButton
+            onClick={closeMenus}
+          />
+        </div>
+
+        {/* Mobile toggle */}
 
         <button
           ref={mobileTriggerRef}
           type="button"
+
           aria-label={
             mobileMenu
               ? "Close navigation"
               : "Open navigation"
           }
+
           aria-expanded={mobileMenu}
-          aria-controls="mobile-navigation"
+
+          aria-controls={
+            mobileMenu
+              ? "mobile-navigation"
+              : undefined
+          }
+
           onClick={() => {
             setActiveMenu(null);
-            setMobileMenu((previous) => !previous);
+            setMobileActiveMenu(null);
+
+            setMobileMenu(
+              (previous) => !previous
+            );
           }}
-          className="
-            flex h-11 w-11 cursor-pointer
-            items-center justify-center
-            rounded-md text-white
+
+          className={`
+            flex h-11 w-11 shrink-0
+            cursor-pointer items-center
+            justify-center rounded-md
+
             transition-colors duration-200
-            hover:bg-[#171717]
-            focus-visible:outline
-            focus-visible:outline-white
+
+            focus-visible:outline-2
+            focus-visible:outline-[#B2E2EB]
+
             lg:hidden
-          "
+
+            ${
+              mobileMenu
+                ? "bg-[#20292E] text-[#B2E2EB]"
+                : "text-[#E3E8EB] hover:bg-[#20292E]"
+            }
+          `}
         >
           {mobileMenu ? (
-            <X
-              size={25}
-              strokeWidth={1.5}
+            <FiX
+              size={23}
               aria-hidden="true"
             />
           ) : (
-            <Menu
-              size={25}
-              strokeWidth={1.5}
+            <FiMenu
+              size={23}
               aria-hidden="true"
             />
           )}
@@ -691,9 +1173,10 @@ export default function Navbar() {
 
       <MobileNavigation
         isOpen={mobileMenu}
-        activeMenu={activeMenu}
-        onToggle={toggleMenu}
+        activeMenu={mobileActiveMenu}
+        onToggle={toggleMobileSection}
         onClose={closeMenus}
+        pathname={pathname}
       />
     </header>
   );

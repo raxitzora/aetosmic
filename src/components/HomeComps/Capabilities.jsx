@@ -1,16 +1,9 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
-
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
-
-const EASE = [0.22, 1, 0.36, 1];
+import { FiArrowUpRight } from "react-icons/fi";
+import "@fontsource-variable/manrope";
 
 /* ========================================
-   Custom Software Engineering Icon
+   Software Engineering Icon
 ======================================== */
 
 function SoftwareIcon() {
@@ -23,12 +16,10 @@ function SoftwareIcon() {
     >
       <g
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.3"
         strokeLinejoin="round"
         strokeLinecap="round"
       >
-        {/* Isometric software layers */}
-
         <path
           d="M70 12L126 43L70 75L14 43Z"
           fill="currentColor"
@@ -50,16 +41,12 @@ function SoftwareIcon() {
           opacity="0.25"
         />
 
-        {/* Programming symbol */}
-
         <path
           d="M52 33L35 43L52 53
              M88 33L105 43L88 53
              M77 29L63 57"
           strokeWidth="2"
         />
-
-        {/* Engineering details */}
 
         <path
           d="M27 60L38 66M101 66L112 60"
@@ -78,7 +65,7 @@ function SoftwareIcon() {
 }
 
 /* ========================================
-   Custom Cybersecurity Icon
+   Cybersecurity Icon
 ======================================== */
 
 function SecurityIcon() {
@@ -95,32 +82,20 @@ function SecurityIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {/* Outer protection layer */}
-
         <path
-          d="
-            M70 12L116 32V67
-            Q116 102 70 128
-            Q24 102 24 67
-            V32Z
-          "
+          d="M70 12L116 32V67
+             Q116 102 70 128
+             Q24 102 24 67V32Z"
           fill="currentColor"
           fillOpacity="0.035"
         />
 
-        {/* Inner protection layer */}
-
         <path
-          d="
-            M70 24L105 40V67
-            Q105 96 70 115
-            Q35 96 35 67
-            V40Z
-          "
+          d="M70 24L105 40V67
+             Q105 96 70 115
+             Q35 96 35 67V40Z"
           opacity="0.45"
         />
-
-        {/* Encryption mechanism */}
 
         <circle cx="70" cy="66" r="20" />
 
@@ -136,15 +111,11 @@ function SecurityIcon() {
           strokeWidth="3"
         />
 
-        {/* Connection points */}
-
         <path
-          d="
-            M70 12V2
-            M116 32L129 25
-            M24 32L11 25
-            M70 128V137
-          "
+          d="M70 12V2
+             M116 32L129 25
+             M24 32L11 25
+             M70 128V137"
           opacity="0.45"
         />
       </g>
@@ -159,7 +130,7 @@ function SecurityIcon() {
 }
 
 /* ========================================
-   Custom Design Engineering Icon
+   Design Engineering Icon
 ======================================== */
 
 function DesignIcon() {
@@ -172,11 +143,9 @@ function DesignIcon() {
     >
       <g
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.3"
         strokeLinejoin="round"
       >
-        {/* Construction geometry */}
-
         <ellipse
           cx="70"
           cy="70"
@@ -191,28 +160,20 @@ function DesignIcon() {
           opacity="0.5"
         />
 
-        {/* Bezier curve */}
-
         <path
           d="M30 99C30 21 110 119 110 41"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
 
-        {/* Curve construction lines */}
-
         <path
-          d="
-            M30 99V35H75
-            M110 41V105H65
-          "
+          d="M30 99V35H75
+             M110 41V105H65"
           strokeDasharray="4 4"
           opacity="0.5"
         />
 
-        {/* Anchor points */}
-
-        <g fill="#090909">
+        <g fill="#101619">
           <rect
             x="24"
             y="93"
@@ -228,7 +189,6 @@ function DesignIcon() {
           />
 
           <circle cx="70" cy="70" r="7" />
-
           <circle cx="30" cy="35" r="3" />
           <circle cx="110" cy="105" r="3" />
         </g>
@@ -238,7 +198,7 @@ function DesignIcon() {
 }
 
 /* ========================================
-   Custom Artificial Intelligence Icon
+   Artificial Intelligence Icon
 ======================================== */
 
 function ArtificialIntelligenceIcon() {
@@ -251,10 +211,8 @@ function ArtificialIntelligenceIcon() {
     >
       <g
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.3"
       >
-        {/* Intelligence network */}
-
         <ellipse
           cx="70"
           cy="70"
@@ -287,20 +245,14 @@ function ArtificialIntelligenceIcon() {
         />
       </g>
 
-      {/* Intelligence core */}
-
       <path
-        d="
-          M70 44
-          Q70 70 96 70
-          Q70 70 70 96
-          Q70 70 44 70
-          Q70 70 70 44Z
-        "
+        d="M70 44
+           Q70 70 96 70
+           Q70 70 70 96
+           Q70 70 44 70
+           Q70 70 70 44Z"
         fill="currentColor"
       />
-
-      {/* Network nodes */}
 
       <g fill="currentColor">
         <circle cx="121" cy="99" r="4" />
@@ -319,34 +271,34 @@ const CAPABILITIES = [
   {
     id: "software",
     title: "Software Engineering",
+    description:
+      "Custom software engineered around your business.",
     icon: SoftwareIcon,
     path: "/solutions/custom-software",
-    duration: 5,
-    delay: 0,
   },
   {
     id: "security",
     title: "Cybersecurity",
+    description:
+      "Building secure and resilient digital systems.",
     icon: SecurityIcon,
     path: "/solutions/cybersecurity",
-    duration: 5.6,
-    delay: 0.7,
   },
   {
     id: "design",
     title: "Design Engineering",
+    description:
+      "Transforming ideas into meaningful digital experiences.",
     icon: DesignIcon,
     path: "/solutions/design-engineering",
-    duration: 6,
-    delay: 1.4,
   },
   {
     id: "ai",
     title: "Artificial Intelligence",
+    description:
+      "Engineering intelligent products and automated systems.",
     icon: ArtificialIntelligenceIcon,
     path: "/solutions/ai",
-    duration: 5.4,
-    delay: 2.1,
   },
 ];
 
@@ -354,56 +306,76 @@ const CAPABILITIES = [
    Company Statement
 ======================================== */
 
-function CompanyStatement({ reducedMotion }) {
+function CompanyStatement() {
   return (
-    <motion.div
-      initial={
-        reducedMotion
-          ? false
-          : { opacity: 0, y: 20 }
-      }
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
-      transition={{
-        duration: reducedMotion ? 0 : 0.8,
-        ease: EASE,
-      }}
-      className="mx-auto max-w-[1100px] text-center"
-    >
+    <div className="mx-auto max-w-[1050px] text-center">
+
+      {/* Section Label */}
+
+      <div
+        className="
+          mb-5 flex items-center
+          justify-center gap-3
+          sm:mb-6
+        "
+      >
+        <span className="h-px w-6 bg-[#A9DCE6]/60" />
+
+        <span
+          className="
+            text-[10px] font-medium
+            uppercase tracking-[0.18em]
+            text-[#A9DCE6]
+            sm:text-[11px]
+          "
+        >
+          Our capabilities
+        </span>
+
+        <span className="h-px w-6 bg-[#A9DCE6]/60" />
+      </div>
+
+      {/* Heading */}
+
       <h2
         id="capabilities-heading"
         className="
-          font-['Space_Grotesk',sans-serif]
-          text-[clamp(26px,3.8vw,58px)]
-          font-medium
-          leading-[1.18]
+          mx-auto max-w-[1000px]
+
+          text-[clamp(28px,3.5vw,54px)]
+          font-normal
+          leading-[1.2]
           tracking-[-0.045em]
-          text-[#F5F5F5]
+
+          text-[#F2F5F6]
           text-balance
         "
       >
         At{" "}
 
-        <span className="font-bold">
+        <span className="font-semibold text-[#B2E2EB]">
           AETOSMIC,
-        </span>
+        </span>{" "}
 
-        {" "}we plan, design, develop,
+        we plan, design, develop,
         test and deploy products.
       </h2>
 
+      {/* Description */}
+
       <p
         className="
-          mx-auto mt-5 max-w-[850px]
-          text-[14px] leading-[1.8]
-          text-[#999999] text-pretty
-          sm:mt-6 sm:text-[17px]
+          mx-auto mt-5 max-w-[780px]
+
+          text-[14px] font-normal
+          leading-[1.8]
+          tracking-[-0.01em]
+
+          text-[#A1ADB3]
+          text-pretty
+
+          sm:mt-6 sm:text-[15px]
+          lg:text-[16px]
         "
       >
         We help businesses automate operations,
@@ -411,115 +383,154 @@ function CompanyStatement({ reducedMotion }) {
         software, engineer digital experiences and
         strengthen cybersecurity.
       </p>
-    </motion.div>
+    </div>
   );
 }
 
 /* ========================================
-   Floating Capability
+   Individual Capability
 ======================================== */
 
-function Capability({
-  item,
-  isVisible,
-  reducedMotion,
-  index,
-}) {
+function Capability({ item }) {
   const Icon = item.icon;
 
-  const shouldAnimate =
-    isVisible && !reducedMotion;
-
   return (
-    <motion.li
-      initial={
-        reducedMotion
-          ? false
-          : { opacity: 0, y: 20 }
-      }
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
-      transition={{
-        duration: reducedMotion ? 0 : 0.6,
-        delay: reducedMotion ? 0 : index * 0.08,
-        ease: EASE,
-      }}
-      className="min-w-0"
-    >
+    <li className="min-w-0">
       <Link
         to={item.path}
         className="
-          group flex flex-col
-          items-center justify-center
-          gap-3 py-3
+          group relative flex h-full
+          min-w-0 flex-col items-center
 
-          text-[#B5B5B5]
-          transition-colors duration-300
+          rounded-lg
+          px-2 py-5
 
-          hover:text-white
-          focus-visible:text-white
+          text-center
+
+          transition-colors duration-200
+          hover:bg-[#182126]
+
           focus-visible:outline-2
           focus-visible:outline-offset-4
+          focus-visible:outline-[#B2E2EB]
 
-          sm:gap-5
+          sm:px-4 sm:py-6
         "
       >
-        {/* Floating custom illustration */}
+        {/* Custom SVG Icon */}
 
-        <motion.div
-          initial={false}
-          animate={
-            shouldAnimate
-              ? { y: [0, -10, 0] }
-              : { y: 0 }
-          }
-          transition={
-            shouldAnimate
-              ? {
-                  duration: item.duration,
-                  delay: item.delay,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
-              : {
-                  duration: reducedMotion ? 0 : 0.3,
-                }
-          }
-        >
-          <div
-            className="
-              h-[85px] w-[85px]
-              sm:h-[110px] sm:w-[110px]
-              lg:h-[145px] lg:w-[145px]
-
-              transition-transform duration-500
-              group-hover:scale-110
-              motion-reduce:transform-none
-            "
-          >
-            <Icon />
-          </div>
-        </motion.div>
-
-        {/* Capability title */}
-
-        <span
+        <div
           className="
-            text-center text-[12px]
-            font-medium tracking-tight
-            sm:text-[14px] lg:text-[16px]
+            flex items-center justify-center
+
+            h-[80px] w-[80px]
+            sm:h-[108px] sm:w-[108px]
+            lg:h-[126px] lg:w-[126px]
+
+            text-[#82969F]
+
+            transition-[color,translate,scale]
+            duration-300 ease-out
+
+            group-hover:text-[#B2E2EB]
+
+            motion-safe:group-hover:-translate-y-1
+            motion-safe:group-hover:scale-105
+
+            motion-reduce:transition-none
+          "
+        >
+          <Icon />
+        </div>
+
+        {/* Capability Title */}
+
+        <h3
+          className="
+            mt-4
+
+            text-[14px] font-semibold
+            leading-snug
+            tracking-[-0.025em]
+
+            text-[#E3E8EB]
+
+            transition-colors duration-200
+            group-hover:text-[#B2E2EB]
+
+            sm:mt-5 sm:text-[16px]
+            lg:text-[17px]
           "
         >
           {item.title}
+        </h3>
+
+        {/* Capability Description */}
+
+        <p
+          className="
+            mx-auto mt-2 max-w-[230px]
+
+            text-[12px] font-normal
+            leading-[1.7]
+
+            text-[#A1ADB3]
+
+            sm:text-[13px]
+          "
+        >
+          {item.description}
+        </p>
+
+        {/* Explore Link Indicator */}
+
+        <span
+          className="
+            mt-auto inline-flex
+            items-center gap-2 pt-4
+
+            text-[12px] font-medium
+            text-[#A9DCE6]
+          "
+        >
+          Explore
+
+          <FiArrowUpRight
+            size={14}
+            aria-hidden="true"
+            className="
+              transition-[translate]
+              duration-200
+
+              motion-safe:group-hover:-translate-y-0.5
+              motion-safe:group-hover:translate-x-0.5
+
+              motion-reduce:transition-none
+            "
+          />
         </span>
+
+        {/* Animated Bottom Line */}
+
+        <span
+          aria-hidden="true"
+          className="
+            pointer-events-none absolute
+            inset-x-6 bottom-0 h-px
+
+            origin-center scale-x-0
+            bg-[#A9DCE6]/50
+
+            transition-[scale] duration-300
+
+            group-hover:scale-x-100
+            group-focus-visible:scale-x-100
+
+            motion-reduce:transition-none
+          "
+        />
       </Link>
-    </motion.li>
+    </li>
   );
 }
 
@@ -528,55 +539,58 @@ function Capability({
 ======================================== */
 
 export default function Capabilities() {
-  const iconsRef = useRef(null);
-
-  const reducedMotion = useReducedMotion();
-
-  const isVisible = useInView(iconsRef, {
-    amount: 0.15,
-  });
-
   return (
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
       className="
         relative isolate w-full
-        bg-[#090909] text-[#F5F5F5]
+
+        bg-[#101619]
+        text-[#F2F5F6]
+
+        font-['Manrope_Variable',sans-serif]
       "
     >
       <div
         className="
-          mx-auto w-full max-w-[1600px]
-          px-5 pt-12 pb-14
-          sm:px-10 sm:pt-16 sm:pb-20
-          lg:px-16 lg:pt-20 lg:pb-24
+          mx-auto w-full max-w-[1800px]
+
+          px-5 py-12
+
+          sm:px-8 sm:py-16
+
+          lg:px-12 lg:py-20
+
+          xl:px-16
         "
       >
-        <CompanyStatement
-          reducedMotion={reducedMotion}
-        />
+        {/* Company Introduction */}
+
+        <CompanyStatement />
+
+        {/* Responsive Capabilities Grid */}
 
         <ul
-          ref={iconsRef}
           className="
             mx-auto mt-8
-            grid max-w-[1100px]
-            grid-cols-2
-            gap-x-5 gap-y-5
 
-            sm:mt-10
+            grid max-w-[1320px]
+            grid-cols-1
+            min-[360px]:grid-cols-2
+
+            gap-x-3 gap-y-5
+
+            sm:mt-10 sm:gap-5
+
             lg:mt-12 lg:grid-cols-4
-            lg:gap-8
+            lg:gap-6
           "
         >
-          {CAPABILITIES.map((item, index) => (
+          {CAPABILITIES.map((item) => (
             <Capability
               key={item.id}
               item={item}
-              index={index}
-              isVisible={isVisible}
-              reducedMotion={reducedMotion}
             />
           ))}
         </ul>

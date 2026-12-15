@@ -9,9 +9,8 @@ import {
   FiCloud,
   FiShield,
   FiLock,
-  FiActivity,
   FiCode,
-  FiChevronRight,
+  FiCheckCircle,
 } from "react-icons/fi";
 
 import {
@@ -22,12 +21,18 @@ import {
   SiDocker,
 } from "react-icons/si";
 
+import "@fontsource-variable/manrope";
+
+/* ========================================
+   Configuration
+======================================== */
+
 const EASE = [0.22, 1, 0.36, 1];
 
 const WHATSAPP_URL =
   "https://wa.me/918490007820?text=" +
   encodeURIComponent(
-    "Hello Aetosmic, I would like to discuss a cybersecurity engagement."
+    "Hello Aetosmic, I would like to discuss cybersecurity solutions for my business."
   );
 
 /* ========================================
@@ -36,149 +41,119 @@ const WHATSAPP_URL =
 
 const CAPABILITIES = [
   {
-    id: "red-team",
     title: "Red Team Operations",
-    label: "ADVERSARIAL ASSESSMENT",
     icon: FiCrosshair,
     description:
-      "Objective-driven security engagements that emulate realistic adversary behavior to evaluate organizational resilience.",
+      "Evaluate organizational resilience through authorized adversary emulation and security control validation.",
     areas: [
       "Adversary Emulation",
-      "Threat-Informed Testing",
-      "Security Control Validation",
-      "Detection Coverage Analysis",
+      "Threat-Informed Assessments",
+      "Detection Validation",
     ],
   },
   {
-    id: "pentest",
     title: "Penetration Testing",
-    label: "VAPT",
     icon: FiTerminal,
     description:
-      "Manual and automated security assessments designed to identify, validate and prioritize technical vulnerabilities.",
+      "Identify, validate and prioritize vulnerabilities across applications and digital infrastructure.",
     areas: [
-      "Web Application Security",
-      "API Security Testing",
-      "Network Penetration Testing",
-      "Mobile Application Security",
+      "Web & API Security",
+      "Network Security",
+      "Mobile Security",
     ],
   },
   {
-    id: "attack-surface",
-    title: "Attack Surface Analysis",
-    label: "EXPOSURE MANAGEMENT",
+    title: "Attack Surface Management",
     icon: FiGlobe,
     description:
-      "Identifying exposed assets, security misconfigurations and potential weaknesses across an organization's authorized digital footprint.",
+      "Understand digital exposure and identify weaknesses across authorized business assets.",
     areas: [
-      "OSINT Assessment",
+      "OSINT",
       "Asset Discovery",
-      "External Exposure Analysis",
-      "Risk Prioritization",
+      "Exposure Assessment",
     ],
   },
   {
-    id: "identity",
-    title: "Identity Security",
-    label: "AD / IAM",
+    title: "Identity & Access Security",
     icon: FiLock,
     description:
-      "Evaluating authentication, authorization and identity infrastructure for excessive privileges and security weaknesses.",
+      "Strengthen authentication, authorization and identity infrastructure against unauthorized access.",
     areas: [
-      "Active Directory Assessment",
-      "Identity and Access Management",
-      "Privilege Exposure Analysis",
-      "Authentication Security",
+      "Active Directory",
+      "IAM Assessment",
+      "Privilege Management",
     ],
   },
   {
-    id: "cloud",
-    title: "Cloud Security",
-    label: "CLOUD / CONTAINER",
+    title: "Cloud & Infrastructure Security",
     icon: FiCloud,
     description:
-      "Assessing cloud infrastructure, containerized environments and deployment configurations against security requirements.",
+      "Evaluate cloud environments, containers and deployment infrastructure for security risks.",
     areas: [
-      "AWS, Azure and GCP",
+      "Cloud Configuration",
       "Container Security",
-      "IAM Configuration Review",
-      "Cloud Exposure Assessment",
+      "Infrastructure Hardening",
     ],
   },
   {
-    id: "purple-team",
-    title: "Purple Teaming",
-    label: "DETECTION ENGINEERING",
+    title: "Detection & Defense",
     icon: FiShield,
     description:
-      "Collaborative security validation focused on improving detection capabilities, visibility and incident response readiness.",
+      "Improve security visibility, detection capabilities and organizational response readiness.",
     areas: [
-      "SIEM Validation",
-      "EDR Control Assessment",
+      "Purple Teaming",
+      "SIEM & EDR Validation",
       "Detection Engineering",
-      "Incident Response Readiness",
     ],
   },
 ];
 
 /* ========================================
-   Industry Frameworks
+   Security Frameworks
 ======================================== */
 
 const FRAMEWORKS = [
   {
     name: "MITRE ATT&CK",
-    type: "THREAT KNOWLEDGE BASE",
-    description:
-      "Adversary behavior modeling and threat-informed assessment planning.",
+    description: "Adversary behavior and threat modeling",
     url: "https://attack.mitre.org/",
   },
   {
     name: "OWASP WSTG",
-    type: "TESTING FRAMEWORK",
-    description:
-      "Structured security testing for web applications and web services.",
+    description: "Web application security testing",
     url: "https://wstg.owasp.org/",
   },
   {
     name: "OWASP ASVS",
-    type: "VERIFICATION STANDARD",
-    description:
-      "Application security requirements and technical control verification.",
+    description: "Application security verification",
     url: "https://asvs.owasp.org/",
   },
   {
     name: "NIST SP 800-115",
-    type: "TECHNICAL GUIDANCE",
-    description:
-      "Guidance for planning and conducting technical information security assessments.",
+    description: "Technical security assessment guidance",
     url: "https://csrc.nist.gov/pubs/sp/800/115/final",
   },
   {
     name: "PTES",
-    type: "TESTING METHODOLOGY",
-    description:
-      "A structured approach to penetration testing engagements.",
+    description: "Penetration testing methodology",
     url: "https://www.pentest-standard.org/",
   },
   {
     name: "CVSS",
-    type: "SEVERITY SCORING",
-    description:
-      "Standardized technical vulnerability severity assessment.",
+    description: "Vulnerability severity assessment",
     url: "https://www.first.org/cvss/",
   },
 ];
 
 /* ========================================
-   Security Engineering Toolkit
+   Security Technology Stack
 ======================================== */
 
-const TOOL_CATEGORIES = [
+const CATEGORIES = [
   "All",
-  "Offensive Security",
-  "Application Security",
-  "Network Security",
+  "Offensive",
+  "Application",
+  "Network",
   "Research",
   "Engineering",
 ];
@@ -186,229 +161,150 @@ const TOOL_CATEGORIES = [
 const TOOLS = [
   {
     name: "Kali Linux",
-    category: "Offensive Security",
-    description: "Security assessment environment",
+    category: "Offensive",
     icon: SiKalilinux,
+    color: "#76A9D5",
   },
   {
     name: "Metasploit",
-    category: "Offensive Security",
-    description: "Controlled vulnerability validation",
+    category: "Offensive",
     initials: "MSF",
   },
   {
     name: "BloodHound",
-    category: "Offensive Security",
-    description: "Identity relationship analysis",
+    category: "Offensive",
     initials: "BH",
   },
   {
     name: "Burp Suite",
-    category: "Application Security",
-    description: "Web and API security assessment",
+    category: "Application",
     initials: "BS",
+    color: "#E5A477",
   },
   {
     name: "OWASP ZAP",
-    category: "Application Security",
-    description: "Application security testing",
+    category: "Application",
     initials: "ZAP",
   },
   {
+    name: "Semgrep",
+    category: "Application",
+    icon: FiCode,
+  },
+  {
+    name: "Trivy",
+    category: "Application",
+    initials: "TR",
+  },
+  {
     name: "Nmap",
-    category: "Network Security",
-    description: "Network discovery and assessment",
+    category: "Network",
     initials: "NM",
   },
   {
     name: "Wireshark",
-    category: "Network Security",
-    description: "Network protocol analysis",
+    category: "Network",
     icon: SiWireshark,
+    color: "#70B5E2",
   },
   {
     name: "Ghidra",
     category: "Research",
-    description: "Binary analysis and reverse engineering",
     initials: "GH",
   },
   {
     name: "YARA",
     category: "Research",
-    description: "Pattern-based malware analysis",
     initials: "YR",
   },
   {
     name: "Python",
     category: "Engineering",
-    description: "Security research and automation",
     icon: SiPython,
+    color: "#79A9D1",
   },
   {
     name: "Linux",
     category: "Engineering",
-    description: "Security engineering environments",
     icon: SiLinux,
   },
   {
     name: "Docker",
     category: "Engineering",
-    description: "Isolated security testing environments",
     icon: SiDocker,
+    color: "#2496ED",
   },
   {
     name: "Bash",
     category: "Engineering",
-    description: "System administration and automation",
     icon: FiTerminal,
   },
   {
     name: "PowerShell",
     category: "Engineering",
-    description: "Windows security assessment and administration",
     initials: "PS",
   },
-  {
-    name: "Semgrep",
-    category: "Application Security",
-    description: "Static application security testing",
-    icon: FiCode,
-  },
-  {
-    name: "Trivy",
-    category: "Application Security",
-    description: "Container and dependency security analysis",
-    initials: "TR",
-  },
+];
+
+const ASSESSMENT_STAGES = [
+  "Define authorized assessment scope",
+  "Establish rules of engagement",
+  "Analyze digital exposure",
+  "Evaluate security controls",
+  "Validate identified risks",
+  "Develop remediation recommendations",
 ];
 
 /* ========================================
-   Engagement Methodology
+   Lightweight Animation
 ======================================== */
 
-const METHODOLOGY = [
-  {
-    number: "01",
-    title: "Scoping",
-    label: "RULES OF ENGAGEMENT",
-    description:
-      "Establish written authorization, assessment boundaries, objectives, exclusions and operational constraints.",
-  },
-  {
-    number: "02",
-    title: "Discovery",
-    label: "ATTACK SURFACE",
-    description:
-      "Identify authorized assets, technologies, exposed services and relevant security controls.",
-  },
-  {
-    number: "03",
-    title: "Assessment",
-    label: "SECURITY ANALYSIS",
-    description:
-      "Evaluate weaknesses and security control effectiveness within the approved engagement scope.",
-  },
-  {
-    number: "04",
-    title: "Validation",
-    label: "RISK VERIFICATION",
-    description:
-      "Validate findings through controlled testing and assess their potential business impact.",
-  },
-  {
-    number: "05",
-    title: "Reporting",
-    label: "THREAT INTELLIGENCE",
-    description:
-      "Document evidence, severity, affected assets, security gaps and recommended remediation.",
-  },
-  {
-    number: "06",
-    title: "Retesting",
-    label: "REMEDIATION VALIDATION",
-    description:
-      "Verify security improvements and reassess previously identified vulnerabilities.",
-  },
-];
+function reveal(reducedMotion, delay = 0, inView = false) {
+  if (reducedMotion) {
+    return { initial: false };
+  }
 
-const DELIVERABLES = [
-  {
-    title: "Executive Summary",
-    description:
-      "Business-oriented assessment outcomes and prioritized security risks.",
-  },
-  {
-    title: "Technical Findings",
-    description:
-      "Documented vulnerabilities, affected assets and supporting evidence.",
-  },
-  {
-    title: "ATT&CK Mapping",
-    description:
-      "Relevant adversary behavior and security control coverage mapping.",
-  },
-  {
-    title: "Risk Classification",
-    description:
-      "Technical severity and business-context risk prioritization.",
-  },
-  {
-    title: "Remediation Roadmap",
-    description:
-      "Actionable recommendations for addressing identified weaknesses.",
-  },
-  {
-    title: "Retest Assessment",
-    description:
-      "Verification of remediation effectiveness for agreed findings.",
-  },
-];
+  const visible = { opacity: 1, y: 0 };
 
-/* ========================================
-   Animation Helper
-======================================== */
-
-function getReveal(reducedMotion, delay = 0) {
   return {
-    initial: reducedMotion
-      ? false
-      : { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: 10 },
 
-    whileInView: {
-      opacity: 1,
-      y: 0,
-    },
-
-    viewport: {
-      once: true,
-      amount: 0.1,
-    },
+    ...(inView
+      ? {
+          whileInView: visible,
+          viewport: {
+            once: true,
+            amount: 0.1,
+          },
+        }
+      : {
+          animate: visible,
+        }),
 
     transition: {
-      duration: reducedMotion ? 0 : 0.65,
-      delay: reducedMotion ? 0 : delay,
+      duration: 0.5,
+      delay,
       ease: EASE,
     },
   };
 }
 
 /* ========================================
-   Reusable Section Label
+   Section Label
 ======================================== */
 
 function SectionLabel({ children }) {
   return (
-    <div className="mb-5 flex items-center gap-3">
+    <div className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="h-1.5 w-1.5 shrink-0 bg-[#B74343]"
+        className="h-px w-6 shrink-0 bg-[#A9DCE6]"
       />
 
       <span
         className="
-          font-mono text-[10px]
-          uppercase tracking-[0.15em]
-          text-neutral-400
+          text-[10px] font-medium uppercase
+          tracking-[0.16em] text-[#A9DCE6]
           sm:text-[11px]
         "
       >
@@ -419,216 +315,218 @@ function SectionLabel({ children }) {
 }
 
 /* ========================================
+   Section Heading
+======================================== */
+
+function SectionHeading({
+  id,
+  label,
+  children,
+  description,
+}) {
+  return (
+    <div className="max-w-[900px]">
+      <SectionLabel>{label}</SectionLabel>
+
+      <h2
+        id={id}
+        className="
+          mt-4 text-[clamp(28px,3.5vw,52px)]
+          font-normal leading-[1.15]
+          tracking-[-0.045em]
+          text-[#F2F5F6] text-balance
+        "
+      >
+        {children}
+      </h2>
+
+      {description && (
+        <p
+          className="
+            mt-4 max-w-[750px]
+            text-[14px] leading-[1.8]
+            text-[#A1ADB3]
+            sm:text-[16px]
+          "
+        >
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ========================================
    Engagement Button
 ======================================== */
 
-function EngagementButton() {
+function EngagementButton({
+  children = "Discuss your security",
+}) {
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       className="
-        group inline-flex w-fit
-        items-center gap-5
+        group inline-flex min-h-12 w-fit
+        max-w-full items-center
+        justify-center gap-4
 
-        rounded-full
-        border border-[#353535]
-        bg-[#151515]
-        py-1.5 pl-5 pr-1.5
-        text-sm font-medium text-white
+        rounded-full bg-[#B2E2EB]
+        px-5 py-3 sm:px-6
 
-        transition-colors duration-300
-        hover:border-[#B74343]
-        hover:bg-[#1D1D1D]
+        text-[13px] font-semibold
+        text-[#101619]
+
+        transition-colors duration-200
+        hover:bg-[#D0EFF4]
 
         focus-visible:outline-2
         focus-visible:outline-offset-4
-        focus-visible:outline-white
+        focus-visible:outline-[#B2E2EB]
       "
     >
-      Discuss an engagement
+      {children}
 
-      <span
+      <FiArrowUpRight
+        size={18}
+        aria-hidden="true"
         className="
-          flex h-10 w-10 shrink-0
-          items-center justify-center
-          rounded-full bg-[#F5F5F5]
-          text-[#090909]
+          shrink-0 transition-[translate]
+          duration-200
+
+          motion-safe:group-hover:-translate-y-0.5
+          motion-safe:group-hover:translate-x-0.5
+          motion-reduce:transition-none
         "
-      >
-        <FiArrowUpRight
-          size={19}
-          aria-hidden="true"
-          className="
-            transition-transform duration-300
-            group-hover:-translate-y-0.5
-            group-hover:translate-x-0.5
-            motion-reduce:translate-0
-          "
-        />
-      </span>
+      />
     </a>
   );
 }
 
 /* ========================================
-   Simulated Security Terminal
+   Security Terminal
 ======================================== */
 
-const TERMINAL_LINES = [
-  {
-    text: "Assessment scope defined",
-    type: "success",
-  },
-  {
-    text: "Rules of engagement established",
-    type: "success",
-  },
-  {
-    text: "Attack surface analysis",
-    type: "normal",
-  },
-  {
-    text: "Adversary behavior mapping",
-    type: "normal",
-  },
-  {
-    text: "Security control validation",
-    type: "normal",
-  },
-  {
-    text: "Detection coverage analysis",
-    type: "normal",
-  },
-  {
-    text: "Risk and remediation assessment",
-    type: "normal",
-  },
-];
-
-function SecurityTerminal({ reducedMotion }) {
+function SecurityTerminal() {
   return (
-    <motion.div
-      {...getReveal(reducedMotion, 0.2)}
+    <div
       className="
         min-w-0 overflow-hidden
-        rounded-xl border border-[#252525]
-        bg-[#0D0D0D]
+        rounded-xl border border-[#29363C]
+        bg-[#0B1114]
       "
     >
-      {/* Terminal window header */}
+      {/* Terminal Header */}
 
       <div
         className="
           flex items-center justify-between gap-3
-          border-b border-[#252525]
-          px-4 py-3.5 sm:px-5
+          border-b border-[#29363C]
+          px-4 py-3 sm:px-5
         "
       >
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#B74343]" />
-          <span className="h-2 w-2 rounded-full bg-[#444444]" />
-          <span className="h-2 w-2 rounded-full bg-[#444444]" />
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 items-center gap-1.5"
+        >
+          <span className="h-2 w-2 rounded-full bg-[#A9DCE6]" />
+          <span className="h-2 w-2 rounded-full bg-[#35474E]" />
+          <span className="h-2 w-2 rounded-full bg-[#35474E]" />
         </div>
 
-        <span className="font-mono text-[10px] text-neutral-400">
-          assessment.workspace
+        <span
+          className="
+            truncate font-mono
+            text-[10px] text-[#A1ADB3]
+            sm:text-[11px]
+          "
+        >
+          security.workspace
         </span>
 
         <FiTerminal
           size={15}
-          className="text-neutral-500"
           aria-hidden="true"
+          className="shrink-0 text-[#82969F]"
         />
       </div>
 
-      {/* Terminal body */}
+      {/* Terminal Content */}
 
       <div
         className="
-          min-w-0 px-4 py-6
-          font-mono text-[10px]
-          leading-[1.9]
-          sm:px-6 sm:py-7
-          sm:text-[12px]
+          px-4 py-5 sm:p-6
+          font-mono text-[11px]
+          leading-[1.8] sm:text-[12px]
         "
       >
-        <p className="break-words text-neutral-400">
-          <span className="text-[#CE7373]">
+        <p className="break-words text-[#A1ADB3]">
+          <span className="text-[#B2E2EB]">
             aetosmic@security
           </span>
-          :~$ assessment
+          :~$ assessment --preview
         </p>
 
-        <div className="mt-5 space-y-2">
-          {TERMINAL_LINES.map((line, index) => (
-            <motion.div
-              key={line.text}
-              initial={
-                reducedMotion
-                  ? false
-                  : { opacity: 0, y: 5 }
-              }
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.3,
-                delay: reducedMotion
-                  ? 0
-                  : 0.3 + index * 0.13,
-              }}
-              className="flex items-start gap-3"
+        <ul className="mt-5 space-y-3">
+          {ASSESSMENT_STAGES.map((stage, index) => (
+            <li
+              key={stage}
+              className="
+                flex min-w-0 items-start
+                gap-3 text-[#C9D3D8]
+              "
             >
-              <span className="shrink-0 text-[#CE7373]">
-                [+]
-              </span>
-
               <span
-                className={
-                  line.type === "success"
-                    ? "text-neutral-200"
-                    : "text-neutral-400"
-                }
+                aria-hidden="true"
+                className="shrink-0 text-[#A9DCE6]"
               >
-                {line.text}
+                {String(index + 1).padStart(2, "0")}
               </span>
-            </motion.div>
-          ))}
-        </div>
 
-        <div
+              <span>{stage}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p
           className="
-            mt-6 border-t border-[#252525]
-            pt-4 text-[10px] text-neutral-500
+            mt-5 border-t border-[#29363C]
+            pt-4 text-[10px] text-[#82969F]
           "
         >
           // Illustrative assessment workflow
-        </div>
+        </p>
       </div>
 
-      {/* Terminal footer */}
+      {/* Terminal Status */}
 
       <div
         className="
-          flex items-center justify-between gap-2
-          border-t border-[#252525]
-          px-4 py-3
+          flex flex-wrap items-center
+          justify-between gap-2
+
+          border-t border-[#29363C]
+          px-4 py-3 sm:px-5
+
           font-mono text-[9px]
           uppercase tracking-wider
-          sm:px-5 sm:text-[10px]
+          text-[#A1ADB3]
         "
       >
-        <span className="flex items-center gap-2 text-neutral-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#B74343]" />
+        <span className="flex items-center gap-2">
+          <FiShield
+            size={13}
+            aria-hidden="true"
+            className="text-[#A9DCE6]"
+          />
           Authorized testing only
         </span>
 
-        <span className="text-neutral-500">
-          DEMO / 001
-        </span>
+        <span>Simulation</span>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -640,316 +538,202 @@ function CyberHero({ reducedMotion }) {
   return (
     <section
       aria-labelledby="cyber-heading"
-      className="py-12 sm:py-16 lg:py-20"
+      className="py-10 sm:py-14 lg:py-20"
     >
-      <motion.div {...getReveal(reducedMotion)}>
+      <motion.div {...reveal(reducedMotion)}>
         <SectionLabel>
-          Cybersecurity / Offensive Security
+          Solutions / Cybersecurity
         </SectionLabel>
       </motion.div>
 
       <div
         className="
-          grid items-center gap-10
-          lg:grid-cols-[1.15fr_1fr]
-          lg:gap-16 xl:gap-24
+          mt-6 grid items-center gap-9
+
+          lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]
+          lg:gap-14 xl:gap-20
         "
       >
-        {/* Left introduction */}
+        {/* Introduction */}
 
-        <div>
+        <motion.div
+          {...reveal(reducedMotion, 0.05)}
+          className="min-w-0"
+        >
           <h1
             id="cyber-heading"
             className="
-              font-['Space_Grotesk',sans-serif]
-              text-[clamp(36px,5vw,76px)]
-              font-medium leading-[1.08]
-              tracking-[-0.055em]
+              text-[clamp(34px,4.5vw,72px)]
+              font-normal leading-[1.12]
+              tracking-[-0.05em]
+              text-[#F2F5F6] text-balance
             "
           >
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={
-                  reducedMotion
-                    ? false
-                    : { y: "105%" }
-                }
-                animate={{ y: 0 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.8,
-                  ease: EASE,
-                }}
-                className="block pb-1"
-              >
-                Think like an adversary.
-              </motion.span>
-            </span>
+            Think like an adversary.{" "}
 
-            <span className="mt-2 block overflow-hidden">
-              <motion.span
-                initial={
-                  reducedMotion
-                    ? false
-                    : { y: "105%" }
-                }
-                animate={{ y: 0 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.8,
-                  delay: reducedMotion ? 0 : 0.12,
-                  ease: EASE,
-                }}
-                className="block pb-1 text-[#858585]"
-              >
-                Engineer resilience.
-              </motion.span>
+            <span className="block text-[#B2E2EB]">
+              Engineer resilience.
             </span>
           </h1>
 
-          <motion.div
-            {...getReveal(reducedMotion, 0.25)}
+          <p
+            className="
+              mt-5 max-w-[650px]
+              text-[15px] leading-[1.85]
+              tracking-[-0.01em]
+              text-[#A1ADB3]
+
+              sm:text-[16px]
+              xl:text-[18px]
+            "
           >
-            <p
-              className="
-                mt-6 max-w-[650px]
-                text-[15px] leading-[1.85]
-                text-neutral-400 sm:text-[18px]
-              "
-            >
-              AETOSMIC focuses on offensive security,
-              red team operations, adversary emulation
-              and technical security assessments.
-              We approach cybersecurity from an
-              adversarial perspective to identify
-              exposure, evaluate security controls
-              and strengthen digital resilience.
-            </p>
+            We help businesses understand their digital
+            exposure, validate security controls and
+            strengthen cyber resilience through
+            offensive security, security engineering
+            and threat-informed assessments.
+          </p>
 
-            <div className="mt-7">
-              <EngagementButton />
-            </div>
-          </motion.div>
-        </div>
+          <div className="mt-6">
+            <EngagementButton />
+          </div>
+        </motion.div>
 
-        {/* Right terminal */}
+        {/* Security Terminal */}
 
-        <SecurityTerminal
-          reducedMotion={reducedMotion}
-        />
+        <motion.div
+          {...reveal(reducedMotion, 0.1)}
+          className="min-w-0"
+        >
+          <SecurityTerminal />
+        </motion.div>
       </div>
 
-      {/* Technical terminology strip */}
+      {/* Security Disciplines */}
 
-      <motion.div
-        {...getReveal(reducedMotion, 0.3)}
+      <div
         className="
-          mt-10 flex flex-wrap items-center
-          gap-x-6 gap-y-3
-          border-t border-[#252525]
-          pt-5 sm:mt-14
+          mt-8 flex flex-wrap items-center
+          gap-x-5 gap-y-3
+
+          border-t border-[#29363C]
+          pt-5 sm:mt-10
         "
       >
         {[
           "RED TEAM",
           "VAPT",
           "OSINT",
-          "TTPs",
-          "AD SECURITY",
           "APPSEC",
+          "CLOUD SECURITY",
           "THREAT MODELING",
         ].map((term) => (
           <span
             key={term}
             className="
               flex items-center gap-2
-              font-mono text-[10px]
-              tracking-wider text-neutral-400
-            "
-          >
-            <span className="h-1 w-1 bg-[#B74343]" />
-
-            {term}
-          </span>
-        ))}
-      </motion.div>
-    </section>
-  );
-}
-
-/* ========================================
-   Red Team Focus
-======================================== */
-
-function RedTeamFocus({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="red-team-heading"
-      className="
-        grid gap-8
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
-        lg:grid-cols-[1fr_1.4fr]
-        lg:gap-20
-      "
-    >
-      <motion.div {...getReveal(reducedMotion)}>
-        <SectionLabel>
-          Primary Security Discipline
-        </SectionLabel>
-
-        <h2
-          id="red-team-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(32px,4.5vw,64px)]
-            font-medium leading-[1.12]
-            tracking-[-0.045em]
-          "
-        >
-          Red Team Operations.
-
-          <span className="mt-2 block text-[#858585]">
-            Beyond vulnerability scanning.
-          </span>
-        </h2>
-      </motion.div>
-
-      <motion.div
-        {...getReveal(reducedMotion, 0.15)}
-        className="
-          space-y-5 text-[15px]
-          leading-[1.85] text-neutral-400
-          sm:text-[17px]
-        "
-      >
-        <p className="text-neutral-200">
-          Red teaming is not simply running automated
-          vulnerability scanners. It is an objective-driven
-          assessment of how effectively an organization
-          can prevent, detect and respond to realistic
-          adversarial behavior.
-        </p>
-
-        <p>
-          Our approach considers attack surfaces,
-          identity infrastructure, application security,
-          network architecture and security monitoring
-          within an explicitly authorized scope.
-        </p>
-
-        <p>
-          Engagement objectives are defined through
-          threat modeling, rules of engagement and
-          relevant adversary tactics, techniques and
-          procedures (TTPs).
-        </p>
-
-        <div
-          className="
-            flex flex-wrap items-center gap-x-4
-            gap-y-2 pt-2
-            font-mono text-[10px]
-            text-[#CE7373]
-          "
-        >
-          <span>ADVERSARY EMULATION</span>
-          <FiChevronRight aria-hidden="true" />
-          <span>CONTROL VALIDATION</span>
-          <FiChevronRight aria-hidden="true" />
-          <span>RESILIENCE</span>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ========================================
-   Security Capability Item
-======================================== */
-
-function CapabilityItem({
-  capability,
-  index,
-  reducedMotion,
-}) {
-  const Icon = capability.icon;
-
-  return (
-    <motion.article
-      {...getReveal(
-        reducedMotion,
-        (index % 3) * 0.1
-      )}
-      className="group min-w-0"
-    >
-      <Icon
-        size={40}
-        strokeWidth={1.3}
-        aria-hidden="true"
-        className="
-          mb-5 text-[#B74343]
-          transition-transform duration-300
-          group-hover:-translate-y-1
-          motion-reduce:translate-y-0
-        "
-      />
-
-      <p
-        className="
-          mb-3 font-mono text-[10px]
-          tracking-[0.12em]
-          text-neutral-500
-        "
-      >
-        {capability.label}
-      </p>
-
-      <h3
-        className="
-          font-['Space_Grotesk',sans-serif]
-          text-xl font-medium tracking-tight
-          sm:text-[25px]
-        "
-      >
-        {capability.title}
-      </h3>
-
-      <p
-        className="
-          mt-3 text-[14px]
-          leading-[1.8] text-neutral-400
-          sm:text-[15px]
-        "
-      >
-        {capability.description}
-      </p>
-
-      <ul className="mt-5 space-y-2.5">
-        {capability.areas.map((area) => (
-          <li
-            key={area}
-            className="
-              flex items-start gap-3
-              text-[13px] text-neutral-400
+              text-[10px] font-medium
+              tracking-[0.1em]
+              text-[#A1ADB3]
             "
           >
             <span
               aria-hidden="true"
               className="
-                mt-[7px] h-1 w-1
-                shrink-0 bg-[#B74343]
+                h-1 w-1 rounded-full
+                bg-[#A9DCE6]
               "
             />
 
-            {area}
-          </li>
+            {term}
+          </span>
         ))}
-      </ul>
-    </motion.article>
+      </div>
+    </section>
   );
 }
 
 /* ========================================
-   Offensive Security Capabilities
+   Security Capability
+======================================== */
+
+function CapabilityItem({ item }) {
+  const Icon = item.icon;
+
+  return (
+    <article
+      className="
+        group min-w-0
+        border-t border-[#29363C]
+        pt-5 pb-2
+
+        transition-colors duration-200
+        hover:border-[#A9DCE6]
+      "
+    >
+      <Icon
+        size={36}
+        strokeWidth={1.4}
+        aria-hidden="true"
+        className="
+          mb-4 text-[#82969F]
+
+          transition-[color,translate]
+          duration-300
+
+          group-hover:text-[#B2E2EB]
+          motion-safe:group-hover:-translate-y-1
+          motion-reduce:transition-none
+        "
+      />
+
+      <h3
+        className="
+          text-[18px] font-semibold
+          leading-snug tracking-[-0.025em]
+          text-[#E3E8EB]
+
+          transition-colors duration-200
+          group-hover:text-[#B2E2EB]
+
+          sm:text-[20px]
+        "
+      >
+        {item.title}
+      </h3>
+
+      <p
+        className="
+          mt-3 text-[14px] leading-[1.75]
+          text-[#A1ADB3]
+          xl:text-[15px]
+        "
+      >
+        {item.description}
+      </p>
+
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {item.areas.map((area) => (
+          <li
+            key={area}
+            className="
+              rounded border border-[#29363C]
+              px-2.5 py-1.5
+
+              text-[11px] leading-relaxed
+              text-[#B9C4CA]
+            "
+          >
+            {area}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/* ========================================
+   Security Enablement
 ======================================== */
 
 function SecurityCapabilities({ reducedMotion }) {
@@ -957,197 +741,86 @@ function SecurityCapabilities({ reducedMotion }) {
     <section
       aria-labelledby="capabilities-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
       "
     >
-      <motion.div {...getReveal(reducedMotion)}>
-        <SectionLabel>
-          Security Engineering Disciplines
-        </SectionLabel>
-
-        <h2
+      <motion.div {...reveal(reducedMotion, 0, true)}>
+        <SectionHeading
           id="capabilities-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(30px,4vw,58px)]
-            font-medium tracking-[-0.045em]
-          "
+          label="Security Enablement"
+          description="Security capabilities designed around business risk, digital infrastructure and operational resilience."
         >
-          Offensive security capabilities.
-        </h2>
+          Securing your{" "}
+
+          <span className="text-[#B2E2EB]">
+            digital ecosystem.
+          </span>
+        </SectionHeading>
       </motion.div>
 
-      <div
+      <motion.div
+        {...reveal(reducedMotion, 0.05, true)}
         className="
-          mt-10 grid grid-cols-1
-          gap-x-12 gap-y-12
+          mt-8 grid grid-cols-1
+          gap-x-7 gap-y-7
+
           sm:grid-cols-2
-          lg:grid-cols-3 lg:gap-y-16
+          lg:grid-cols-3
+          lg:gap-x-10 lg:gap-y-9
         "
       >
-        {CAPABILITIES.map((capability, index) => (
+        {CAPABILITIES.map((item) => (
           <CapabilityItem
-            key={capability.id}
-            capability={capability}
-            index={index}
-            reducedMotion={reducedMotion}
+            key={item.title}
+            item={item}
           />
         ))}
-      </div>
-    </section>
-  );
-}
-
-/* ========================================
-   Frameworks and Standards
-======================================== */
-
-function SecurityFrameworks({ reducedMotion }) {
-  return (
-    <section
-      aria-labelledby="frameworks-heading"
-      className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
-      "
-    >
-      <motion.div {...getReveal(reducedMotion)}>
-        <SectionLabel>
-          Industry References
-        </SectionLabel>
-
-        <h2
-          id="frameworks-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(30px,4vw,58px)]
-            font-medium tracking-[-0.045em]
-          "
-        >
-          Frameworks and methodologies.
-        </h2>
-
-        <p
-          className="
-            mt-3 max-w-[800px]
-            text-[15px] leading-relaxed
-            text-neutral-400 sm:text-[17px]
-          "
-        >
-          Recognized security frameworks, technical
-          guidance and verification standards used
-          to inform assessment planning and reporting.
-        </p>
       </motion.div>
-
-      <div
-        className="
-          mt-9 grid grid-cols-1 gap-x-12
-          sm:grid-cols-2 lg:grid-cols-3
-        "
-      >
-        {FRAMEWORKS.map((framework, index) => (
-          <motion.a
-            key={framework.name}
-            {...getReveal(
-              reducedMotion,
-              (index % 3) * 0.08
-            )}
-            href={framework.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              group block min-w-0
-              border-b border-[#252525]
-              py-6
-
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-            "
-          >
-            <p
-              className="
-                mb-3 font-mono text-[10px]
-                tracking-wider text-neutral-500
-              "
-            >
-              {framework.type}
-            </p>
-
-            <div className="flex items-center justify-between gap-3">
-              <h3
-                className="
-                  font-['Space_Grotesk',sans-serif]
-                  text-xl font-medium
-                  tracking-tight sm:text-2xl
-                "
-              >
-                {framework.name}
-              </h3>
-
-              <FiArrowUpRight
-                size={18}
-                aria-hidden="true"
-                className="
-                  shrink-0 text-neutral-500
-                  transition-colors
-                  group-hover:text-[#CE7373]
-                "
-              />
-            </div>
-
-            <p
-              className="
-                mt-3 text-sm leading-[1.8]
-                text-neutral-400
-              "
-            >
-              {framework.description}
-            </p>
-          </motion.a>
-        ))}
-      </div>
     </section>
   );
 }
 
 /* ========================================
-   Individual Tool
+   Technology Item
 ======================================== */
 
 function ToolItem({ tool }) {
   const Icon = tool.icon;
 
   return (
-    <div
+    <li
       className="
-        group flex min-w-0
-        items-start gap-4
-        border-b border-[#252525]
-        py-5
+        group flex min-w-0 items-center
+        gap-3 rounded-lg
+
+        border border-[#29363C]
+        px-3 py-3 sm:px-4
+
+        transition-colors duration-200
+        hover:border-[#496069]
+        hover:bg-[#182126]
       "
     >
-      {/* Tool icon or typographic identifier */}
-
       <div
         className="
-          flex h-11 w-11 shrink-0
+          flex h-8 w-8 shrink-0
           items-center justify-center
-          text-neutral-400
-          transition-colors duration-200
-          group-hover:text-white
+
+          text-[#A9DCE6]
+          transition-[scale] duration-200
+
+          motion-safe:group-hover:scale-105
+          motion-reduce:transition-none
         "
+        style={{ color: tool.color }}
       >
         {Icon ? (
-          <Icon size={32} aria-hidden="true" />
+          <Icon size={25} aria-hidden="true" />
         ) : (
           <span
             aria-hidden="true"
-            className="
-              font-mono text-sm
-              font-bold tracking-tight
-            "
+            className="font-mono text-xs font-bold"
           >
             {tool.initials}
           </span>
@@ -1155,15 +828,21 @@ function ToolItem({ tool }) {
       </div>
 
       <div className="min-w-0">
-        <h3 className="text-[15px] font-medium text-neutral-100">
+        <h3
+          className="
+            text-[13px] font-semibold
+            leading-snug text-[#E3E8EB]
+            sm:text-[14px]
+          "
+        >
           {tool.name}
         </h3>
 
-        <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-          {tool.description}
+        <p className="mt-1 text-[11px] text-[#A1ADB3]">
+          {tool.category}
         </p>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -1179,61 +858,41 @@ function SecurityToolkit({ reducedMotion }) {
     activeCategory === "All"
       ? TOOLS
       : TOOLS.filter(
-          (tool) =>
-            tool.category === activeCategory
+          (tool) => tool.category === activeCategory
         );
 
   return (
     <section
       aria-labelledby="toolkit-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
       "
     >
-      <motion.div {...getReveal(reducedMotion)}>
-        <SectionLabel>
-          Security Technology Stack
-        </SectionLabel>
-
-        <h2
+      <motion.div {...reveal(reducedMotion, 0, true)}>
+        <SectionHeading
           id="toolkit-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(30px,4vw,58px)]
-            font-medium tracking-[-0.045em]
-          "
+          label="Security Technology Stack"
+          description="Security tools, research environments and engineering technologies selected according to the assessment scope."
         >
-          Security engineering toolkit.
-        </h2>
+          Our security{" "}
 
-        <p
-          className="
-            mt-3 max-w-[850px]
-            text-[15px] leading-[1.8]
-            text-neutral-400 sm:text-[17px]
-          "
-        >
-          Professional security tools, research
-          environments and engineering technologies
-          relevant to our assessment disciplines.
-          Tool selection depends on the engagement scope.
-        </p>
+          <span className="text-[#B2E2EB]">
+            engineering toolkit.
+          </span>
+        </SectionHeading>
       </motion.div>
 
-      {/* Interactive category filters */}
+      {/* Category Filters */}
 
       <div
         role="group"
-        aria-label="Filter security tools"
+        aria-label="Filter security technologies"
         className="
-          mt-8 flex flex-wrap items-center
-          gap-x-6 gap-y-3
-          border-b border-[#252525]
-          pb-3
+          mt-7 flex flex-wrap items-center gap-2
         "
       >
-        {TOOL_CATEGORIES.map((category) => {
+        {CATEGORIES.map((category) => {
           const isActive =
             activeCategory === category;
 
@@ -1246,273 +905,175 @@ function SecurityToolkit({ reducedMotion }) {
                 setActiveCategory(category)
               }
               className={`
-                relative cursor-pointer
-                pb-2 text-[13px]
-                font-medium
+                min-h-11 cursor-pointer
+                rounded-full border
+                px-4 py-2
+
+                text-[12px] font-medium
+
                 transition-colors duration-200
 
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
+                focus-visible:outline-[#B2E2EB]
 
                 ${
                   isActive
-                    ? "text-white"
-                    : "text-neutral-500 hover:text-neutral-200"
+                    ? "border-[#B2E2EB] bg-[#B2E2EB] text-[#101619]"
+                    : "border-[#29363C] text-[#A1ADB3] hover:border-[#82969F] hover:text-[#E3E8EB]"
                 }
               `}
             >
               {category}
-
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="
-                    absolute inset-x-0 bottom-0
-                    h-px bg-[#B74343]
-                  "
-                />
-              )}
             </button>
           );
         })}
       </div>
 
-      {/* Tool count */}
+      {/* Technology Count */}
 
       <p
         aria-live="polite"
         className="
-          mt-4 font-mono
-          text-[10px] tracking-wider
-          text-neutral-500
+          mt-5 text-[10px] font-medium
+          uppercase tracking-[0.12em]
+          text-[#A1ADB3]
         "
       >
-        {String(filteredTools.length).padStart(2, "0")}
-        {" "}TECHNOLOGIES
+        {filteredTools.length} technologies
       </p>
 
-      {/* Filtered tool results */}
+      {/* Filtered Technology Grid */}
 
-      <motion.div
-        key={activeCategory}
-        initial={
-          reducedMotion ? false : { opacity: 0 }
-        }
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.25,
-        }}
+      <ul
         className="
-          mt-2 grid grid-cols-1
-          gap-x-8
+          mt-4 grid grid-cols-1
+          min-[360px]:grid-cols-2
 
-          sm:grid-cols-2
-          lg:grid-cols-3
-          xl:grid-cols-4
+          gap-3
+
+          md:grid-cols-3
+          lg:grid-cols-4
+          xl:grid-cols-5
         "
       >
         {filteredTools.map((tool) => (
-          <ToolItem key={tool.name} tool={tool} />
+          <ToolItem
+            key={tool.name}
+            tool={tool}
+          />
         ))}
-      </motion.div>
+      </ul>
     </section>
   );
 }
 
 /* ========================================
-   Security Engagement Methodology
+   Security Frameworks
 ======================================== */
 
-function EngagementMethodology({
-  reducedMotion,
-}) {
+function SecurityFrameworks({ reducedMotion }) {
   return (
     <section
-      aria-labelledby="methodology-heading"
+      aria-labelledby="frameworks-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
+        border-t border-[#29363C]
+        py-9 sm:py-12 lg:py-14
       "
     >
-      <motion.div {...getReveal(reducedMotion)}>
-        <SectionLabel>
-          Engagement Lifecycle
-        </SectionLabel>
-
-        <h2
-          id="methodology-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(30px,4vw,58px)]
-            font-medium tracking-[-0.045em]
-          "
+      <motion.div {...reveal(reducedMotion, 0, true)}>
+        <SectionHeading
+          id="frameworks-heading"
+          label="Industry References"
+          description="Recognized frameworks and technical guidance that inform assessment planning, security validation and reporting."
         >
-          From exposure to resilience.
-        </h2>
+          Frameworks &{" "}
 
-        <p
-          className="
-            mt-3 max-w-[850px]
-            text-[15px] leading-relaxed
-            text-neutral-400 sm:text-[17px]
-          "
-        >
-          A structured security assessment lifecycle
-          with clearly defined objectives, controlled
-          testing and evidence-based reporting.
-        </p>
+          <span className="text-[#B2E2EB]">
+            methodologies.
+          </span>
+        </SectionHeading>
       </motion.div>
 
-      <ol
+      <div
         className="
-          mt-10 grid grid-cols-1
-          gap-x-6 gap-y-8
+          mt-7 grid grid-cols-1
+          gap-x-7
+
           sm:grid-cols-2
           lg:grid-cols-3
-          xl:grid-cols-6
+          lg:gap-x-10
         "
       >
-        {METHODOLOGY.map((step, index) => (
-          <motion.li
-            key={step.number}
-            {...getReveal(
-              reducedMotion,
-              index * 0.07
-            )}
+        {FRAMEWORKS.map((framework) => (
+          <a
+            key={framework.name}
+            href={framework.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="
-              relative min-w-0
-              border-t border-[#353535]
-              pt-5
+              group block min-w-0
+
+              border-b border-[#29363C]
+              py-5
+
+              transition-colors duration-200
+              hover:border-[#A9DCE6]
+
+              focus-visible:outline-2
+              focus-visible:outline-offset-4
+              focus-visible:outline-[#B2E2EB]
             "
           >
-            <span
-              aria-hidden="true"
+            <div
               className="
-                absolute -top-[2px] left-0
-                h-[3px] w-8 bg-[#B74343]
-              "
-            />
-
-            <span
-              className="
-                font-mono text-4xl
-                font-medium text-[#444444]
+                flex items-center
+                justify-between gap-3
               "
             >
-              {step.number}
-            </span>
-
-            <p
-              className="
-                mt-4 font-mono text-[9px]
-                tracking-wider text-neutral-500
-              "
-            >
-              {step.label}
-            </p>
-
-            <h3 className="mt-2 text-xl font-medium">
-              {step.title}
-            </h3>
-
-            <p
-              className="
-                mt-3 text-[13px]
-                leading-[1.8] text-neutral-400
-              "
-            >
-              {step.description}
-            </p>
-          </motion.li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-/* ========================================
-   Engagement Deliverables
-======================================== */
-
-function SecurityDeliverables({
-  reducedMotion,
-}) {
-  return (
-    <section
-      aria-labelledby="deliverables-heading"
-      className="
-        grid gap-8
-        border-t border-[#252525]
-        py-10 sm:py-14 lg:py-16
-        lg:grid-cols-[1fr_1.5fr]
-        lg:gap-20
-      "
-    >
-      <motion.div {...getReveal(reducedMotion)}>
-        <SectionLabel>
-          Intelligence and Reporting
-        </SectionLabel>
-
-        <h2
-          id="deliverables-heading"
-          className="
-            font-['Space_Grotesk',sans-serif]
-            text-[clamp(30px,4vw,58px)]
-            font-medium leading-[1.12]
-            tracking-[-0.045em]
-          "
-        >
-          Evidence over assumptions.
-        </h2>
-
-        <p
-          className="
-            mt-5 max-w-[500px]
-            text-[15px] leading-[1.8]
-            text-neutral-400 sm:text-[17px]
-          "
-        >
-          Security assessments should produce
-          actionable intelligence, not just a list
-          of vulnerabilities. Deliverables are
-          defined according to the engagement.
-        </p>
-      </motion.div>
-
-      <div className="divide-y divide-[#252525]">
-        {DELIVERABLES.map((item, index) => (
-          <motion.div
-            key={item.title}
-            {...getReveal(
-              reducedMotion,
-              index * 0.05
-            )}
-            className="
-              flex items-start gap-4
-              py-5 first:pt-0
-            "
-          >
-            <FiActivity
-              size={18}
-              aria-hidden="true"
-              className="mt-1 shrink-0 text-[#B74343]"
-            />
-
-            <div>
-              <h3 className="font-medium text-neutral-200">
-                {item.title}
-              </h3>
-
-              <p
+              <h3
                 className="
-                  mt-2 text-sm leading-[1.8]
-                  text-neutral-400
+                  text-[17px] font-semibold
+                  tracking-[-0.025em]
+                  text-[#E3E8EB]
+
+                  transition-colors duration-200
+                  group-hover:text-[#B2E2EB]
+
+                  sm:text-[19px]
                 "
               >
-                {item.description}
-              </p>
+                {framework.name}
+              </h3>
+
+              <FiArrowUpRight
+                size={18}
+                aria-hidden="true"
+                className="
+                  shrink-0 text-[#82969F]
+
+                  transition-[color,translate]
+                  duration-200
+
+                  group-hover:text-[#B2E2EB]
+
+                  motion-safe:group-hover:-translate-y-0.5
+                  motion-safe:group-hover:translate-x-0.5
+
+                  motion-reduce:transition-none
+                "
+              />
             </div>
-          </motion.div>
+
+            <p
+              className="
+                mt-2 text-[13px]
+                leading-relaxed text-[#A1ADB3]
+              "
+            >
+              {framework.description}
+            </p>
+          </a>
         ))}
       </div>
     </section>
@@ -1520,83 +1081,123 @@ function SecurityDeliverables({
 }
 
 /* ========================================
-   Responsible Security Operations
+   Security Consultation
 ======================================== */
 
 function SecurityContact({ reducedMotion }) {
   return (
     <motion.section
-      {...getReveal(reducedMotion)}
+      {...reveal(reducedMotion, 0, true)}
       aria-labelledby="security-contact-heading"
       className="
-        border-t border-[#252525]
-        py-10 sm:py-14
+        flex flex-col items-start
+        justify-between gap-7
+
+        border-t border-[#29363C]
+        py-10 sm:py-12
+
+        lg:flex-row lg:items-center
       "
     >
-      <div
-        className="
-          flex flex-col items-start
-          justify-between gap-8
-          lg:flex-row lg:items-center
-        "
-      >
-        <div>
-          <SectionLabel>
-            Responsible Security Operations
-          </SectionLabel>
+      <div className="max-w-[850px]">
+        <SectionLabel>
+          Responsible Security Operations
+        </SectionLabel>
 
-          <h2
-            id="security-contact-heading"
-            className="
-              font-['Space_Grotesk',sans-serif]
-              text-[clamp(28px,3.5vw,48px)]
-              font-medium tracking-[-0.045em]
-            "
-          >
-            Understand your real exposure.
-          </h2>
+        <h2
+          id="security-contact-heading"
+          className="
+            mt-4 text-[clamp(28px,3.5vw,48px)]
+            font-normal leading-[1.15]
+            tracking-[-0.045em]
+            text-[#F2F5F6]
+          "
+        >
+          Understand your{" "}
 
-          <p
-            className="
-              mt-4 max-w-[750px]
-              text-[14px] leading-[1.8]
-              text-neutral-400 sm:text-[16px]
-            "
-          >
-            Security engagements require explicit
-            written authorization, agreed scope
-            and rules of engagement. Our focus
-            is improving security through controlled
-            and responsible assessment.
-          </p>
+          <span className="text-[#B2E2EB]">
+            real exposure.
+          </span>
+        </h2>
+
+        <p
+          className="
+            mt-4 max-w-[700px]
+            text-[14px] leading-[1.8]
+            text-[#A1ADB3]
+            sm:text-[16px]
+          "
+        >
+          Identify security weaknesses, prioritize business
+          risks and strengthen your digital infrastructure
+          through controlled security assessments.
+        </p>
+
+        {/* Engagement Requirements */}
+
+        <div
+          className="
+            mt-5 flex flex-wrap items-center
+            gap-x-5 gap-y-3
+          "
+        >
+          {[
+            "Written authorization",
+            "Defined scope",
+            "Responsible testing",
+          ].map((item) => (
+            <span
+              key={item}
+              className="
+                flex items-center gap-2
+                text-[12px] text-[#A1ADB3]
+              "
+            >
+              <FiCheckCircle
+                size={15}
+                aria-hidden="true"
+                className="shrink-0 text-[#A9DCE6]"
+              />
+
+              {item}
+            </span>
+          ))}
         </div>
+      </div>
 
-        <EngagementButton />
+      <div className="shrink-0">
+        <EngagementButton>
+          Discuss an engagement
+        </EngagementButton>
       </div>
     </motion.section>
   );
 }
 
 /* ========================================
-   Cybersecurity Page
+   Main Cybersecurity Page
 ======================================== */
 
 export default function Cybersecurity() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="w-full bg-[#090909] text-[#F5F5F5]">
+    <div
+      className="
+        w-full bg-[#101619]
+        text-[#F2F5F6]
+        font-['Manrope_Variable',sans-serif]
+      "
+    >
       <div
         className="
-          mx-auto w-full max-w-[1600px]
-          px-5 sm:px-8 lg:px-16 xl:px-20
+          mx-auto w-full max-w-[1800px]
+
+          px-5 sm:px-8
+          lg:px-12 xl:px-16
         "
       >
         <CyberHero
-          reducedMotion={reducedMotion}
-        />
-
-        <RedTeamFocus
           reducedMotion={reducedMotion}
         />
 
@@ -1604,19 +1205,11 @@ export default function Cybersecurity() {
           reducedMotion={reducedMotion}
         />
 
-        <SecurityFrameworks
-          reducedMotion={reducedMotion}
-        />
-
         <SecurityToolkit
           reducedMotion={reducedMotion}
         />
 
-        <EngagementMethodology
-          reducedMotion={reducedMotion}
-        />
-
-        <SecurityDeliverables
+        <SecurityFrameworks
           reducedMotion={reducedMotion}
         />
 
